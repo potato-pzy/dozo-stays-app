@@ -18,9 +18,7 @@ export default function UnitType({
 
     return (
         <>
-            <PublicListingHead
-                metadata={metadata}
-            />
+            <PublicListingHead metadata={metadata} />
 
             <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
                 <nav aria-label="Breadcrumb" className="text-sm">
@@ -112,7 +110,7 @@ export default function UnitType({
                                         >
                                             <AmenityIcon
                                                 icon={amenity.icon}
-                                                className="size-5 text-primary"
+                                                className="size-5 text-brand"
                                                 aria-hidden="true"
                                             />
                                             <span>{amenity.name}</span>
@@ -197,7 +195,7 @@ export default function UnitType({
                             </dl>
                             <p className="flex gap-2 border-t pt-4 text-xs leading-5 text-muted-foreground">
                                 <Check
-                                    className="mt-0.5 size-4 shrink-0 text-primary"
+                                    className="mt-0.5 size-4 shrink-0 text-brand"
                                     aria-hidden="true"
                                 />
                                 {unitType.inventory.available_units > 0

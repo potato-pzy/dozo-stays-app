@@ -219,7 +219,7 @@ export default function Overview({
                             {stats.properties.length > 0 && (
                                 <Link
                                     href={propertyRoutes.index.url()}
-                                    className="inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:underline"
+                                    className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:underline"
                                 >
                                     {t('View All Properties')} (
                                     {stats.properties.length}) →

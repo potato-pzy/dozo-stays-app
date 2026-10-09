@@ -7,14 +7,16 @@ export default function AppLogo() {
     }>().props;
 
     return (
-        <span className="flex min-w-0 items-center gap-2 truncate text-sm font-semibold">
+        <span className="flex min-w-0 items-center gap-2 truncate text-base font-medium">
             <img
                 src={branding.logoUrl}
                 alt=""
                 aria-hidden="true"
                 className="size-6 shrink-0 object-contain"
             />
-            <span className="truncate">{setting.site_name}</span>
+            <span className="truncate font-display tracking-tight">
+                {setting.site_name}
+            </span>
         </span>
     );
 }

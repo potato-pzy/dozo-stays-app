@@ -25,6 +25,9 @@ beforeEach(function (): void {
     config([
         'platform.runtime.path' => $this->runtimePluginPath,
         'platform.plugins' => [],
+        // The local plugin page renders Inertia; SSR posts would be recorded
+        // as HTTP traffic and trip the assertNothingSent check below.
+        'inertia.ssr.enabled' => false,
     ]);
     app()->forgetInstance(PluginDiscovery::class);
     $this->seed(RoleAndPermissionSeeder::class);
@@ -1368,7 +1371,7 @@ function fakeMarketplace(
                         'name' => 'Marketplace Runtime Fixture',
                         'summary' => 'Marketplace runtime fixture.',
                         'description' => 'Marketplace runtime fixture.',
-                        'publisher' => ['name' => 'OpenKOS', 'url' => null],
+                        'publisher' => ['name' => 'Dozo Stays', 'url' => null],
                         'repository_url' => null,
                         'homepage_url' => null,
                         'latest_version' => $latest,

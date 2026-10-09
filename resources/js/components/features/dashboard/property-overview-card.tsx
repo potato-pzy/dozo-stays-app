@@ -26,7 +26,7 @@ export function PropertyOverviewCard({
                     <span className="min-w-0 truncate text-muted-foreground">
                         {t('Occupancy Rate')}
                     </span>
-                    <span className="shrink-0 font-bold text-primary tabular-nums">
+                    <span className="shrink-0 font-bold text-brand tabular-nums">
                         {property.occupancy_percentage}% {t('Occupied')}
                     </span>
                 </div>

@@ -155,7 +155,7 @@ export default function Show({
                     <div className="flex items-center justify-between">
                         <h2 className="font-semibold">Inventory</h2>
                         <Link
-                            className="text-sm text-primary hover:underline"
+                            className="text-sm text-brand hover:underline"
                             href={properties.unitTypes.units.url({
                                 property,
                                 unitType,
@@ -238,7 +238,7 @@ export default function Show({
                     <div className="flex items-center justify-between">
                         <h2 className="font-semibold">Pricing</h2>
                         <Link
-                            className="text-sm text-primary hover:underline"
+                            className="text-sm text-brand hover:underline"
                             href={properties.unitTypes.rates.index.url({
                                 property,
                                 unitType,
@@ -268,7 +268,7 @@ export default function Show({
                     <div className="flex items-center justify-between">
                         <h2 className="font-semibold">Listing</h2>
                         <Link
-                            className="text-sm text-primary hover:underline"
+                            className="text-sm text-brand hover:underline"
                             href={properties.unitTypes.listing.url({
                                 property,
                                 unitType,

@@ -40,10 +40,10 @@ export default function About({ build, product }: Props) {
             <Head title={t('About')} />
 
             <div>
-                <h2 className="text-lg font-medium">{t('About OpenKOS')}</h2>
+                <h2 className="text-lg font-medium">{t('About Dozo Stays')}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
                     {t(
-                        'Information about the OpenKOS software running this installation.',
+                        'Information about the Dozo Stays software running this installation.',
                     )}
                 </p>
             </div>
@@ -53,7 +53,7 @@ export default function About({ build, product }: Props) {
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <Package className="size-4" aria-hidden="true" />
-                            {t('OpenKOS software')}
+                            {t('Dozo Stays software')}
                         </CardTitle>
                         <CardDescription>
                             {t('Open-source property management software.')}
@@ -121,7 +121,7 @@ export default function About({ build, product }: Props) {
                         </CardTitle>
                         <CardDescription>
                             {t(
-                                'Safe information about this OpenKOS installation.',
+                                'Safe information about this Dozo Stays installation.',
                             )}
                         </CardDescription>
                     </CardHeader>
@@ -140,19 +140,19 @@ export default function About({ build, product }: Props) {
                                 href={product.repositoryUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                                className="inline-flex items-center gap-2 text-sm font-medium text-brand underline-offset-4 hover:underline"
                             >
                                 <ExternalLink
                                     className="size-4"
                                     aria-hidden="true"
                                 />
-                                {t('OpenKOS project repository')}
+                                {t('Dozo Stays project repository')}
                             </a>
                             <a
                                 href={license.url()}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                                className="inline-flex items-center gap-2 text-sm font-medium text-brand underline-offset-4 hover:underline"
                             >
                                 <FileText
                                     className="size-4"

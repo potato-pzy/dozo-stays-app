@@ -70,7 +70,7 @@ function renderTenantInvoicePdfView(Invoice $invoice): string
         'currency' => 'IDR',
         'invoice' => $invoice,
         'locale' => 'id',
-        'siteName' => 'OpenKOS',
+        'siteName' => 'Dozo Stays',
     ])->render();
 }
 
@@ -214,6 +214,7 @@ test('invoice PDF fingerprints use canonical locale values', function () {
 test('invoice PDF fingerprints change when translations change', function () {
     $fixture = createTenantInvoicePdfFixture();
     $artifact = app(InvoicePdfArtifact::class);
+    Setting::set('locale', 'id');
     $path = lang_path('id.json');
     $original = file_get_contents($path);
 

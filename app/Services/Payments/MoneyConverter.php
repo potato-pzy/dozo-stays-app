@@ -64,7 +64,7 @@ final class MoneyConverter
 
     public function normalizeCurrency(?string $currency = null): string
     {
-        $currency = strtoupper(trim($currency ?? (string) (Setting::get('currency') ?? 'IDR')));
+        $currency = strtoupper(trim($currency ?? (string) (Setting::get('currency') ?? 'INR')));
 
         if (! preg_match('/\A[A-Z]{3}\z/D', $currency)) {
             throw new InvalidArgumentException('Currency must be a three-letter ISO 4217 code.');

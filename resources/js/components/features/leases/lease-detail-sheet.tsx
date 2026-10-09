@@ -138,7 +138,7 @@ export default function LeaseDetailSheet({
                                                                           {tenant
                                                                               .pivot
                                                                               ?.is_primary && (
-                                                                              <span className="ml-2 text-xs font-medium text-primary uppercase">
+                                                                              <span className="ml-2 text-xs font-medium text-brand uppercase">
                                                                                   {t(
                                                                                       'Primary',
                                                                                   )}

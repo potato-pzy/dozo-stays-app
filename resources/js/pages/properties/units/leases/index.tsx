@@ -116,7 +116,7 @@ export default function Index({
                                                                   {tenant.name}
                                                                   {tenant.pivot
                                                                       ?.is_primary && (
-                                                                      <span className="ml-1 text-xs font-medium text-primary uppercase">
+                                                                      <span className="ml-1 text-xs font-medium text-brand uppercase">
                                                                           {t(
                                                                               'Primary',
                                                                           )}

@@ -49,7 +49,7 @@ jobs:
           APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         run: |
           cat > .env.production <<EOF
-          APP_NAME=OpenKOS Smoke
+          APP_NAME=Dozo Stays Smoke
           APP_ENV=production
           APP_KEY=${APP_KEY}
           APP_DEBUG=false

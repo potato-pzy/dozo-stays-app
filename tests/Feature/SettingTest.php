@@ -11,9 +11,9 @@ use OpenKOS\Core\Contracts\SettingsStore;
 
 describe('Setting', function () {
     it('sets and gets values', function () {
-        Setting::set('site_name', 'OpenKOS');
+        Setting::set('site_name', 'Dozo Stays');
 
-        expect(Setting::get('site_name'))->toBe('OpenKOS');
+        expect(Setting::get('site_name'))->toBe('Dozo Stays');
     });
 
     it('returns null for missing keys', function () {
@@ -348,7 +348,7 @@ describe('Setting', function () {
         $all = Setting::get();
 
         expect($all['site_name'])->toBe('Kos Saya');
-        expect($all['locale'])->toBe('id');
-        expect($all['timezone'])->toBe('Asia/Jakarta');
+        expect($all['locale'])->toBe('en');
+        expect($all['timezone'])->toBe('Asia/Kolkata');
     });
 });

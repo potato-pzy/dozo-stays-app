@@ -1,6 +1,6 @@
 # Production Deployment
 
-OpenKOS production uses the immutable FrankenPHP image published at
+Dozo Stays production uses the immutable FrankenPHP image published at
 `ghcr.io/senatroxx/openkos`.
 
 The production Compose reference contains only the application roles:
@@ -21,6 +21,9 @@ including:
 - `APP_URL`
 - `APP_ENV=production`
 - `APP_DEBUG=false`
+- `DEBUGBAR_ENABLED=false` (belt-and-braces: the debug bar already follows
+  `APP_DEBUG`, and it is a dev-only dependency that the production image does not
+  install — this pins it off regardless)
 - PostgreSQL connection settings
 - `QUEUE_CONNECTION=database`
 - `CACHE_STORE=database`

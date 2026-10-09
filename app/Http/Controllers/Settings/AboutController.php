@@ -10,13 +10,13 @@ use Inertia\Response as InertiaResponse;
 
 class AboutController extends Controller
 {
-    private const PRODUCT_NAME = 'OpenKOS';
+    private const PRODUCT_NAME = 'Dozo Stays';
 
-    private const REPOSITORY_URL = 'https://github.com/senatroxx/OpenKos';
+    private const REPOSITORY_URL = 'https://github.com/senatroxx/Dozo Stays';
 
     private const LICENSE_NAME = 'Apache License 2.0';
 
-    private const COPYRIGHT = 'OpenKOS contributors';
+    private const COPYRIGHT = 'Dozo Stays contributors';
 
     public function __construct(
         private BuildInfo $buildInfo,

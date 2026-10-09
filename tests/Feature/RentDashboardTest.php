@@ -148,7 +148,7 @@ test('collection queue shows correct outstanding count', function () {
         ->assertInertia(fn ($page) => $page
             ->where('outstanding.count', 2)
             ->where('outstanding.amounts', [[
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'amount' => '300000.000',
             ]])
         );
@@ -162,7 +162,7 @@ test('outstanding amounts include currencies represented by collected payments',
     $user = User::factory()->owner()->create();
 
     $idrLease = Lease::factory()->create([
-        'currency' => 'IDR',
+        'currency' => 'INR',
         'status' => 'active',
         'start_date' => now()->subMonths(2),
     ]);
@@ -199,7 +199,7 @@ test('outstanding amounts include currencies represented by collected payments',
         ->get(route('dashboard.rent'))
         ->assertInertia(fn ($page) => $page
             ->where('outstanding.amounts', [
-                ['currency' => 'IDR', 'amount' => '106951000.000'],
+                ['currency' => 'INR', 'amount' => '106951000.000'],
                 ['currency' => 'USD', 'amount' => '0'],
             ])
         );
@@ -388,13 +388,13 @@ test('collection queue tab counts are correct', function () {
             ->where('tab_counts.paid', 1)
             ->where('outstanding.count', 4)
             ->where('outstanding.amounts', [[
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'amount' => '650000.000',
             ]])
             ->where('progress.processed', 1)
             ->where('progress.total', 5)
             ->where('progress.amount_collected', [[
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'amount' => '600000',
             ]])
             ->where('progress.last_payment_at', '2026-07-09')

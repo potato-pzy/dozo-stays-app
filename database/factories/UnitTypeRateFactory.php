@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Enums\BillingUnit;
 use App\Models\UnitType;
 use App\Models\UnitTypeRate;
+use App\Services\Payments\MoneyConverter;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -24,7 +25,7 @@ class UnitTypeRateFactory extends Factory
             'billing_interval' => 1,
             'billing_unit' => BillingUnit::Month,
             'amount' => '1500000',
-            'currency' => 'IDR',
+            'currency' => app(MoneyConverter::class)->normalizeCurrency(),
             'is_active' => true,
             'effective_from' => null,
             'effective_until' => null,

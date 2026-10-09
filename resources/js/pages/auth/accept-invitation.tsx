@@ -64,7 +64,11 @@ export default function AcceptInvitation({
                             />
                         </div>
 
-                        <Button className="mt-4 w-full" disabled={processing}>
+                        <Button
+                            variant="gradient"
+                            className="mt-4 w-full"
+                            disabled={processing}
+                        >
                             {processing && <Spinner />}
                             {t('Accept invitation')}
                         </Button>
@@ -77,5 +81,5 @@ export default function AcceptInvitation({
 
 AcceptInvitation.layout = {
     title: 'Accept invitation',
-    description: 'Set your password to activate your OpenKos account',
+    description: 'Set your password to activate your Dozo Stays account',
 };

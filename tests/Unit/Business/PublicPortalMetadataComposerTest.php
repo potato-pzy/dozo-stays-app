@@ -5,8 +5,8 @@ use App\Business\PublicPortal\PublicPortalMetadataComposer;
 it('resolves blank names through the configured fallbacks', function () {
     $composer = new PublicPortalMetadataComposer;
 
-    expect($composer->siteName('  ', 'Installation', 'OpenKOS'))->toBe('Installation')
-        ->and($composer->siteName(null, ' ', 'OpenKOS'))->toBe('OpenKOS');
+    expect($composer->siteName('  ', 'Installation', 'Dozo Stays'))->toBe('Installation')
+        ->and($composer->siteName(null, ' ', 'Dozo Stays'))->toBe('Dozo Stays');
 });
 
 it('composes one consistent metadata contract for social tags', function () {

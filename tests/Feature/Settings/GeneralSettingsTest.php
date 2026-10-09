@@ -30,7 +30,7 @@ describe('General settings page', function () {
                 'site_name' => 'Tenant Attempt',
                 'country_code' => 'ID',
                 'locale' => 'id',
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'timezone' => 'Asia/Jakarta',
                 'lease_id_prefix' => 'TEN',
                 'invoice_id_prefix' => 'INV',
@@ -41,10 +41,10 @@ describe('General settings page', function () {
     it('renders the form with all settings', function () {
         $owner = User::factory()->owner()->create();
 
-        Setting::set('site_name', 'OpenKOS');
+        Setting::set('site_name', 'Dozo Stays');
         Setting::set('country_code', 'ID');
         Setting::set('locale', 'id');
-        Setting::set('currency', 'IDR');
+        Setting::set('currency', 'INR');
         Setting::set('timezone', 'Asia/Jakarta');
         Setting::set('lease_id_prefix', 'LSX');
         Setting::set('invoice_id_prefix', 'INV');
@@ -58,7 +58,7 @@ describe('General settings page', function () {
                 ->has('settings.country_code')
                 ->has('settings.locale')
                 ->has('settings.currency')
-                ->where('settings.supported_currencies', ['IDR'])
+                ->where('settings.supported_currencies', ['INR'])
                 ->has('settings.timezone')
                 ->has('settings.lease_id_prefix')
                 ->has('settings.invoice_id_prefix')
@@ -69,13 +69,13 @@ describe('General settings page', function () {
 
     it('exposes all supported currencies for client-side filtering', function () {
         $owner = User::factory()->owner()->create();
-        Setting::set('currency', 'IDR');
-        Setting::set('supported_currencies', ['IDR', 'USD']);
+        Setting::set('currency', 'INR');
+        Setting::set('supported_currencies', ['INR', 'USD']);
 
         $this->actingAs($owner)
             ->get(route('settings.general.edit'))
             ->assertInertia(fn ($page) => $page
-                ->where('settings.supported_currencies', ['IDR', 'USD'])
+                ->where('settings.supported_currencies', ['INR', 'USD'])
             );
     });
 
@@ -95,8 +95,8 @@ describe('General settings page', function () {
 
     it('reads currency settings fresh after acquiring the transaction lock', function () {
         $owner = User::factory()->owner()->create();
-        Setting::set('currency', 'IDR');
-        Setting::set('supported_currencies', ['IDR', 'USD']);
+        Setting::set('currency', 'INR');
+        Setting::set('supported_currencies', ['INR', 'USD']);
         $unit = Unit::factory()->create();
         Setting::get('site_name');
 
@@ -113,7 +113,7 @@ describe('General settings page', function () {
             ->assertRedirect()
             ->assertSessionHas('inertia.flash_data.toast.type', 'success');
 
-        expect($unit->rates()->where('currency', 'IDR')->where('is_active', true)->exists())->toBeTrue();
+        expect($unit->rates()->where('currency', 'INR')->where('is_active', true)->exists())->toBeTrue();
     });
 
     it('updates all general settings', function () {
@@ -149,7 +149,7 @@ describe('General settings page', function () {
             ->patch(route('settings.general.update'), [
                 'country_code' => 'ID',
                 'locale' => 'id-ID',
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'timezone' => 'Asia/Jakarta',
             ])
             ->assertRedirect(route('settings.general.edit'))
@@ -166,7 +166,7 @@ describe('General settings page', function () {
             ->patch(route('settings.general.update'), [
                 'country_code' => 'ID',
                 'locale' => 'fr',
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'timezone' => 'Asia/Jakarta',
             ])
             ->assertSessionHasErrors(['locale']);
@@ -178,12 +178,12 @@ describe('General settings page', function () {
         $this->actingAs($owner)
             ->patch(route('settings.general.update'), [
                 'currency' => ' usd ',
-                'supported_currencies' => [' idr ', 'usd'],
+                'supported_currencies' => [' inr ', 'usd'],
             ])
             ->assertRedirect();
 
         expect(Setting::get('currency'))->toBe('USD')
-            ->and(Setting::get('supported_currencies'))->toBe(['IDR', 'USD']);
+            ->and(Setting::get('supported_currencies'))->toBe(['INR', 'USD']);
     });
 
     it('rejects case-insensitive duplicate supported currencies', function () {
@@ -191,8 +191,8 @@ describe('General settings page', function () {
 
         $this->actingAs($owner)
             ->patch(route('settings.general.update'), [
-                'currency' => 'IDR',
-                'supported_currencies' => ['idr', 'IDR'],
+                'currency' => 'INR',
+                'supported_currencies' => ['inr', 'INR'],
             ])
             ->assertSessionHasErrors('supported_currencies.1');
     });
@@ -209,13 +209,13 @@ describe('General settings page', function () {
     })->with([
         'empty' => [[], 'supported_currencies'],
         'unknown' => [['USD', 'ZZZ'], 'supported_currencies.1'],
-        'default excluded' => [['IDR'], 'supported_currencies'],
+        'default excluded' => [['INR'], 'supported_currencies'],
         'associative' => [['default' => 'USD'], 'supported_currencies'],
     ]);
 
     it('changes the legacy fallback with the new default currency', function () {
         $owner = User::factory()->owner()->create();
-        Setting::set('currency', 'IDR');
+        Setting::set('currency', 'INR');
 
         $this->actingAs($owner)
             ->patch(route('settings.general.update'), ['currency' => 'USD'])
@@ -228,8 +228,8 @@ describe('General settings page', function () {
     it('warns when removing a currency used by active rates', function () {
         $owner = User::factory()->owner()->create();
         $unit = Unit::factory()->create();
-        Setting::set('currency', 'IDR');
-        Setting::set('supported_currencies', ['IDR', 'USD']);
+        Setting::set('currency', 'INR');
+        Setting::set('supported_currencies', ['INR', 'USD']);
 
         $this->actingAs($owner)
             ->patch(route('settings.general.update'), [
@@ -239,7 +239,7 @@ describe('General settings page', function () {
             ->assertRedirect()
             ->assertSessionHas('inertia.flash_data.toast.type', 'warning');
 
-        expect($unit->rates()->where('currency', 'IDR')->where('is_active', true)->exists())->toBeTrue();
+        expect($unit->rates()->where('currency', 'INR')->where('is_active', true)->exists())->toBeTrue();
     });
 
     it('validates country_code is 2 uppercase letters', function () {
@@ -247,10 +247,10 @@ describe('General settings page', function () {
 
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
-                'site_name' => 'OpenKOS',
+                'site_name' => 'Dozo Stays',
                 'country_code' => 'USA',
                 'locale' => 'id',
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'timezone' => 'Asia/Jakarta',
                 'lease_id_prefix' => 'LSX',
                 'invoice_id_prefix' => 'INV',
@@ -263,7 +263,7 @@ describe('General settings page', function () {
 
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
-                'site_name' => 'OpenKOS',
+                'site_name' => 'Dozo Stays',
                 'country_code' => 'ID',
                 'locale' => 'id',
                 'currency' => 'INR',
@@ -279,10 +279,10 @@ describe('General settings page', function () {
 
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
-                'site_name' => 'OpenKOS',
+                'site_name' => 'Dozo Stays',
                 'country_code' => 'ID',
                 'locale' => 'id',
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'timezone' => 'Invalid/Timezone',
                 'lease_id_prefix' => 'LSX',
                 'invoice_id_prefix' => 'INV',
@@ -295,10 +295,10 @@ describe('General settings page', function () {
 
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
-                'site_name' => 'OpenKOS',
+                'site_name' => 'Dozo Stays',
                 'country_code' => 'ID',
                 'locale' => 'id',
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'timezone' => 'Asia/Jakarta',
                 'lease_id_prefix' => 'LSX',
                 'invoice_id_prefix' => 'inv',

@@ -8,26 +8,32 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+    /* Dozo Stays type pairing: Plus Jakarta Sans for UI/body,
+       Playfair Display for display headlines (font-display utility). */
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+    --font-display:
+        'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
 
-    --shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.02);
-    --shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.03);
+    /* Soft, warm-toned shadows from the Dozo Stays card treatment. */
+    --shadow-2xs: 0 1px 2px 0 rgb(27 28 28 / 0.04);
+    --shadow-xs: 0 1px 2px 0 rgb(27 28 28 / 0.05);
     --shadow-sm:
-        0 1px 3px 0 oklch(0 0 0 / 0.03), 0 1px 2px -1px oklch(0 0 0 / 0.02);
+        0 1px 3px 0 rgb(27 28 28 / 0.06), 0 1px 2px -1px rgb(27 28 28 / 0.04);
     --shadow-md:
-        0 4px 6px -1px oklch(0 0 0 / 0.03), 0 2px 4px -2px oklch(0 0 0 / 0.02);
+        0 4px 8px -2px rgb(27 28 28 / 0.08), 0 2px 4px -2px rgb(27 28 28 / 0.05);
     --shadow-lg:
-        0 10px 15px -3px oklch(0 0 0 / 0.04), 0 4px 6px -4px oklch(0 0 0 / 0.02);
+        0 12px 24px -6px rgb(27 28 28 / 0.1),
+        0 4px 8px -4px rgb(27 28 28 / 0.05);
     --shadow-xl:
-        0 20px 25px -5px oklch(0 0 0 / 0.04),
-        0 8px 10px -6px oklch(0 0 0 / 0.02);
+        0 24px 48px -12px rgb(27 28 28 / 0.12),
+        0 8px 16px -8px rgb(27 28 28 / 0.06);
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -96,42 +102,53 @@
     --color-surface-purple-foreground: var(--surface-purple-foreground);
     --color-surface-purple-border: var(--surface-purple-border);
     --color-surface-purple-icon: var(--surface-purple-icon);
+
+    --color-surface-lime: var(--surface-lime);
+    --color-surface-lime-foreground: var(--surface-lime-foreground);
+    --color-surface-lime-border: var(--surface-lime-border);
+    --color-surface-lime-icon: var(--surface-lime-icon);
+
+    /* Ink-on-lime accent used for links, prices and emphasised text.
+       Lime itself (--primary) stays reserved for filled surfaces. */
+    --color-brand: var(--brand);
 }
 
 :root {
-    --background: oklch(0.986 0.003 240);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.5698 0.2247 259.814);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.965 0.003 240);
-    --muted-foreground: oklch(0.48 0.01 240);
-    --accent: oklch(0.965 0.003 240);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.9 0.005 240);
-    --input: oklch(0.9 0.005 240);
-    --ring: oklch(0.5698 0.2247 259.814);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(1 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.5698 0.2247 259.814);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.955 0.003 240);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.9 0.005 240);
-    --sidebar-ring: oklch(0.5698 0.2247 259.814);
+    /* Dozo Stays palette — warm cream surfaces, ink text, lime primary. */
+    --background: #fbf9f8;
+    --foreground: #1b1c1c;
+    --card: #ffffff;
+    --card-foreground: #1b1c1c;
+    --popover: #ffffff;
+    --popover-foreground: #1b1c1c;
+    --primary: #c7d92c;
+    --primary-foreground: #1b1c1c;
+    --secondary: #f1eee5;
+    --secondary-foreground: #3d3f33;
+    --muted: #f6f3f2;
+    --muted-foreground: #6b6d60;
+    --accent: #eeece3;
+    --accent-foreground: #1b1c1c;
+    --destructive: #bb0018;
+    --destructive-foreground: #bb0018;
+    --border: #e7e3d7;
+    --input: #c8c8b4;
+    --ring: #677400;
+    --brand: #434b00;
+    --chart-1: #8f9c1f;
+    --chart-2: #b4593a;
+    --chart-3: #677400;
+    --chart-4: #f0b27a;
+    --chart-5: #bb0018;
+    --radius: 0.75rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #3d3f33;
+    --sidebar-primary: #c7d92c;
+    --sidebar-primary-foreground: #1b1c1c;
+    --sidebar-accent: #eeece3;
+    --sidebar-accent-foreground: #1b1c1c;
+    --sidebar-border: #e7e3d7;
+    --sidebar-ring: #677400;
 
     --surface-blue: oklch(0.97 0.015 245);
     --surface-blue-foreground: oklch(0.4 0.18 245);
@@ -157,41 +174,48 @@
     --surface-purple-foreground: oklch(0.42 0.18 300);
     --surface-purple-border: oklch(0.88 0.03 300);
     --surface-purple-icon: oklch(0.93 0.03 300);
+
+    --surface-lime: #eef2d4;
+    --surface-lime-foreground: #434b00;
+    --surface-lime-border: #d9e18f;
+    --surface-lime-icon: #e3ebaf;
 }
 
 .dark {
-    --background: oklch(0.13 0.006 240);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.18 0.005 240);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.18 0.005 240);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.65 0.2 259.814);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.24 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.24 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.24 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.65 0.2 259.814);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.18 0.005 240);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.65 0.2 259.814);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.24 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.24 0 0);
-    --sidebar-ring: oklch(0.65 0.2 259.814);
+    /* Ink surfaces with the same lime accent, tuned for contrast. */
+    --background: #141513;
+    --foreground: #f4f2ec;
+    --card: #1c1d19;
+    --card-foreground: #f4f2ec;
+    --popover: #1c1d19;
+    --popover-foreground: #f4f2ec;
+    --primary: #c7d92c;
+    --primary-foreground: #1b1c1c;
+    --secondary: #26271f;
+    --secondary-foreground: #f4f2ec;
+    --muted: #232420;
+    --muted-foreground: #a5a598;
+    --accent: #2b2c25;
+    --accent-foreground: #f4f2ec;
+    --destructive: #e8455c;
+    --destructive-foreground: #e8455c;
+    --border: #34352d;
+    --input: #3b3c33;
+    --ring: #c7d92c;
+    --brand: #dbee41;
+    --chart-1: #c7d92c;
+    --chart-2: #ff9d7a;
+    --chart-3: #9a9b93;
+    --chart-4: #ffc29a;
+    --chart-5: #ff6b81;
+    --sidebar: #191a17;
+    --sidebar-foreground: #e6e4dc;
+    --sidebar-primary: #c7d92c;
+    --sidebar-primary-foreground: #1b1c1c;
+    --sidebar-accent: #26271f;
+    --sidebar-accent-foreground: #f4f2ec;
+    --sidebar-border: #34352d;
+    --sidebar-ring: #c7d92c;
 
     --surface-blue: oklch(0.2 0.03 240);
     --surface-blue-foreground: oklch(0.78 0.14 240);
@@ -217,6 +241,11 @@
     --surface-purple-foreground: oklch(0.8 0.15 300);
     --surface-purple-border: oklch(0.29 0.06 300);
     --surface-purple-icon: oklch(0.27 0.06 300);
+
+    --surface-lime: #262c12;
+    --surface-lime-foreground: #dbee41;
+    --surface-lime-border: #47501f;
+    --surface-lime-icon: #343c17;
 }
 
 @layer base {
@@ -226,6 +255,13 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+
+    /* Display type: page and section headlines are set in Playfair Display,
+       everything else stays in Plus Jakarta Sans. */
+    h1,
+    h2 {
+        font-family: var(--font-display);
     }
 
     .workspace-enter {

@@ -211,7 +211,7 @@ function MarketplaceSection({
             <div className="space-y-2">
                 <p className="text-sm text-muted-foreground">
                     {t(
-                        'Browse compatible runtime plugins from the OpenKOS Marketplace.',
+                        'Browse compatible runtime plugins from the Dozo Stays Marketplace.',
                     )}
                 </p>
                 <form
@@ -440,7 +440,7 @@ function MarketplaceSection({
                                                     <dd className="break-words">
                                                         {publisherUrl ? (
                                                             <a
-                                                                className="text-primary underline-offset-4 hover:underline"
+                                                                className="text-brand underline-offset-4 hover:underline"
                                                                 href={
                                                                     publisherUrl
                                                                 }
@@ -538,7 +538,7 @@ function MarketplaceSection({
 
                                             {projectUrl && (
                                                 <a
-                                                    className="text-sm text-primary underline-offset-4 hover:underline"
+                                                    className="text-sm text-brand underline-offset-4 hover:underline"
                                                     href={projectUrl}
                                                     target="_blank"
                                                     rel="noreferrer"
@@ -808,7 +808,7 @@ export default function Plugins({
                     <h1 className="text-lg font-medium">{t('Plugins')}</h1>
                     <p className="mt-1 text-sm text-muted-foreground">
                         {t(
-                            'Inspect and manage trusted OpenKOS plugin packages.',
+                            'Inspect and manage trusted Dozo Stays plugin packages.',
                         )}
                     </p>
                 </div>
@@ -1083,7 +1083,7 @@ export default function Plugins({
                                                     <div>
                                                         <dt className="text-muted-foreground">
                                                             {t(
-                                                                'OpenKOS requirement',
+                                                                'Dozo Stays requirement',
                                                             )}
                                                         </dt>
                                                         <dd className="font-mono">
@@ -1323,8 +1323,8 @@ export default function Plugins({
                         <DialogDescription className="break-words">
                             {t(
                                 marketplaceConfirmation?.update
-                                    ? 'Version :version will be downloaded and used to update this plugin on this OpenKOS instance.'
-                                    : 'Version :version will be downloaded and installed on this OpenKOS instance.',
+                                    ? 'Version :version will be downloaded and used to update this plugin on this Dozo Stays instance.'
+                                    : 'Version :version will be downloaded and installed on this Dozo Stays instance.',
                                 {
                                     version:
                                         marketplaceConfirmation?.version ?? '',

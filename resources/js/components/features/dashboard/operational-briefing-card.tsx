@@ -37,7 +37,7 @@ export function OperationalBriefingCard({
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div className="space-y-2">
                         <div className="inline-flex items-center gap-1.5 rounded-md bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-                            <Sparkles className="size-3 text-primary" />
+                            <Sparkles className="size-3 text-brand" />
                             <span>{t('Operational Briefing')}</span>
                         </div>
                         <h2 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
@@ -152,7 +152,7 @@ export function OperationalBriefingCard({
                         </Button>
                         <Link
                             href="/dashboard/rent"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:underline"
                         >
                             {t('View Billing Collection')} →
                         </Link>

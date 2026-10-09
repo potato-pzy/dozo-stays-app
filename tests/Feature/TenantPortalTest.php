@@ -63,7 +63,7 @@ test('tenant sees a payment-required dashboard action', function () {
             ->where('nextAction.invoice.id', $invoice->id)
             ->where('nextAction.invoice.amount', '1500000')
             ->where('accountSummary.outstanding_amounts', [[
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'amount' => '1500000.000',
             ]])
             ->where('accountSummary.payable_invoice_count', 1)
@@ -272,7 +272,7 @@ test('tenant sees only their invoices in billing', function () {
             ->where('actionableInvoices.data.0.outstanding', '1000000.000')
             ->where('actionableInvoices.data.0.payable_amount', '500000.000')
             ->where('outstandingSummary.amounts', [[
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'amount' => '500000.000',
             ]])
             ->where('outstandingSummary.count', 1)

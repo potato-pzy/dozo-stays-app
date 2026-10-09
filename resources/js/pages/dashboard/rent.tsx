@@ -262,7 +262,7 @@ export default function CollectionQueue({
                         }}
                     >
                         {checked ? (
-                            <Check className="size-4 text-primary" />
+                            <Check className="size-4 text-brand" />
                         ) : (
                             <Square className="size-4 text-muted-foreground" />
                         )}

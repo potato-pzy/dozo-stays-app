@@ -85,6 +85,7 @@ export default function Login({ status, canResetPassword }: Props) {
                             </div>
 
                             <Button
+                                variant="gradient"
                                 type="submit"
                                 className="mt-4 w-full"
                                 tabIndex={4}

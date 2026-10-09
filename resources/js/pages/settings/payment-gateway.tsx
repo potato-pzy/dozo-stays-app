@@ -436,7 +436,7 @@ function GatewayField({
                                 href={field.link.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-sm font-medium text-primary underline underline-offset-4"
+                                className="text-sm font-medium text-brand underline underline-offset-4"
                             >
                                 {t(field.link.label)}
                             </a>

@@ -104,7 +104,7 @@ export default function LeaseEditSheet({
                                                                   .name
                                                           }
                                                       </span>
-                                                      <span className="text-xs font-medium text-primary uppercase">
+                                                      <span className="text-xs font-medium text-brand uppercase">
                                                           {t('Primary')}
                                                       </span>
                                                   </div>

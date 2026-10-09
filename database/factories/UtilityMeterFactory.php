@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Enums\UtilityMeterType;
 use App\Models\Unit;
 use App\Models\UtilityMeter;
+use App\Services\Payments\MoneyConverter;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -26,7 +27,7 @@ class UtilityMeterFactory extends Factory
             'identifier' => fake()->unique()->bothify('MTR-####'),
             'measurement_unit' => 'kWh',
             'rate' => '1000',
-            'currency' => 'IDR',
+            'currency' => app(MoneyConverter::class)->normalizeCurrency(),
             'is_active' => true,
         ];
     }

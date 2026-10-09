@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 
 uses()->beforeEach(function () {
     $this->seed(RoleAndPermissionSeeder::class);
-    Setting::set('supported_currencies', ['IDR', 'USD']);
+    Setting::set('supported_currencies', ['INR', 'USD']);
 });
 
 describe('authorization', function () {
@@ -248,7 +248,7 @@ describe('CRUD', function () {
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('properties/units/rates')
-                ->where('setting.supported_currencies', ['IDR', 'USD'])
+                ->where('setting.supported_currencies', ['INR', 'USD'])
                 ->where('unit.rates.1.currency', 'USD')
             );
     });
@@ -666,7 +666,7 @@ describe('currency-specific rates', function () {
     it('rejects new rate variants outside supported currencies', function () {
         $user = User::factory()->owner()->create();
         $property = Property::factory()->create();
-        Setting::set('supported_currencies', ['IDR']);
+        Setting::set('supported_currencies', ['INR']);
 
         $this->actingAs($user)
             ->post(route('properties.units.store', $property), [
@@ -685,8 +685,8 @@ describe('currency-specific rates', function () {
     it('uses the fresh default currency for omitted new-rate currency values', function () {
         $user = User::factory()->owner()->create();
         $property = Property::factory()->create();
-        Setting::set('currency', 'IDR');
-        Setting::set('supported_currencies', ['IDR', 'USD']);
+        Setting::set('currency', 'INR');
+        Setting::set('supported_currencies', ['INR', 'USD']);
         Setting::get('site_name');
 
         DB::table('settings')->where('key', 'currency')->update(['value' => 'USD']);
@@ -724,7 +724,7 @@ describe('currency-specific rates', function () {
             'currency' => 'USD',
             'is_active' => true,
         ]);
-        Setting::set('supported_currencies', ['IDR']);
+        Setting::set('supported_currencies', ['INR']);
 
         $this->actingAs($user)
             ->put(route('properties.units.update', [$property, $unit]), [
@@ -760,7 +760,7 @@ describe('currency-specific rates', function () {
                         'billing_interval' => 1,
                         'billing_unit' => 'month',
                         'amount' => '1500000',
-                        'currency' => 'IDR',
+                        'currency' => 'INR',
                     ],
                     [
                         'billing_interval' => 1,
@@ -776,7 +776,7 @@ describe('currency-specific rates', function () {
         $unit = Unit::query()->where('name', 'Unit 101')->firstOrFail();
 
         expect($unit->rates()->orderBy('currency')->pluck('currency')->all())
-            ->toBe(['IDR', 'USD'])
+            ->toBe(['INR', 'USD'])
             ->and($unit->rates()->where('currency', 'USD')->value('amount'))
             ->toBe('95.000');
     });
@@ -794,13 +794,13 @@ describe('currency-specific rates', function () {
                         'billing_interval' => 1,
                         'billing_unit' => 'month',
                         'amount' => '1500000',
-                        'currency' => 'IDR',
+                        'currency' => 'INR',
                     ],
                     [
                         'billing_interval' => 1,
                         'billing_unit' => 'month',
                         'amount' => '1600000',
-                        'currency' => 'IDR',
+                        'currency' => 'INR',
                     ],
                 ],
             ])
@@ -848,7 +848,7 @@ describe('currency-specific rates', function () {
                     'billing_interval' => 1,
                     'billing_unit' => 'month',
                     'amount' => '1000000',
-                    'currency' => ['IDR'],
+                    'currency' => ['INR'],
                 ]],
             ])
             ->assertSessionHasErrors('rates.0.currency');
@@ -886,7 +886,7 @@ describe('currency-specific rates', function () {
                     'billing_interval' => 256,
                     'billing_unit' => 'month',
                     'amount' => '1000000',
-                    'currency' => 'IDR',
+                    'currency' => 'INR',
                 ]],
             ])
             ->assertSessionHasErrors('rates.0.billing_interval');
@@ -1127,7 +1127,7 @@ describe('currency-specific rates', function () {
     });
 
     it('rejects duplicate effective currencies for legacy null rates', function () {
-        Setting::set('currency', 'IDR');
+        Setting::set('currency', 'INR');
         $unit = Unit::factory()->create();
         $rate = $unit->rates()->firstOrFail();
 
@@ -1145,14 +1145,14 @@ describe('currency-specific rates', function () {
                         'billing_interval' => $rate->billing_interval,
                         'billing_unit' => $rate->billing_unit->value,
                         'amount' => $rate->amount,
-                        'currency' => 'IDR',
+                        'currency' => 'INR',
                         'is_active' => true,
                     ],
                     [
                         'billing_interval' => $rate->billing_interval,
                         'billing_unit' => $rate->billing_unit->value,
                         'amount' => '1000000',
-                        'currency' => 'IDR',
+                        'currency' => 'INR',
                     ],
                 ],
             ]);
@@ -1161,7 +1161,7 @@ describe('currency-specific rates', function () {
     });
 
     it('rejects updates that collide with preserved inactive rates', function () {
-        Setting::set('currency', 'IDR');
+        Setting::set('currency', 'INR');
         $user = User::factory()->owner()->create();
         $property = Property::factory()->create();
         $unit = Unit::factory()->for($property)->create();
@@ -1200,12 +1200,12 @@ describe('currency-specific rates', function () {
     });
 
     it('does not reinterpret an existing rate when the default currency changes', function () {
-        Setting::set('currency', 'IDR');
+        Setting::set('currency', 'INR');
         $unit = Unit::factory()->withRate(1_500_000)->create();
         $rate = $unit->rates()->firstOrFail();
 
         Setting::set('currency', 'USD');
 
-        expect($rate->fresh()->currency)->toBe('IDR');
+        expect($rate->fresh()->currency)->toBe('INR');
     });
 });

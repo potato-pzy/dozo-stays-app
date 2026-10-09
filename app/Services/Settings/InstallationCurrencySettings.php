@@ -21,7 +21,7 @@ final class InstallationCurrencySettings
         try {
             return $this->money->normalizeCurrency(Setting::get('currency'));
         } catch (\Throwable) {
-            return $this->money->normalizeCurrency(config('settings.currency.default', 'IDR'));
+            return $this->money->normalizeCurrency(config('settings.currency.default', 'INR'));
         }
     }
 
@@ -140,7 +140,7 @@ final class InstallationCurrencySettings
         try {
             return $this->money->normalizeCurrency($this->storedValue('currency'));
         } catch (\Throwable) {
-            return $this->money->normalizeCurrency(config('settings.currency.default', 'IDR'));
+            return $this->money->normalizeCurrency(config('settings.currency.default', 'INR'));
         }
     }
 

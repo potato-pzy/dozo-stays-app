@@ -235,7 +235,7 @@ it('projects availability and independent rate variants without operational deta
         'billing_interval' => 1,
         'billing_unit' => 'year',
         'amount' => '10000.00',
-        'currency' => 'IDR',
+        'currency' => 'INR',
     ]);
 
     $this->actingAs($user)
@@ -274,14 +274,14 @@ it('projects availability and independent rate variants without operational deta
     expect($response->inertiaProps('listing.unit_types.0.starting_prices'))->toEqual([
         [
             'amount' => '10000.000',
-            'currency' => 'IDR',
+            'currency' => 'INR',
             'billing_interval' => 1,
             'billing_unit' => 'month',
             'billing_label' => '/month',
         ],
         [
             'amount' => '10000.000',
-            'currency' => 'IDR',
+            'currency' => 'INR',
             'billing_interval' => 1,
             'billing_unit' => 'year',
             'billing_label' => '/year',
@@ -381,7 +381,7 @@ it('publishes whole-property offerings without unit inventory', function () {
     PropertyRate::factory()->for($property)->create([
         'billing_unit' => 'month',
         'amount' => '15000000',
-        'currency' => 'IDR',
+        'currency' => 'INR',
     ]);
     PropertyRate::factory()->for($property)->create([
         'billing_unit' => 'week',
@@ -403,12 +403,12 @@ it('publishes whole-property offerings without unit inventory', function () {
             ->where('listing.whole_property_offering.type', PropertyRentalMode::WholeProperty->value)
             ->where('listing.whole_property_offering.availability', 'available_for_inquiry')
             ->where('listing.whole_property_offering.starting_price.amount', '15000000.000')
-            ->where('listing.whole_property_offering.starting_price.currency', 'IDR')
+            ->where('listing.whole_property_offering.starting_price.currency', 'INR')
             ->has('listing.whole_property_offering.rates', 2)
             ->where('listing.whole_property_offering.rates.0.billing_unit', 'week')
             ->where('listing.whole_property_offering.rates.0.currency', 'USD')
             ->where('listing.whole_property_offering.rates.1.billing_unit', 'month')
-            ->where('listing.whole_property_offering.rates.1.currency', 'IDR')
+            ->where('listing.whole_property_offering.rates.1.currency', 'INR')
             ->missing('listing.inventory')
             ->missing('listing.unit_types')
             ->missing('listing.whole_property_offering.starting_price.id'));
@@ -488,7 +488,7 @@ it('exposes hybrid offerings independently', function () {
 
     $rate = PropertyRate::factory()->for($property)->create([
         'amount' => '2500000',
-        'currency' => 'IDR',
+        'currency' => 'INR',
     ]);
 
     $this->get(route('public.portal.show', $property->public_slug))
@@ -789,7 +789,7 @@ it('exposes whole-property rental options without changing publication rules', f
     ]);
     PropertyRate::factory()->for($property)->create([
         'amount' => '1500000',
-        'currency' => 'IDR',
+        'currency' => 'INR',
     ]);
 
     $response = $this->actingAs($user)

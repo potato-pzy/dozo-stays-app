@@ -9,12 +9,12 @@ class SettingSeeder extends Seeder
 {
     public function run(): void
     {
-        Setting::set('site_name', 'OpenKOS');
-        Setting::set('country_code', 'ID');
-        Setting::set('locale', 'id');
-        Setting::set('currency', 'IDR');
-        Setting::set('supported_currencies', ['IDR', 'USD']);
-        Setting::set('timezone', 'Asia/Jakarta');
+        Setting::set('site_name', 'Dozo Stays');
+        Setting::set('country_code', 'IN');
+        Setting::set('locale', 'en');
+        Setting::set('currency', 'INR');
+        Setting::set('supported_currencies', ['INR']);
+        Setting::set('timezone', 'Asia/Kolkata');
         Setting::set('lease_id_prefix', 'LSX');
         Setting::set('invoice_id_prefix', 'INV');
     }

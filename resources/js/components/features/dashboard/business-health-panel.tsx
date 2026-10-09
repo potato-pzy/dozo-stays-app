@@ -45,7 +45,7 @@ function RateProgress({ rate }: { rate: number }) {
 function CollectionRateValue({ rates }: { rates: Finance['collection_rate'] }) {
     if (rates.length === 0) {
         return (
-            <p className="text-2xl font-bold text-primary tabular-nums sm:text-3xl">
+            <p className="text-2xl font-bold text-brand tabular-nums sm:text-3xl">
                 —
             </p>
         );
@@ -54,7 +54,7 @@ function CollectionRateValue({ rates }: { rates: Finance['collection_rate'] }) {
     if (rates.length === 1) {
         return (
             <>
-                <p className="text-2xl font-bold text-primary tabular-nums sm:text-3xl">
+                <p className="text-2xl font-bold text-brand tabular-nums sm:text-3xl">
                     {rates[0].currency} {rates[0].rate}%
                 </p>
                 <div className="mt-2.5">
@@ -74,7 +74,7 @@ function CollectionRateValue({ rates }: { rates: Finance['collection_rate'] }) {
                     <span className="w-8 shrink-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                         {rate.currency}
                     </span>
-                    <span className="w-8 shrink-0 text-right text-primary">
+                    <span className="w-8 shrink-0 text-right text-brand">
                         {rate.rate}%
                     </span>
                     <div className="min-w-0 flex-1">

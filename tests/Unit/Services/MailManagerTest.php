@@ -107,6 +107,9 @@ test('mail manager dispatches MailSent event on successful send', function () {
 test('mail manager dispatches MailFailed event and throws MailDeliveryException on failure', function () {
     Event::fake();
     Setting::set('mail_config', ['driver' => 'smtp', 'host' => '']);
+    // The empty host falls back to MAIL_HOST (local Mailpit in dev, which would
+    // accept the message). Pin an unresolvable host so delivery always fails.
+    config(['mail.mailers.smtp.host' => 'unreachable.invalid']);
 
     $manager = app(MailManager::class);
     $message = new MailMessage(

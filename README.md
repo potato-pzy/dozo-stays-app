@@ -1,10 +1,10 @@
-# OpenKOS
+# Dozo Stays
 
 <!-- badges placeholder — add build status, PHP version, license badges when CI is set up -->
 
 **Open-source property management platform for boarding houses (kos), apartments, and rentals.** Self-hosted, extensible, and built with Laravel + React.
 
-OpenKOS handles the full rental lifecycle — properties, units, leases, tenants, invoices, payments, rent reminders, and maintenance — with a plugin architecture that lets you extend without forking.
+Dozo Stays handles the full rental lifecycle — properties, units, leases, tenants, invoices, payments, rent reminders, and maintenance — with a plugin architecture that lets you extend without forking.
 
 ## Features
 
@@ -70,7 +70,7 @@ Load-test fixture setup and persona assumptions are documented in
 
 ## Plugin Development
 
-OpenKOS has a plugin system that lets you register navigation items, dashboard pages, workspace tabs, settings pages, notification drivers, and payment gateways — all from a single plugin class without modifying core.
+Dozo Stays has a plugin system that lets you register navigation items, dashboard pages, workspace tabs, settings pages, notification drivers, and payment gateways — all from a single plugin class without modifying core.
 
 See [docs/platform.md](docs/platform.md) for the full guide, including manifests, versioning, registries, and the example plugin.
 
@@ -96,4 +96,4 @@ Key decisions are recorded as Architecture Decision Records (ADRs) in [`docs/arc
 
 ## License
 
-OpenKOS is open-source software licensed under the [Apache 2.0 license](LICENSE).
+Dozo Stays is open-source software licensed under the [Apache 2.0 license](LICENSE).

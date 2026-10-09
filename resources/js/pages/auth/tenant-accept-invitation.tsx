@@ -64,7 +64,11 @@ export default function TenantAcceptInvitation({
                             />
                         </div>
 
-                        <Button className="mt-4 w-full" disabled={processing}>
+                        <Button
+                            variant="gradient"
+                            className="mt-4 w-full"
+                            disabled={processing}
+                        >
                             {processing && <Spinner />}
                             {t('Accept invitation')}
                         </Button>

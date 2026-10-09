@@ -80,9 +80,9 @@ export default function TenantPortalLayout({ children }: AppLayoutProps) {
                                             key={item.title}
                                             href={item.href}
                                             className={cn(
-                                                'rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted',
+                                                'rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-surface-lime hover:text-brand',
                                                 active &&
-                                                    'bg-muted text-foreground',
+                                                    'bg-surface-lime text-brand',
                                             )}
                                             onClick={() =>
                                                 setMobileNavigationOpen(false)

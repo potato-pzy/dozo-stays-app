@@ -25,7 +25,7 @@ export default function PublicListingLayout({ children }: PropsWithChildren) {
                     >
                         <Link
                             href={login()}
-                            className="rounded-md px-3 py-2 transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                            className="rounded-full border border-border px-4 py-2 transition-colors hover:border-transparent hover:bg-surface-lime hover:text-brand focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                         >
                             Log in
                         </Link>
@@ -33,7 +33,7 @@ export default function PublicListingLayout({ children }: PropsWithChildren) {
                 </div>
             </header>
             <main className="flex-1">{children}</main>
-            <footer className="mt-16 border-t bg-muted/20">
+            <footer className="mt-16 border-t-2 border-primary bg-muted/20">
                 <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-1 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
                     <p>{t('© :site_name', { site_name: setting.site_name })}</p>
                     <p>{t('Property listings')}</p>

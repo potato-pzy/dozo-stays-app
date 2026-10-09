@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Invoice;
 use App\Models\PaymentAttempt;
+use App\Services\Payments\MoneyConverter;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use OpenKOS\Core\Enums\PaymentStatus;
 
@@ -23,7 +24,7 @@ class PaymentAttemptFactory extends Factory
             'reference' => fake()->unique()->uuid(),
             'provider_reference' => fake()->unique()->uuid(),
             'amount' => fake()->numberBetween(500_000, 3_000_000),
-            'currency' => 'IDR',
+            'currency' => app(MoneyConverter::class)->normalizeCurrency(),
             'status' => PaymentStatus::Pending,
             'expires_at' => now()->addHour(),
             'checkout_instructions' => [

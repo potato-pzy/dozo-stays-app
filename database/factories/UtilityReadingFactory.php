@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Enums\UtilityReadingKind;
 use App\Models\UtilityMeter;
 use App\Models\UtilityReading;
+use App\Services\Payments\MoneyConverter;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -35,7 +36,7 @@ class UtilityReadingFactory extends Factory
             'consumption' => '100',
             'adjustment_consumption' => null,
             'rate' => '1000',
-            'currency' => 'IDR',
+            'currency' => app(MoneyConverter::class)->normalizeCurrency(),
             'reference' => null,
             'corrects_reading_id' => null,
         ];

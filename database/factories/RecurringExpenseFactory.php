@@ -6,6 +6,7 @@ use App\Enums\BillingUnit;
 use App\Models\ExpenseCategory;
 use App\Models\Property;
 use App\Models\RecurringExpense;
+use App\Services\Payments\MoneyConverter;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -24,7 +25,7 @@ class RecurringExpenseFactory extends Factory
             'property_id' => Property::factory(),
             'expense_category_id' => ExpenseCategory::factory(),
             'amount' => '500000.00',
-            'currency' => 'IDR',
+            'currency' => app(MoneyConverter::class)->normalizeCurrency(),
             'vendor' => fake()->company(),
             'description' => fake()->sentence(),
             'billing_interval' => 1,

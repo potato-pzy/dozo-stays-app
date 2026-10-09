@@ -126,7 +126,7 @@ export default function LeasePayments({
                     <Link
                         href={leaseInvoices.show.url([lease, payment.invoice])}
                         onClick={(event) => event.stopPropagation()}
-                        className="text-primary hover:underline"
+                        className="text-brand hover:underline"
                     >
                         {payment.invoice.reference ?? '—'}
                     </Link>

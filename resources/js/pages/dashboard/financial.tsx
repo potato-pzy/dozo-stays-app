@@ -485,7 +485,7 @@ function PerformanceTable({ rows }: { rows: FinancialPropertyPerformance[] }) {
                                     <td className="px-2 py-3">
                                         <button
                                             type="button"
-                                            className="group flex w-full min-w-0 items-center gap-2 rounded-md py-1 text-left font-medium transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                            className="group flex w-full min-w-0 items-center gap-2 rounded-md py-1 text-left font-medium transition-colors outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                             aria-expanded={isExpanded}
                                             aria-controls={detailId}
                                             onClick={() =>

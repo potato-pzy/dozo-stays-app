@@ -6,6 +6,7 @@ use App\Enums\ExpenseStatus;
 use App\Models\Expense;
 use App\Models\ExpenseCategory;
 use App\Models\Property;
+use App\Services\Payments\MoneyConverter;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -24,7 +25,7 @@ class ExpenseFactory extends Factory
             'property_id' => Property::factory(),
             'expense_category_id' => ExpenseCategory::factory(),
             'amount' => '100.00',
-            'currency' => 'IDR',
+            'currency' => app(MoneyConverter::class)->normalizeCurrency(),
             'expense_date' => now()->toDateString(),
             'vendor' => fake()->company(),
             'description' => fake()->sentence(),

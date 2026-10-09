@@ -67,9 +67,7 @@ export default function Index({
 
     return (
         <>
-            <PublicListingHead
-                metadata={metadata}
-            />
+            <PublicListingHead metadata={metadata} />
 
             <div className="mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
                 <section className="relative isolate overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-br from-primary/10 via-background to-secondary/60 px-6 py-8 shadow-sm sm:px-10 sm:py-10">
@@ -82,7 +80,7 @@ export default function Index({
                         aria-hidden="true"
                     />
                     <div className="relative max-w-2xl space-y-3">
-                        <p className="text-sm font-medium tracking-wide text-primary uppercase">
+                        <p className="text-sm font-medium tracking-wide text-brand uppercase">
                             {t('Find your next place')}
                         </p>
                         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -216,7 +214,7 @@ export default function Index({
                                                 )}
                                             </div>
                                             <CardHeader className="gap-2 px-5 pt-5">
-                                                <p className="text-xs font-semibold tracking-wide text-primary uppercase">
+                                                <p className="text-xs font-semibold tracking-wide text-brand uppercase">
                                                     {listing.type_label}
                                                 </p>
                                                 <CardTitle className="line-clamp-2 text-xl">

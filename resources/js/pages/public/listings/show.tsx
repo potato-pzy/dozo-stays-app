@@ -92,7 +92,7 @@ function WholePropertyOffering({
         >
             <div className="space-y-5">
                 <div>
-                    <p className="text-xs font-medium tracking-wide text-primary uppercase">
+                    <p className="text-xs font-medium tracking-wide text-brand uppercase">
                         {t('Rental offering')}
                     </p>
                     <h2
@@ -155,7 +155,7 @@ function WholePropertyOffering({
                     </div>
                     <p className="flex gap-2 text-xs leading-5 text-muted-foreground">
                         <Check
-                            className="mt-0.5 size-4 shrink-0 text-primary"
+                            className="mt-0.5 size-4 shrink-0 text-brand"
                             aria-hidden="true"
                         />
                         {t(
@@ -179,9 +179,7 @@ export default function Show({
 
     return (
         <>
-            <PublicListingHead
-                metadata={metadata}
-            />
+            <PublicListingHead metadata={metadata} />
 
             <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
                 <nav aria-label="Breadcrumb" className="text-sm">
@@ -260,7 +258,7 @@ export default function Show({
                                         >
                                             <AmenityIcon
                                                 icon={amenity.icon}
-                                                className="size-5 shrink-0 text-primary"
+                                                className="size-5 shrink-0 text-brand"
                                                 aria-hidden="true"
                                             />
                                             <span>{amenity.name}</span>

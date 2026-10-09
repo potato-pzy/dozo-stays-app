@@ -28,9 +28,9 @@ class UserInvitation extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject(__('You are invited to OpenKos'))
-            ->greeting(__('Welcome to OpenKos'))
-            ->line(__('You have been invited to manage properties in OpenKos.'))
+            ->subject(__('You are invited to Dozo Stays'))
+            ->greeting(__('Welcome to Dozo Stays'))
+            ->line(__('You have been invited to manage properties in Dozo Stays.'))
             ->line(__('Accept the invitation to set your password and activate your account.'))
             ->action(__('Accept Invitation'), $this->url)
             ->line(__('If you did not expect this invitation, you may ignore this email.'));

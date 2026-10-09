@@ -22,7 +22,7 @@ use Illuminate\Http\UploadedFile;
 
 uses()->beforeEach(function () {
     $this->seed([RoleAndPermissionSeeder::class, RegionAndCitySeeder::class]);
-    Setting::set('supported_currencies', ['IDR', 'USD']);
+    Setting::set('supported_currencies', ['INR', 'USD']);
     PropertyType::firstOrCreate([
         'slug' => 'boarding_house',
     ], [
@@ -82,7 +82,7 @@ it('imports expenses without requiring status and keeps optional business fields
     $category = ExpenseCategory::factory()->create(['slug' => 'expense-supplies']);
     $csv = implode("\n", [
         'property_slug,category_slug,reference,amount,currency,expense_date,vendor,description,notes',
-        "{$property->slug},{$category->slug},EXP-001,125000,IDR,2026-09-01,Vendor One,Replacement supplies,Imported from ledger",
+        "{$property->slug},{$category->slug},EXP-001,125000,INR,2026-09-01,Vendor One,Replacement supplies,Imported from ledger",
     ]);
 
     $preview = $this->actingAs($user)->post(route('data-transfer.preview'), [
@@ -108,7 +108,7 @@ it('imports expenses without requiring status and keeps optional business fields
         ->and($expense->expense_category_id)->toBe($category->id)
         ->and($expense->reference)->toBe('EXP-001')
         ->and($expense->amount)->toBe('125000.000')
-        ->and($expense->currency)->toBe('IDR')
+        ->and($expense->currency)->toBe('INR')
         ->and($expense->expense_date->format('Y-m-d'))->toBe('2026-09-01')
         ->and($expense->vendor)->toBe('Vendor One')
         ->and($expense->description)->toBe('Replacement supplies')
@@ -128,7 +128,7 @@ it('rejects blank and duplicate expense references including voided records', fu
         'dataset' => 'expenses',
         'file' => csvFile('expenses.csv', implode("\n", [
             'property_slug,category_slug,reference,amount,currency,expense_date',
-            "{$property->slug},{$category->slug},EXP-VOIDED,100,IDR,2026-09-01",
+            "{$property->slug},{$category->slug},EXP-VOIDED,100,INR,2026-09-01",
         ])),
     ]);
 
@@ -141,8 +141,8 @@ it('rejects blank and duplicate expense references including voided records', fu
         'dataset' => 'expenses',
         'file' => csvFile('expenses.csv', implode("\n", [
             'property_slug,category_slug,reference,amount,currency,expense_date',
-            "{$property->slug},{$category->slug},EXP-IN-FILE,100,IDR,2026-09-01",
-            "{$property->slug},{$category->slug},exp-in-file,200,IDR,2026-09-02",
+            "{$property->slug},{$category->slug},EXP-IN-FILE,100,INR,2026-09-01",
+            "{$property->slug},{$category->slug},exp-in-file,200,INR,2026-09-02",
         ])),
     ]);
 
@@ -155,7 +155,7 @@ it('rejects blank and duplicate expense references including voided records', fu
         'dataset' => 'expenses',
         'file' => csvFile('expenses.csv', implode("\n", [
             'property_slug,category_slug,reference,amount,currency,expense_date',
-            "{$property->slug},{$category->slug},,100,IDR,2026-09-01",
+            "{$property->slug},{$category->slug},,100,INR,2026-09-01",
         ])),
     ]);
 
@@ -168,7 +168,7 @@ it('rejects blank and duplicate expense references including voided records', fu
         'dataset' => 'expenses',
         'file' => csvFile('expenses.csv', implode("\n", [
             'property_slug,category_slug,reference,amount,currency,expense_date,status,voided_at,voided_by,void_reason',
-            "{$property->slug},{$category->slug},EXP-VOIDED-IMPORT,100,IDR,2026-09-01,voided,2026-09-02T10:00:00+00:00,{$user->id},Already voided",
+            "{$property->slug},{$category->slug},EXP-VOIDED-IMPORT,100,INR,2026-09-01,voided,2026-09-02T10:00:00+00:00,{$user->id},Already voided",
         ])),
     ]);
 
@@ -184,8 +184,8 @@ it('rechecks expense references at commit and rolls back the whole import on con
     $category = ExpenseCategory::factory()->create(['slug' => 'atomic-supplies']);
     $file = csvFile('expenses.csv', implode("\n", [
         'property_slug,category_slug,reference,amount,currency,expense_date',
-        "{$property->slug},{$category->slug},EXP-FIRST,100,IDR,2026-09-01",
-        "{$property->slug},{$category->slug},EXP-SECOND,200,IDR,2026-09-02",
+        "{$property->slug},{$category->slug},EXP-FIRST,100,INR,2026-09-01",
+        "{$property->slug},{$category->slug},EXP-SECOND,200,INR,2026-09-02",
     ]));
     $transfer = app(MasterDataTransferService::class);
     $result = $transfer->validate(DataTransferDataset::Expenses, $file, $user);
@@ -211,7 +211,7 @@ it('preserves strict expense money and date validation', function () {
         'dataset' => 'expenses',
         'file' => csvFile('expenses.csv', implode("\n", [
             'property_slug,category_slug,reference,amount,currency,expense_date',
-            "{$property->slug},{$category->slug},EXP-STRICT,100.50,IDR,09/01/2026",
+            "{$property->slug},{$category->slug},EXP-STRICT,100.501,INR,09/01/2026",
         ])),
     ]);
 
@@ -433,7 +433,7 @@ it('returns a clear commit error when rate currency settings change', function (
 
     expect($result->isValid())->toBeTrue();
 
-    Setting::set('supported_currencies', ['IDR']);
+    Setting::set('supported_currencies', ['INR']);
 
     expect(fn () => $transfer->commit(DataTransferDataset::UnitRates, $result, $user))
         ->toThrow(ImportCommitException::class, 'configuration changed after validation');
@@ -827,7 +827,7 @@ it('applies two-value unit rate currency export filters', function () {
 
     $response = $this->actingAs($user)->get(route('data-transfer.export', [
         'dataset' => 'unit-rates',
-        'currency' => 'IDR,USD',
+        'currency' => 'INR,USD',
     ]));
 
     $response->assertDownload('unit-rates-v1.csv');

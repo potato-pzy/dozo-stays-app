@@ -15,7 +15,7 @@ class InstallCommand extends Command
 {
     protected $signature = 'app:install {--fresh : Wipe all tables before migrating}';
 
-    protected $description = 'Setup the initial owner account for OpenKOS';
+    protected $description = 'Setup the initial owner account for Dozo Stays';
 
     public function handle(): int
     {
@@ -37,19 +37,19 @@ class InstallCommand extends Command
             return self::FAILURE;
         }
 
-        $siteName = $this->ask('What is the name of this installation?', 'OpenKOS');
+        $siteName = $this->ask('What is the name of this installation?', 'Dozo Stays');
 
         $country = $this->choice(
             'What country is this installation for?',
-            ['ID' => 'Indonesia', 'XX' => 'Other'],
-            'ID',
+            ['IN' => 'India', 'ID' => 'Indonesia', 'XX' => 'Other'],
+            'IN',
         );
 
         $appUrl = $this->ask('What is the application URL?', 'http://localhost');
 
         $timezone = $this->ask(
             'What timezone should be used?',
-            $country === 'ID' ? 'Asia/Jakarta' : 'UTC',
+            $country === 'ID' ? 'Asia/Jakarta' : ($country === 'IN' ? 'Asia/Kolkata' : 'UTC'),
         );
 
         $name = $this->ask('What is the owner\'s name?');
@@ -73,7 +73,7 @@ class InstallCommand extends Command
         Setting::set('site_name', $siteName);
         Setting::set('country_code', $country);
         Setting::set('locale', 'en');
-        $currency = $country === 'ID' ? 'IDR' : 'USD';
+        $currency = $country === 'ID' ? 'IDR' : ($country === 'IN' ? 'INR' : 'USD');
         Setting::set('currency', $currency);
         Setting::set('supported_currencies', [$currency]);
         Setting::set('timezone', $timezone);
@@ -97,7 +97,7 @@ class InstallCommand extends Command
         $role = SpatieRole::findOrCreate(Role::Owner->value);
         $user->assignRole($role);
 
-        $this->info('OpenKOS has been installed successfully!');
+        $this->info('Dozo Stays has been installed successfully!');
         $this->warn("Owner account created: {$name} ({$email})");
 
         return self::SUCCESS;

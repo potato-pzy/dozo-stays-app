@@ -328,7 +328,7 @@ The full FK inventory with per-constraint rationale is enforced by `tests/Featur
 ### Polymorphic Media Owner IDs
 
 The reusable `media` foundation stores `mediable_id` as an unsigned BIGINT,
-matching the integer primary keys used by current OpenKOS domain models. A
+matching the integer primary keys used by current Dozo Stays domain models. A
 plugin owner must use a compatible integer key before opting into `HasMedia`.
 UUID or other custom owner keys require a deliberate schema extension rather
 than being silently coerced by the generic media layer.

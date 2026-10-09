@@ -160,7 +160,7 @@ it('does not backfill historical occurrences after a cadence or start-date edit'
     expect($generated->refresh()->amount)->toBe('500000.000')
         ->and($generated->property_id)->toBe($recurringExpense->getRawOriginal('property_id'))
         ->and($generated->expense_category_id)->toBe($recurringExpense->getRawOriginal('expense_category_id'))
-        ->and($generated->currency)->toBe('IDR')
+        ->and($generated->currency)->toBe('INR')
         ->and($generated->vendor)->not->toBe('New vendor')
         ->and($generated->description)->not->toBe('Updated description')
         ->and($recurringExpense->refresh()->next_due_on->toDateString())->toBe('2026-02-15');

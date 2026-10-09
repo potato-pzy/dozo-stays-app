@@ -144,7 +144,7 @@ export function ActivityFeedItem({ entry }: { entry: RecentActivityEntry }) {
                     {entry.action_url && (
                         <Link
                             href={entry.action_url}
-                            className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-primary transition-colors hover:underline"
+                            className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-brand transition-colors hover:underline"
                         >
                             {t('View')} →
                         </Link>

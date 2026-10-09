@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement for OpenKOS
+about: Suggest an improvement for Dozo Stays
 title: ''
 labels: ''
 assignees: ''

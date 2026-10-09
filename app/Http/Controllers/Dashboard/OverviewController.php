@@ -180,7 +180,7 @@ class OverviewController extends Controller
             ->orderBy('name')
             ->get(['id', 'name']);
 
-        $countryCode = Setting::get('country_code', 'ID');
+        $countryCode = Setting::get('country_code', 'IN');
         $regions = Region::where('country_code', $countryCode)
             ->orderBy('name')
             ->get(['id', 'name']);
