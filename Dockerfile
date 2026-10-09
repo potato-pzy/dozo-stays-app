@@ -1,0 +1,31 @@
+FROM php:8.3-cli
+
+# Install system dependencies and PHP extensions
+RUN apt-get update && apt-get install -y \
+    git unzip curl libpq-dev libzip-dev \
+    nodejs npm \
+    && docker-php-ext-install pdo pdo_pgsql zip \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Install Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Install pnpm
+RUN npm install -g pnpm
+
+WORKDIR /app
+
+# Copy project
+COPY . .
+
+# Install PHP dependencies
+RUN composer install --no-dev --optimize-autoloader
+
+# Install frontend dependencies and build
+RUN pnpm install --frozen-lockfile && pnpm run build
+
+# Configure Laravel
+RUN php artisan config:clear
+
+# Start Laravel server
+CMD php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
