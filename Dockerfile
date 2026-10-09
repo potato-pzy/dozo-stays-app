@@ -18,8 +18,8 @@ WORKDIR /app
 # Copy project
 COPY . .
 
-# Install PHP dependencies
-RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist -vvv
+RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist || (cat /root/.composer/log/* 2>/dev/null || true; exit 1)
+
 # Install frontend dependencies and build
 RUN pnpm install --frozen-lockfile && pnpm run build
 
