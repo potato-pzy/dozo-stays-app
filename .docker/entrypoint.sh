@@ -13,6 +13,20 @@ should_optimize=false
 
 if [ "${1:-}" = "frankenphp" ]; then
     should_optimize=true
+
+    # Hosts without a release phase (e.g. Render Docker) can opt in via env:
+    # migrate on every web boot, and seed the demo dataset only when the
+    # users table is still empty (first boot).
+    if [ "${OPENKOS_RUN_MIGRATIONS:-false}" = "true" ]; then
+        php artisan migrate --force --ansi
+    fi
+
+    if [ "${OPENKOS_SEED_DEMO:-false}" = "true" ]; then
+        demo_users=$(php artisan tinker --execute='print(App\Models\User::query()->count());' 2>/dev/null | tr -cd '0-9')
+        if [ "${demo_users:-0}" -eq 0 ]; then
+            php artisan db:seed --force --ansi
+        fi
+    fi
 fi
 
 if [ "${1:-}" = "php" ] && [ "${2:-}" = "artisan" ]; then

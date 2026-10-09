@@ -95,3 +95,20 @@ Stable version tags publish `1.2.3`, `1.2`, `1`, and `latest`.
 
 Nightly builds publish `nightly` and an immutable tag containing the UTC build
 date and commit SHA. Nightly builds never move `latest`.
+
+## Render demo (free tier)
+
+`render.yaml` at the repo root is a Blueprint for a temporary demo: one free
+web service (Docker build from `.docker/php/Dockerfile.prod`) plus one free
+Postgres database. Deploy via Dashboard -> New -> Blueprint.
+
+The Blueprint is self-bootstrapping because Render Docker has no release
+phase: `OPENKOS_RUN_MIGRATIONS=true` migrates on web boot and
+`OPENKOS_SEED_DEMO=true` seeds the demo dataset once (users table empty).
+Demo login: `budi@openkos.com` / `password`.
+
+Free-tier limits (see `render.yaml` header): 15-minute sleep, no persistent
+disk (uploads are ephemeral), free Postgres expires after 30 days, SMTP is
+blocked (mail goes to the log), and there is no worker/scheduler, so queued
+and scheduled tasks do not run. Anything beyond a demo belongs on
+`compose.production.yaml`.

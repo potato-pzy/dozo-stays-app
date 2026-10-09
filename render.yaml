@@ -1,0 +1,70 @@
+# Dozo Stays — Render demo Blueprint (FREE tier).
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> select this repo.
+# Demo login after first boot: budi@openkos.com / password
+#   (owner; demo.staff@openkos.com and demo.tenant@openkos.com also work).
+#
+# FREE-TIER LIMITS YOU MUST KNOW (verified Oct 2026, Render docs):
+# - The web service sleeps after 15 min idle (~1 min cold start on wake).
+# - No persistent disks on free: uploads (KTPs, logos, PDFs) are LOST on
+#   every restart/redeploy. Do not demo document uploads as durable.
+# - The free Postgres EXPIRES 30 days after creation (+14-day grace, then
+#   deleted). This demo is temporary by design.
+# - Outgoing SMTP is blocked on free services, so MAIL_MAILER=log below:
+#   invitations/reminders "send" into the logs and app flows still complete.
+# - No worker/cron on this Blueprint (QUEUE_CONNECTION=sync runs jobs
+#   inline; the scheduler is omitted), so rent reminders and other
+#   scheduled tasks do NOT run automatically on the demo.
+#
+# If Render assigns a different hostname (name taken), update APP_URL to it.
+# For anything beyond a demo, use compose.production.yaml on a VPS.
+
+services:
+  - type: web
+    name: dozo-stays-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./.docker/php/Dockerfile.prod
+    dockerContext: .
+    healthCheckPath: /up
+    envVars:
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        value: https://dozo-stays-demo.onrender.com
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: dozo-stays-demo-db
+          property: connectionString
+      - key: DB_SSLMODE
+        value: require
+      - key: CACHE_STORE
+        value: database
+      - key: SESSION_DRIVER
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: MAIL_MAILER
+        value: log
+      - key: TRUSTED_PROXIES
+        value: "*"
+      # FrankenPHP's Caddyfile expands {$PORT}; Render routes to $PORT (10000).
+      - key: SERVER_NAME
+        value: ":{$PORT}"
+      # No release phase on Render Docker: migrate + seed once on web boot.
+      - key: OPENKOS_RUN_MIGRATIONS
+        value: true
+      - key: OPENKOS_SEED_DEMO
+        value: true
+
+databases:
+  - name: dozo-stays-demo-db
+    plan: free
