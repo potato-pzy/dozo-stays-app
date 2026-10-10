@@ -21,10 +21,10 @@ COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist || (cat /root/.composer/log/* 2>/dev/null || true; exit 1)
 
 # Install frontend dependencies and build
-RUN pnpm install --frozen-lockfile && pnpm run build
+RUN npm ci --ignore-scripts && npm run build
 
 # Configure Laravel
 RUN php artisan config:clear
 
-# Start Laravel server
-CMD php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
+# Start Laravel server (shell form so $PORT expands)
+CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
