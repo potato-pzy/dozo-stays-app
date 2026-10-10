@@ -26,5 +26,6 @@ RUN npm ci --ignore-scripts && npm run build
 # Configure Laravel
 RUN php artisan config:clear
 
-# Start Laravel server (shell form so $PORT expands)
-CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
+# Start Laravel server (shell form so $PORT expands).
+# Boot script migrates on every start and seeds demo data on first boot.
+CMD ["sh", "/app/.docker/boot-render.sh"]
