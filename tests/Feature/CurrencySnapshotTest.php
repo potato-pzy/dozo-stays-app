@@ -29,16 +29,16 @@ it('snapshots currency through the billing chain at creation', function () {
 it('keeps non-null snapshots immutable', function () {
     $invoice = Invoice::factory()->create(['currency' => 'USD']);
 
-    expect(fn () => $invoice->update(['currency' => 'IDR']))
+    expect(fn () => $invoice->update(['currency' => 'INR']))
         ->toThrow(LogicException::class);
 });
 
 it('resolves legacy null currency through current settings without persisting it', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
     $invoice = Invoice::factory()->create();
     DB::table('invoices')->whereKey($invoice->id)->update(['currency' => null]);
 
-    expect($invoice->fresh()->currency)->toBe('IDR');
+    expect($invoice->fresh()->currency)->toBe('INR');
 
     expect(DB::table('invoices')->whereKey($invoice->id)->value('currency'))->toBeNull();
 });
@@ -53,7 +53,7 @@ it('resolves legacy null currency using a later configured currency', function (
 });
 
 it('inherits the default rate currency when no rate is selected', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
     $unit = Unit::factory()->create();
     $unit->rates()->update([
         'amount' => '12.50',
@@ -83,9 +83,9 @@ it('inherits the default rate currency when no rate is selected', function () {
 });
 
 it('rejects generating invoices from legacy amounts invalid for the resolved currency', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
     $lease = Lease::factory()->create([
-        'rent_amount' => '1.50',
+        'rent_amount' => '1.501',
         'start_date' => '2026-08-01',
     ]);
     DB::table('leases')->whereKey($lease->id)->update(['currency' => null]);
@@ -97,7 +97,7 @@ it('rejects generating invoices from legacy amounts invalid for the resolved cur
 });
 
 it('rejects moving a lease onto a rate with a different currency', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
     $sourceUnit = Unit::factory()->create();
     $targetUnit = Unit::factory()->create();
     $tenant = Tenant::factory()->create();
@@ -121,7 +121,7 @@ it('rejects moving a lease onto a rate with a different currency', function () {
 });
 
 it('rejects merging a lease into an occupied unit with a different currency', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
     $sourceUnit = Unit::factory()->create();
     $targetUnit = Unit::factory()->create(['capacity' => 2]);
     $sourceTenant = Tenant::factory()->create();
@@ -135,7 +135,7 @@ it('rejects merging a lease into an occupied unit with a different currency', fu
     Lease::factory()->create([
         'unit_id' => $targetUnit->id,
         'primary_tenant_id' => $targetTenant->id,
-        'currency' => 'IDR',
+        'currency' => 'INR',
         'status' => LeaseStatus::Active,
     ]);
 
@@ -152,7 +152,7 @@ it('rejects merging a lease into an occupied unit with a different currency', fu
 });
 
 it('does not use inactive rates when moving a lease', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
     $sourceUnit = Unit::factory()->create();
     $targetUnit = Unit::factory()->create();
     $targetUnit->rates()->create([
@@ -183,7 +183,7 @@ it('does not use inactive rates when moving a lease', function () {
 });
 
 it('rejects invalid legacy amounts when moving a lease', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
     $sourceUnit = Unit::factory()->create();
     $targetUnit = Unit::factory()->create();
     $tenant = Tenant::factory()->create();
@@ -191,7 +191,7 @@ it('rejects invalid legacy amounts when moving a lease', function () {
         'unit_id' => $sourceUnit->id,
         'primary_tenant_id' => $tenant->id,
         'rent_amount' => '1000000',
-        'deposit_amount' => '1.50',
+        'deposit_amount' => '1.501',
         'start_date' => '2026-08-01',
         'status' => LeaseStatus::Active,
     ]);

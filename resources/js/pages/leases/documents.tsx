@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import type { TableColumn } from '@/components/data-table';
+import { DocumentPreview } from '@/components/shared';
 import { PluginRegion } from '@/components/shared/plugin-region';
 import { WorkspaceTable } from '@/components/shared/workspace-table';
 import { formatDate, formatPeriod } from '@/lib/formatters';
@@ -10,51 +12,6 @@ import type {
     WorkspaceLease,
 } from '@/types';
 import { LeaseLayout } from './layout';
-
-const columns: TableColumn<ProofRow>[] = [
-    {
-        key: 'original_name',
-        label: 'Name',
-        sortable: true,
-        className: 'font-medium',
-        render: (d) => (
-            <a
-                href={paymentRoutes.proof.url({
-                    payment: d.payment_id,
-                    proof: d.id,
-                })}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="hover:underline"
-            >
-                {d.original_name}
-            </a>
-        ),
-    },
-    {
-        key: '_period',
-        label: 'Payment period',
-        className: 'text-muted-foreground',
-        render: (d) =>
-            d.payment?.invoice?.period_start
-                ? formatPeriod(d.payment.invoice.period_start)
-                : '—',
-    },
-    {
-        key: 'mime_type',
-        label: 'Type',
-        sortable: true,
-        className: 'text-xs text-muted-foreground',
-    },
-    {
-        key: 'created_at',
-        label: 'Uploaded',
-        sortable: true,
-        className: 'text-muted-foreground tabular-nums',
-        render: (d) => formatDate(d.created_at),
-    },
-];
 
 export default function LeaseDocuments({
     lease,
@@ -73,6 +30,51 @@ export default function LeaseDocuments({
     per_page?: number;
     table: TableMeta;
 }) {
+    const [preview, setPreview] = useState<ProofRow | null>(null);
+
+    const columns: TableColumn<ProofRow>[] = [
+        {
+            key: 'original_name',
+            label: 'Name',
+            sortable: true,
+            className: 'font-medium',
+            render: (d) => (
+                <button
+                    type="button"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        setPreview(d);
+                    }}
+                    className="hover:underline"
+                >
+                    {d.original_name}
+                </button>
+            ),
+        },
+        {
+            key: '_period',
+            label: 'Payment period',
+            className: 'text-muted-foreground',
+            render: (d) =>
+                d.payment?.invoice?.period_start
+                    ? formatPeriod(d.payment.invoice.period_start)
+                    : '—',
+        },
+        {
+            key: 'mime_type',
+            label: 'Type',
+            sortable: true,
+            className: 'text-xs text-muted-foreground',
+        },
+        {
+            key: 'created_at',
+            label: 'Uploaded',
+            sortable: true,
+            className: 'text-muted-foreground tabular-nums',
+            render: (d) => formatDate(d.created_at),
+        },
+    ];
+
     return (
         <LeaseLayout lease={lease} activeTab="documents">
             <PluginRegion name="workspace-tab-documents">
@@ -91,6 +93,18 @@ export default function LeaseDocuments({
                     emptyMessage="No payment proofs uploaded yet."
                 />
             </PluginRegion>
+
+            {preview && (
+                <DocumentPreview
+                    src={paymentRoutes.proof.url({
+                        payment: preview.payment_id,
+                        proof: preview.id,
+                    })}
+                    mimeType={preview.mime_type}
+                    title={preview.original_name}
+                    onClose={() => setPreview(null)}
+                />
+            )}
         </LeaseLayout>
     );
 }

@@ -32,7 +32,7 @@ import tenants from '@/routes/tenants';
 import type { Tenant, TenantDocument } from '@/types';
 
 const TYPE_LABELS: Record<string, string> = {
-    ktp: 'KTP',
+    ktp: 'ID Card',
     passport: 'Passport',
     lease: 'Lease/Agreement',
     supporting: 'Supporting',
@@ -209,7 +209,7 @@ export default function TenantDocumentsSheet({
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="ktp">
-                                                KTP
+                                                {t('ID Card')}
                                             </SelectItem>
                                             <SelectItem value="passport">
                                                 {t('Passport')}

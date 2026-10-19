@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 
 class MaintenanceSeeder extends Seeder
 {
-    private const PROPERTY_SLUG = 'ope-184-demo-kos-anggrek-residence';
+    private const PROPERTY_SLUG = 'ope-184-demo-sunrise-nest';
 
     public function run(): void
     {
@@ -24,7 +24,7 @@ class MaintenanceSeeder extends Seeder
             $property = Property::query()->where('slug', self::PROPERTY_SLUG)->firstOrFail();
             $staff = User::query()->where('email', 'demo.staff@openkos.com')->firstOrFail();
             $tenant = User::query()->where('email', 'demo.tenant@openkos.com')->firstOrFail();
-            $owner = User::query()->where('email', 'budi@openkos.com')->firstOrFail();
+            $owner = User::query()->where('email', 'arjun@openkos.com')->firstOrFail();
             $maintenanceUnit = $this->unit($property, 'C1');
             $maintenanceUnit->forceFill(['status' => UnitStatus::Maintenance])->saveQuietly();
 

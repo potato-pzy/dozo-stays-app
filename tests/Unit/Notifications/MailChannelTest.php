@@ -110,7 +110,7 @@ test('RentReminder via returns only configured channels', function () {
         periodEnd: '2026-08-31',
         dueDate: '2026-08-01',
         amount: 1500000,
-        currency: 'IDR',
+        currency: 'INR',
     );
 
     $reminder = new RentReminder($event);
@@ -129,7 +129,7 @@ test('RentReminder still renders events without invoice context', function () {
         periodEnd: '2026-08-31',
         dueDate: '2026-08-01',
         amount: 150000000,
-        currency: 'IDR',
+        currency: 'INR',
     );
 
     $reminder = new RentReminder($event);
@@ -154,7 +154,7 @@ test('RentReminder replaces every documented custom template placeholder', funct
         periodEnd: '2026-08-31',
         dueDate: '2026-08-01',
         amount: 150000000,
-        currency: 'IDR',
+        currency: 'INR',
         overdueDays: 3,
     );
 
@@ -187,7 +187,7 @@ test('RentReminder selects templates by reminder type', function () {
             periodEnd: '2026-08-31',
             dueDate: '2026-08-01',
             amount: 150000000,
-            currency: 'IDR',
+            currency: 'INR',
             overdueDays: $type === ReminderType::Overdue ? 3 : null,
         );
 
@@ -212,7 +212,7 @@ test('RentReminder only includes optional invoice placeholders when configured',
         periodEnd: '2026-08-31',
         dueDate: '2026-08-01',
         amount: 150000000,
-        currency: 'IDR',
+        currency: 'INR',
     );
 
     expect((new RentReminder($event))->toLog((object) ['name' => 'Ayu']))

@@ -10,13 +10,13 @@ use Database\Seeders\RoleAndPermissionSeeder;
 
 uses()->beforeEach(function (): void {
     $this->seed(RoleAndPermissionSeeder::class);
-    Setting::set('supported_currencies', ['IDR', 'USD']);
-    Setting::set('currency', 'IDR');
+    Setting::set('supported_currencies', ['INR', 'USD']);
+    Setting::set('currency', 'INR');
 });
 
 function propertyRatePayload(
     string $amount = '2500000',
-    string $currency = 'IDR',
+    string $currency = 'INR',
     int $interval = 1,
     string $unit = 'day',
     bool $active = true,
@@ -90,7 +90,7 @@ describe('property pricing', function (): void {
 
         expect($rate->property_id)->toBe($property->id)
             ->and($rate->amount)->toBe('2500000.000')
-            ->and($rate->currency)->toBe('IDR')
+            ->and($rate->currency)->toBe('INR')
             ->and($rate->billing_unit)->toBe(BillingUnit::Day)
             ->and($property->units()->count())->toBe(0);
     });
@@ -104,7 +104,7 @@ describe('property pricing', function (): void {
         $this->actingAs($owner)
             ->put(route('properties.pricing.update', $property), [
                 'updated_at' => $property->updated_at->toISOString(),
-                'rates' => [propertyRatePayload('12000000', 'IDR', 1, 'week')],
+                'rates' => [propertyRatePayload('12000000', 'INR', 1, 'week')],
             ])
             ->assertRedirect()
             ->assertSessionHasNoErrors();
@@ -174,7 +174,7 @@ describe('property pricing', function (): void {
         $preferredRate = PropertyRate::factory()->for($property)->create([
             'billing_unit' => BillingUnit::Month,
             'amount' => '35000000',
-            'currency' => 'IDR',
+            'currency' => 'INR',
         ]);
 
         expect($property->defaultActivePropertyRate()?->is($preferredRate))->toBeTrue();
@@ -187,7 +187,7 @@ describe('property pricing', function (): void {
         ]);
         PropertyRate::factory()->for($property)->create([
             'billing_unit' => BillingUnit::Day,
-            'currency' => 'IDR',
+            'currency' => 'INR',
         ]);
 
         $this->actingAs($owner)
@@ -208,7 +208,7 @@ describe('property pricing', function (): void {
             ->put(route('properties.pricing.update', $property), [
                 'updated_at' => $property->updated_at->toISOString(),
                 'rates' => [
-                    propertyRatePayload('2500000', 'IDR'),
+                    propertyRatePayload('2500000', 'INR'),
                     propertyRatePayload('2500', 'USD'),
                 ],
             ])
@@ -227,7 +227,7 @@ describe('property pricing', function (): void {
         $this->actingAs($owner)
             ->put(route('properties.pricing.update', $property), [
                 'updated_at' => $property->updated_at->toISOString(),
-                'rates' => [propertyRatePayload('2500000.50')],
+                'rates' => [propertyRatePayload('2500000.123')],
             ])
             ->assertSessionHasErrors('rates.0.amount');
 
@@ -288,7 +288,7 @@ describe('property pricing', function (): void {
         $this->actingAs($owner)
             ->put(route('properties.pricing.update', $property), [
                 'updated_at' => $staleUpdatedAt,
-                'rates' => [array_merge(propertyRatePayload('3000000', 'IDR', 1, 'month'), [
+                'rates' => [array_merge(propertyRatePayload('3000000', 'INR', 1, 'month'), [
                     'id' => $rate->id,
                 ])],
             ])

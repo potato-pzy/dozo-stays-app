@@ -3,12 +3,14 @@
 use App\Actions\Payments\StartGatewayPayment;
 use App\Enums\InvoiceStatus;
 use App\Enums\PaymentStatus;
+use App\Enums\Permission;
 use App\Models\Invoice;
 use App\Models\Lease;
 use App\Models\LeaseUnitHistory;
 use App\Models\Media;
 use App\Models\Payment;
 use App\Models\PaymentAttempt;
+use App\Models\Role;
 use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\User;
@@ -718,12 +720,12 @@ test('tenant submits a pending invoice payment for verification', function () {
             'amount' => 1,
             'payment_method' => 'transfer',
             'paid_at' => now()->toDateString(),
-        ]);
+        ])
+        ->assertSessionHasErrors('proof');
 
-    $paymentWithoutProof = $invoice->payments()->latest('id')->first();
-
-    expect($paymentWithoutProof->status)->toBe(PaymentStatus::Pending)
-        ->and($paymentWithoutProof->confirmed_by)->toBeNull();
+    expect($invoice->payments()->count())->toBe(1)
+        ->and($payment->status)->toBe(PaymentStatus::Pending)
+        ->and($payment->confirmed_by)->toBeNull();
 
     $owner = User::factory()->owner()->create();
 
@@ -770,6 +772,7 @@ test('tenant cannot submit a payment for another tenants invoice', function () {
             'amount' => 1_500_000,
             'payment_method' => 'transfer',
             'paid_at' => now()->toDateString(),
+            'proof' => UploadedFile::fake()->image('proof.jpg'),
         ])
         ->assertNotFound();
 });
@@ -791,6 +794,7 @@ test('tenant cannot overpay or submit to a non-payable invoice', function () {
             'amount' => 1_500_001,
             'payment_method' => 'transfer',
             'paid_at' => now()->toDateString(),
+            'proof' => UploadedFile::fake()->image('proof.jpg'),
         ])
         ->assertSessionHasErrors('amount');
 
@@ -804,6 +808,7 @@ test('tenant cannot overpay or submit to a non-payable invoice', function () {
         'amount' => 500_001,
         'payment_method' => 'transfer',
         'paid_at' => now()->toDateString(),
+        'proof' => UploadedFile::fake()->image('proof.jpg'),
     ])->assertStatus(422);
 
     $invoice->update([
@@ -816,6 +821,7 @@ test('tenant cannot overpay or submit to a non-payable invoice', function () {
         'amount' => 1,
         'payment_method' => 'transfer',
         'paid_at' => now()->toDateString(),
+        'proof' => UploadedFile::fake()->image('proof.jpg'),
     ])->assertSessionHasErrors('invoice_id');
 });
 
@@ -885,4 +891,129 @@ test('tenant login redirects to portal dashboard', function () {
         'email' => 'tenant@example.com',
         'password' => 'password',
     ])->assertRedirect(route('portal.dashboard'));
+});
+
+test('portal billing exposes a downloadable payment QR payload for invoices', function () {
+    $tenantUser = User::factory()->create();
+    $tenant = Tenant::factory()->withUser($tenantUser)->create();
+    $lease = Lease::factory()->create(['primary_tenant_id' => $tenant->id]);
+    $invoice = Invoice::factory()->create([
+        'lease_id' => $lease->id,
+        'total' => 1_500_000,
+        'amount_paid' => 0,
+        'status' => InvoiceStatus::Pending,
+    ]);
+
+    $this->actingAs($tenantUser)
+        ->get(route('portal.billing.index'))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->component('tenant-portal/payments/index')
+            ->where('actionableInvoices.data.0.id', $invoice->id)
+            ->where(
+                'actionableInvoices.data.0.payment_qr_payload',
+                fn ($payload) => is_string($payload) && $payload !== ''
+            ));
+
+    $this->actingAs($tenantUser)
+        ->get(route('portal.billing.invoices.show', $invoice))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->component('tenant-portal/payments/invoice')
+            ->where(
+                'invoice.payment_qr_payload',
+                fn ($payload) => is_string($payload) && str_contains($payload, 'Rent')
+            ));
+});
+
+test('staff see tenant payment proofs on the tenant profile and can approve them', function () {
+    Storage::fake('local');
+
+    $tenantUser = User::factory()->create();
+    $tenant = Tenant::factory()->withUser($tenantUser)->create();
+    $lease = Lease::factory()->create(['primary_tenant_id' => $tenant->id]);
+    $invoice = Invoice::factory()->create([
+        'lease_id' => $lease->id,
+        'total' => 1_500_000,
+        'amount_paid' => 0,
+        'status' => InvoiceStatus::Pending,
+    ]);
+
+    $this->actingAs($tenantUser)
+        ->post(route('portal.billing.store'), [
+            'invoice_id' => $invoice->id,
+            'amount' => 1_500_000,
+            'payment_method' => 'upi',
+            'paid_at' => now()->toDateString(),
+            'proof' => UploadedFile::fake()->image('upi-screenshot.png'),
+        ])
+        ->assertRedirect();
+
+    $payment = $invoice->payments()->sole();
+
+    expect($payment->payment_method)->toBe('upi')
+        ->and($payment->status)->toBe(PaymentStatus::Pending)
+        ->and($payment->proofs)->toHaveCount(1);
+
+    $staff = User::factory()->staff()->create();
+    $staff->properties()->attach($lease->property_id);
+
+    $this->actingAs($staff)
+        ->get(route('tenants.show', $tenant))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->component('tenants/show')
+            ->has('pendingPayments', 1)
+            ->where('pendingPayments.0.id', $payment->id)
+            ->has('pendingPayments.0.proofs', 1)
+            ->where('pendingPayments.0.proofs.0.original_name', 'upi-screenshot.png'));
+
+    $this->actingAs($staff)
+        ->post(route('payments.verify', $payment), ['action' => 'confirm'])
+        ->assertRedirect();
+
+    expect($payment->fresh()->status)->toBe(PaymentStatus::Confirmed)
+        ->and($invoice->fresh()->amount_paid)->toBe('1500000.000')
+        ->and($invoice->fresh()->status)->toBe(InvoiceStatus::Paid);
+
+    $this->actingAs($staff)
+        ->get(route('tenants.show', $tenant))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page->has('pendingPayments', 0));
+});
+
+test('staff without the payment verification permission cannot approve payments', function () {
+    $tenantUser = User::factory()->create();
+    $tenant = Tenant::factory()->withUser($tenantUser)->create();
+    $lease = Lease::factory()->create(['primary_tenant_id' => $tenant->id]);
+    $invoice = Invoice::factory()->create([
+        'lease_id' => $lease->id,
+        'total' => 1_500_000,
+        'amount_paid' => 0,
+        'status' => InvoiceStatus::Pending,
+    ]);
+
+    $this->actingAs($tenantUser)
+        ->post(route('portal.billing.store'), [
+            'invoice_id' => $invoice->id,
+            'amount' => 1_500_000,
+            'payment_method' => 'upi',
+            'paid_at' => now()->toDateString(),
+            'proof' => UploadedFile::fake()->image('upi-screenshot.png'),
+        ])
+        ->assertRedirect();
+
+    $payment = $invoice->payments()->sole();
+
+    $viewer = User::factory()->create();
+    $viewerRole = Role::findOrCreate('payment-viewer');
+    $viewerRole->syncPermissions([Permission::TenantsView->value]);
+    $viewer->syncRoles([$viewerRole]);
+
+    $this->actingAs($viewer)
+        ->post(route('payments.verify', $payment), ['action' => 'confirm'])
+        ->assertForbidden();
+
+    expect($payment->fresh()->status)->toBe(PaymentStatus::Pending)
+        ->and($invoice->fresh()->amount_paid)->toBe('0.000');
 });

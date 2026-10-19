@@ -238,7 +238,7 @@ export default function TenantDetailSheet({
 
                             <div>
                                 <p className="text-xs font-medium text-muted-foreground uppercase">
-                                    {t('ID Card (KTP)')}
+                                    {t('ID Card')}
                                 </p>
                                 <p className="mt-1 text-sm tabular-nums">
                                     {tenant.id_card_number ?? '—'}

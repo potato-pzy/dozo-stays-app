@@ -112,8 +112,8 @@ it('uses the existing currency minor-unit validation', function (): void {
         ->post(route('expenses.store'), [
             'property_id' => Property::factory()->create()->id,
             'expense_category_id' => ExpenseCategory::factory()->create()->id,
-            'amount' => '1.1',
-            'currency' => 'IDR',
+            'amount' => '1.123',
+            'currency' => 'INR',
             'expense_date' => '2026-09-01',
         ])
         ->assertSessionHasErrors('amount');

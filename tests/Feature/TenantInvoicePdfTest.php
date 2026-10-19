@@ -35,12 +35,12 @@ function createTenantInvoicePdfFixture(?User $user = null): array
 {
     $user ??= User::factory()->create();
     $tenant = Tenant::factory()->withUser($user)->create([
-        'phone' => '+62 812 3456 7890',
+        'phone' => '+91 812 3456 7890',
     ]);
     $user->update(['email' => 'john@example.com']);
     $property = Property::factory()->create([
-        'name' => 'Kos Sriwijaya',
-        'address' => 'Jalan Merdeka 10',
+        'name' => 'Greenview Residency',
+        'address' => '10, MG Road',
         'postal_code' => '40123',
     ]);
     $unit = Unit::factory()->create([
@@ -67,9 +67,9 @@ function createTenantInvoicePdfFixture(?User $user = null): array
 function renderTenantInvoicePdfView(Invoice $invoice): string
 {
     return view('invoices.pdf', [
-        'currency' => 'IDR',
+        'currency' => 'INR',
         'invoice' => $invoice,
-        'locale' => 'id',
+        'locale' => 'en',
         'siteName' => 'Dozo Stays',
     ])->render();
 }
@@ -240,7 +240,7 @@ test('invoice PDF fingerprints change when the display timezone changes', functi
         config(['app.display_timezone' => 'UTC']);
         $before = $artifact->fingerprint($fixture['invoice']);
 
-        config(['app.display_timezone' => 'Asia/Jakarta']);
+        config(['app.display_timezone' => 'Asia/Kolkata']);
         $after = $artifact->fingerprint($fixture['invoice']);
     } finally {
         config(['app.display_timezone' => $originalTimezone]);
@@ -280,22 +280,22 @@ test('invoice PDF view reflects the current aggregate for each payable state', f
     $expectedLabel = $expectedStatus === InvoiceStatus::Partial
         ? 'Partially Paid'
         : $expectedStatus->label();
-    $expectedLabel = __($expectedLabel, [], 'id');
+    $expectedLabel = __($expectedLabel, [], 'en');
 
     expect($invoice->status)->toBe($expectedStatus)
         ->and($html)
         ->toContain($invoice->reference)
         ->toContain($fixture['lease']->reference)
-        ->toContain('Kos Sriwijaya')
+        ->toContain('Greenview Residency')
         ->toContain('Unit A-01')
-        ->toContain(__('Bill To', [], 'id'))
+        ->toContain(__('Bill To', [], 'en'))
         ->toContain(e($fixture['tenant']->name))
-        ->toContain(__('Tenant ID', [], 'id').' '.$fixture['tenant']->id)
+        ->toContain(__('Tenant ID', [], 'en').' '.$fixture['tenant']->id)
         ->toContain('john@example.com')
-        ->toContain('+62 812 3456 7890')
-        ->toContain((string) Number::currency((float) $invoice->total, in: 'IDR', locale: 'id', precision: 0))
-        ->toContain((string) Number::currency((float) $invoice->amount_paid, in: 'IDR', locale: 'id', precision: 0))
-        ->toContain((string) Number::currency((float) $invoice->outstanding, in: 'IDR', locale: 'id', precision: 0))
+        ->toContain('+91 812 3456 7890')
+        ->toContain((string) Number::currency((float) $invoice->total, in: 'INR', locale: 'en', precision: 2))
+        ->toContain((string) Number::currency((float) $invoice->amount_paid, in: 'INR', locale: 'en', precision: 2))
+        ->toContain((string) Number::currency((float) $invoice->outstanding, in: 'INR', locale: 'en', precision: 2))
         ->toContain($expectedLabel)
         ->toContain('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;')
         ->not->toContain('<script>');
@@ -333,17 +333,17 @@ test('invoice PDF renders confirmed payment details and history', function () {
     $html = renderTenantInvoicePdfView($invoice);
 
     expect($html)
-        ->toContain(__('Payments', [], 'id'))
-        ->toContain(__('Bank Transfer', [], 'id'))
+        ->toContain(__('Payments', [], 'en'))
+        ->toContain(__('Bank Transfer', [], 'en'))
         ->toContain('PAY20260021')
-        ->toContain(__('Total paid', [], 'id'))
-        ->toContain(__('Outstanding', [], 'id'))
-        ->toContain(__('Generated on', [], 'id'))
+        ->toContain(__('Total paid', [], 'en'))
+        ->toContain(__('Outstanding', [], 'en'))
+        ->toContain(__('Generated on', [], 'en'))
         ->toContain('UTC');
 });
 
 test('invoice PDF formats verified timestamps in the configured timezone', function () {
-    config(['app.display_timezone' => 'Asia/Jakarta']);
+    config(['app.display_timezone' => 'Asia/Kolkata']);
 
     $fixture = createTenantInvoicePdfFixture();
     $invoice = $fixture['invoice'];
@@ -358,7 +358,7 @@ test('invoice PDF formats verified timestamps in the configured timezone', funct
     $invoice->append(['outstanding', 'display_status']);
 
     expect(renderTenantInvoicePdfView($invoice))
-        ->toContain('30 Jul 2026, 06:30');
+        ->toContain('30 Jul 2026, 05:00');
 });
 
 test('invoice PDF derives overdue status at the end-of-day boundary', function () {
@@ -368,14 +368,14 @@ test('invoice PDF derives overdue status at the end-of-day boundary', function (
     $invoice->append(['outstanding', 'display_status']);
 
     expect($invoice->display_status)->toBe('pending')
-        ->and(renderTenantInvoicePdfView($invoice))->toContain(__('Pending', [], 'id'));
+        ->and(renderTenantInvoicePdfView($invoice))->toContain(__('Pending', [], 'en'));
 
     $invoice->update(['due_date' => '2026-08-04']);
     $invoice->refresh()->load(['lease.unit.property', 'lineItems']);
     $invoice->append(['outstanding', 'display_status']);
 
     expect($invoice->display_status)->toBe('overdue')
-        ->and(renderTenantInvoicePdfView($invoice))->toContain(__('Overdue', [], 'id'));
+        ->and(renderTenantInvoicePdfView($invoice))->toContain(__('Overdue', [], 'en'));
 });
 
 test('invoice PDF handles missing references and line items', function () {
@@ -388,7 +388,7 @@ test('invoice PDF handles missing references and line items', function () {
 
     expect(renderTenantInvoicePdfView($invoice))
         ->toContain("#{$invoice->id}")
-        ->toContain(__('No itemized charges.', [], 'id'));
+        ->toContain(__('No itemized charges.', [], 'en'));
 
     $this->actingAs($fixture['user'])
         ->get(route('portal.billing.invoices.download', $invoice))

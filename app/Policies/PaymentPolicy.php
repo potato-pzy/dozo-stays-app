@@ -15,7 +15,14 @@ class PaymentPolicy
             return true;
         }
 
-        return $user->properties->contains('id', $payment->invoice->lease->property_id);
+        if ($user->properties->contains('id', $payment->invoice->lease->property_id)) {
+            return true;
+        }
+
+        $tenant = $user->tenant;
+
+        return $tenant !== null
+            && $payment->invoice->lease->tenants->contains('id', $tenant->id);
     }
 
     public function create(User $user, Lease $lease): bool

@@ -69,16 +69,16 @@ describe('CRUD', function () {
         $user = User::factory()->owner()->create();
 
         $this->actingAs($user)->post(route('tenants.store'), [
-            'name' => 'Budi Santoso',
-            'phone' => '+6281234567890',
-            'id_card_number' => '3273010203040005',
+            'name' => 'Aarav Sharma',
+            'phone' => '+9181234567890',
+            'id_card_number' => '100000000005',
         ]);
 
         $tenant = Tenant::first();
 
         expect($tenant)->not->toBeNull();
-        expect($tenant->name)->toBe('Budi Santoso');
-        expect($tenant->phone)->toBe('+6281234567890');
+        expect($tenant->name)->toBe('Aarav Sharma');
+        expect($tenant->phone)->toBe('+9181234567890');
     });
 
     it('validates required fields on create', function () {
@@ -392,7 +392,7 @@ describe('unit assignment pricing', function () {
     });
 
     it('uses the existing lease currency when adding a tenant', function () {
-        Setting::set('currency', 'IDR');
+        Setting::set('currency', 'INR');
         $user = User::factory()->owner()->create();
         $tenantA = Tenant::factory()->create();
         $tenantB = Tenant::factory()->create();
@@ -434,7 +434,7 @@ describe('unit assignment pricing', function () {
     });
 
     it('does not replace null legacy lease terms when adding a tenant', function () {
-        Setting::set('currency', 'IDR');
+        Setting::set('currency', 'INR');
         $user = User::factory()->owner()->create();
         $tenantA = Tenant::factory()->create();
         $tenantB = Tenant::factory()->create();
@@ -443,7 +443,7 @@ describe('unit assignment pricing', function () {
             'primary_tenant_id' => $tenantA->id,
             'unit_id' => $unit->id,
             'rent_amount' => null,
-            'currency' => 'IDR',
+            'currency' => 'INR',
             'start_date' => '2026-06-01',
         ]);
         $unit->update(['capacity' => 2]);

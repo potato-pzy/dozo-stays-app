@@ -8,6 +8,8 @@ use App\Models\Property;
 use App\Models\Region;
 use App\Models\Unit;
 use App\Models\UnitRate;
+use App\Models\UnitType;
+use App\Models\UnitTypeRate;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -18,94 +20,94 @@ class PropertyAndUnitSeeder extends Seeder
 
     private array $properties = [
         [
-            'name' => 'Kos Melati Indah',
-            'address' => 'Jl. Melati No. 10, RT 03/RW 05',
-            'region_name' => 'Jawa Barat',
-            'city_name' => 'Kota Bandung',
-            'postal_code' => '40111',
-            'phone' => '081234567890',
-            'description' => 'Kos nyaman di pusat kota dengan akses mudah ke kampus dan pusat perbelanjaan.',
+            'name' => 'Greenview Residency',
+            'address' => '10, 4th Cross, Koramangala',
+            'region_name' => 'Karnataka',
+            'city_name' => 'Bengaluru',
+            'postal_code' => '560034',
+            'phone' => '+919812340011',
+            'description' => 'Comfortable PG in the heart of the city with easy access to tech parks and colleges.',
         ],
         [
-            'name' => 'Kos Mawar Putih',
-            'address' => 'Jl. Mawar No. 25, Kelurahan Sukamaju',
-            'region_name' => 'DKI Jakarta',
-            'city_name' => 'Kota Jakarta Selatan',
-            'postal_code' => '12110',
-            'phone' => '081234567891',
-            'description' => 'Kos eksklusif dengan fasilitas lengkap, AC, WiFi, dan listrik termasuk.',
+            'name' => 'Lotus Heights PG',
+            'address' => '25, Linking Road, Bandra West',
+            'region_name' => 'Maharashtra',
+            'city_name' => 'Mumbai',
+            'postal_code' => '400050',
+            'phone' => '+919812340012',
+            'description' => 'Premium PG with full amenities, AC, WiFi, and power backup included.',
         ],
         [
-            'name' => 'Kos Kenanga Asri',
-            'address' => 'Jl. Kenanga No. 7, Perumahan Griya Asri',
-            'region_name' => 'Jawa Timur',
-            'city_name' => 'Kota Surabaya',
-            'postal_code' => '60111',
-            'phone' => '081234567892',
-            'description' => 'Kos asri dengan taman hijau, cocok untuk pekerja dan mahasiswa.',
+            'name' => 'Palm Grove Stay',
+            'address' => '7, Road No. 12, Banjara Hills',
+            'region_name' => 'Telangana',
+            'city_name' => 'Hyderabad',
+            'postal_code' => '500034',
+            'phone' => '+919812340013',
+            'description' => 'Green, peaceful stay ideal for working professionals and students.',
         ],
         [
-            'name' => 'Kos Dahlia Permai',
-            'address' => 'Jl. Dahlia No. 33, Kelurahan Caturtunggal',
-            'region_name' => 'DI Yogyakarta',
-            'city_name' => 'Kabupaten Sleman',
-            'postal_code' => '55281',
-            'phone' => '081234567893',
-            'description' => 'Kos strategis dekat kampus UGM, lingkungan aman dan nyaman.',
+            'name' => 'Lakeview Homes',
+            'address' => '33, 5th Avenue, Anna Nagar',
+            'region_name' => 'Tamil Nadu',
+            'city_name' => 'Chennai',
+            'postal_code' => '600040',
+            'phone' => '+919812340014',
+            'description' => 'Well-connected PG near colleges, safe and comfortable living.',
         ],
         [
-            'name' => 'Kos Anggrek Residence',
-            'address' => 'Jl. Anggrek Raya No. 15, Kecamatan Denpasar Selatan',
-            'region_name' => 'Bali',
-            'city_name' => 'Kota Denpasar',
-            'postal_code' => '80221',
-            'phone' => '081234567894',
-            'description' => 'Kos modern dengan kolam renang dan area lounge bersama.',
+            'name' => 'Sunrise Nest',
+            'address' => '15, FC Road, Shivajinagar',
+            'region_name' => 'Maharashtra',
+            'city_name' => 'Pune',
+            'postal_code' => '411005',
+            'phone' => '+919812340015',
+            'description' => 'Modern PG with lounge and common areas.',
         ],
         [
-            'name' => 'Kos Tulip Hijau',
-            'address' => 'Jl. Tulip No. 5A, Kelurahan Tembalang',
-            'region_name' => 'Jawa Tengah',
-            'city_name' => 'Kota Semarang',
-            'postal_code' => '50271',
-            'phone' => '081234567895',
-            'description' => 'Kos baru dengan desain minimalis, dekat kampus UNDIP.',
+            'name' => 'Peacock Residency',
+            'address' => '5A, Patel Nagar',
+            'region_name' => 'Delhi',
+            'city_name' => 'New Delhi',
+            'postal_code' => '110008',
+            'phone' => '+919812340016',
+            'description' => 'Minimalist new PG near the metro and business district.',
         ],
         [
-            'name' => 'Kos Bougenville Suites',
-            'address' => 'Jl. Bougenville No. 88, Kecamatan Medan Baru',
-            'region_name' => 'Sumatera Utara',
-            'city_name' => 'Kota Medan',
-            'postal_code' => '20111',
-            'phone' => '081234567896',
-            'description' => 'Kos premium full furnished dengan kamar mandi dalam.',
+            'name' => 'Mango Tree House',
+            'address' => '88, CG Road',
+            'region_name' => 'Gujarat',
+            'city_name' => 'Ahmedabad',
+            'postal_code' => '380009',
+            'phone' => '+919812340017',
+            'description' => 'Premium fully-furnished rooms with attached washrooms.',
         ],
         [
-            'name' => 'Kos Flamboyan Indah',
-            'address' => 'Jl. Flamboyan No. 12, Kelurahan Panakkukang',
-            'region_name' => 'Sulawesi Selatan',
-            'city_name' => 'Kota Makassar',
-            'postal_code' => '90231',
-            'phone' => '081234567897',
-            'description' => 'Kos nyaman dekat pusat bisnis dan perbelanjaan.',
+            'name' => 'Riverbend Stay',
+            'address' => '12, Park Street',
+            'region_name' => 'West Bengal',
+            'city_name' => 'Kolkata',
+            'postal_code' => '700016',
+            'phone' => '+919812340018',
+            'description' => 'Comfortable stay close to business and shopping hubs.',
         ],
         [
-            'name' => 'Kos Cendana Asri',
-            'address' => 'Jl. Cendana Raya No. 3, Kecamatan Sukolilo',
-            'region_name' => 'Jawa Timur',
-            'city_name' => 'Kota Surabaya',
-            'postal_code' => '60111',
-            'phone' => '081234567898',
-            'description' => 'Kos keluarga dengan suasana asri dan parkir luas.',
+            'name' => 'Hillcrest PG',
+            'address' => '3, MI Road',
+            'region_name' => 'Rajasthan',
+            'city_name' => 'Jaipur',
+            'postal_code' => '302001',
+            'phone' => '+919812340019',
+            'description' => 'Family-run PG with homely food and large parking.',
         ],
         [
-            'name' => 'Kos Cempaka Residence',
-            'address' => 'Jl. Cempaka No. 20, Kecamatan Coblong',
-            'region_name' => 'Jawa Barat',
-            'city_name' => 'Kota Bandung',
-            'postal_code' => '40131',
-            'phone' => '081234567899',
-            'description' => 'Kos di kawasan Dago atas dengan pemandangan kota.',
+            'name' => 'Orchid Enclave',
+            'address' => '20, Marine Drive',
+            'region_name' => 'Kerala',
+            'city_name' => 'Kochi',
+            'postal_code' => '682031',
+            'phone' => '+919812340020',
+            'description' => 'PG with a sea view in a prime location.',
         ],
     ];
 
@@ -115,10 +117,11 @@ class PropertyAndUnitSeeder extends Seeder
             'count' => 4,
             'floor' => 1,
             'capacity' => 1,
+            'unit_type' => 'Single Sharing',
+            'unit_type_description' => 'Private single-occupancy room with shared kitchen and WiFi.',
             'rates' => [
-                ['billing_interval' => 1, 'billing_unit' => 'month', 'amount' => '1500000', 'currency' => 'IDR'],
-                ['billing_interval' => 1, 'billing_unit' => 'year', 'amount' => '15000000', 'currency' => 'IDR'],
-                ['billing_interval' => 1, 'billing_unit' => 'month', 'amount' => '450.00', 'currency' => 'USD'],
+                ['billing_interval' => 1, 'billing_unit' => 'month', 'amount' => '8000.00', 'currency' => 'INR'],
+                ['billing_interval' => 1, 'billing_unit' => 'year', 'amount' => '80000.00', 'currency' => 'INR'],
             ],
         ],
         [
@@ -126,9 +129,11 @@ class PropertyAndUnitSeeder extends Seeder
             'count' => 4,
             'floor' => 2,
             'capacity' => 3,
+            'unit_type' => 'Triple Sharing',
+            'unit_type_description' => 'Shared triple-occupancy room with AC, WiFi, and power backup.',
             'rates' => [
-                ['billing_interval' => 1, 'billing_unit' => 'month', 'amount' => '1800000', 'currency' => 'IDR'],
-                ['billing_interval' => 3, 'billing_unit' => 'month', 'amount' => '5000000', 'currency' => 'IDR'],
+                ['billing_interval' => 1, 'billing_unit' => 'month', 'amount' => '9500.00', 'currency' => 'INR'],
+                ['billing_interval' => 3, 'billing_unit' => 'month', 'amount' => '26000.00', 'currency' => 'INR'],
             ],
         ],
         [
@@ -136,9 +141,11 @@ class PropertyAndUnitSeeder extends Seeder
             'count' => 4,
             'floor' => 3,
             'capacity' => 1,
+            'unit_type' => 'Deluxe Single',
+            'unit_type_description' => 'Premium single room on the top floor with attached washroom.',
             'rates' => [
-                ['billing_interval' => 1, 'billing_unit' => 'month', 'amount' => '2200000', 'currency' => 'IDR'],
-                ['billing_interval' => 1, 'billing_unit' => 'week', 'amount' => '600000', 'currency' => 'IDR'],
+                ['billing_interval' => 1, 'billing_unit' => 'month', 'amount' => '11500.00', 'currency' => 'INR'],
+                ['billing_interval' => 1, 'billing_unit' => 'week', 'amount' => '3200.00', 'currency' => 'INR'],
             ],
         ],
     ];
@@ -150,7 +157,7 @@ class PropertyAndUnitSeeder extends Seeder
         DB::transaction(function () use ($now): void {
             foreach ($this->properties as $data) {
                 $region = Region::query()
-                    ->where('country_code', 'ID')
+                    ->where('country_code', 'IN')
                     ->where('name', $data['region_name'])
                     ->firstOrFail();
                 $city = City::query()
@@ -161,8 +168,14 @@ class PropertyAndUnitSeeder extends Seeder
                 $property = $this->upsertProperty($data, $region->id, $city->id);
 
                 foreach ($this->unitTemplates as $template) {
+                    $unitType = $this->upsertUnitType($property, $template);
+
+                    foreach ($template['rates'] as $rate) {
+                        $this->upsertUnitTypeRate($unitType, $rate, $now);
+                    }
+
                     for ($index = 1; $index <= $template['count']; $index++) {
-                        $unit = $this->upsertUnit($property, $template, $index);
+                        $unit = $this->upsertUnit($property, $unitType, $template, $index);
 
                         foreach ($template['rates'] as $rate) {
                             $this->upsertRate($unit, $rate, $now);
@@ -196,15 +209,47 @@ class PropertyAndUnitSeeder extends Seeder
             'phone' => $data['phone'],
             'description' => $data['description'],
             'is_active' => true,
+            'is_published' => true,
+            'public_slug' => $slug,
         ])->saveQuietly();
 
         return $property->refresh();
     }
 
     /**
-     * @param  array{prefix: string, count: int, floor: int, capacity: int, rates: array<int, array{billing_interval: int, billing_unit: string, amount: string, currency: string}>}  $template
+     * @param  array{prefix: string, count: int, floor: int, capacity: int, unit_type: string, unit_type_description: string, rates: array<int, array{billing_interval: int, billing_unit: string, amount: string, currency: string}>}  $template
      */
-    private function upsertUnit(Property $property, array $template, int $index): Unit
+    private function upsertUnitType(Property $property, array $template): UnitType
+    {
+        $unitType = UnitType::withTrashed()->firstOrNew([
+            'property_id' => $property->id,
+            'name' => $template['unit_type'],
+        ]);
+
+        if ($unitType->trashed()) {
+            $unitType->restoreQuietly();
+        }
+
+        $unitType->forceFill([
+            'property_id' => $property->id,
+            'name' => $template['unit_type'],
+            'description' => $template['unit_type_description'],
+            'bedrooms' => 1,
+            'bathrooms' => 1,
+            'size_sqm' => 16 + ($template['capacity'] * 6),
+            'furnishing' => 'semi-furnished',
+            'is_active' => true,
+            'is_published' => true,
+            'public_slug' => str($template['unit_type'])->slug(),
+        ])->saveQuietly();
+
+        return $unitType->refresh();
+    }
+
+    /**
+     * @param  array{prefix: string, count: int, floor: int, capacity: int, unit_type: string, unit_type_description: string, rates: array<int, array{billing_interval: int, billing_unit: string, amount: string, currency: string}>}  $template
+     */
+    private function upsertUnit(Property $property, UnitType $unitType, array $template, int $index): Unit
     {
         $name = $template['prefix'].$index;
         $unit = Unit::withTrashed()->firstOrNew([
@@ -222,6 +267,7 @@ class PropertyAndUnitSeeder extends Seeder
 
         $unit->forceFill([
             'property_id' => $property->id,
+            'unit_type_id' => $unitType->id,
             'name' => $name,
             'slug' => self::NAMESPACE.'-'.str($property->slug.'-'.$name)->slug(),
             'floor' => (string) $template['floor'],
@@ -232,6 +278,32 @@ class PropertyAndUnitSeeder extends Seeder
         ])->saveQuietly();
 
         return $unit->refresh();
+    }
+
+    /**
+     * @param  array{billing_interval: int, billing_unit: string, amount: string, currency: string}  $rateData
+     */
+    private function upsertUnitTypeRate(UnitType $unitType, array $rateData, CarbonInterface $now): UnitTypeRate
+    {
+        $rate = UnitTypeRate::query()->firstOrNew([
+            'unit_type_id' => $unitType->id,
+            'billing_interval' => $rateData['billing_interval'],
+            'billing_unit' => $rateData['billing_unit'],
+            'currency' => $rateData['currency'],
+        ]);
+
+        $rate->forceFill([
+            'unit_type_id' => $unitType->id,
+            'billing_interval' => $rateData['billing_interval'],
+            'billing_unit' => $rateData['billing_unit'],
+            'amount' => $rateData['amount'],
+            'currency' => $rateData['currency'],
+            'is_active' => true,
+            'effective_from' => $now->copy()->startOfMonth()->toDateString(),
+            'effective_until' => null,
+        ])->saveQuietly();
+
+        return $rate->refresh();
     }
 
     /**

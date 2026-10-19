@@ -43,6 +43,7 @@ class RecommendedRoles
                     Permission::LeasesDelete->value,
                     Permission::LeasesMove->value,
                     Permission::LeasesMoveOut->value,
+                    Permission::PaymentsVerify->value,
                     Permission::FinancialsView->value,
                     Permission::ReportsView->value,
                     Permission::UnitRatesImport->value,
@@ -67,6 +68,7 @@ class RecommendedRoles
                     Permission::TenantsView->value,
                     Permission::TenantsUpdate->value,
                     Permission::LeasesView->value,
+                    Permission::PaymentsVerify->value,
                 ],
             ],
             [
@@ -132,6 +134,7 @@ class RecommendedRoles
                     Permission::LeasesUpdate->value,
                     Permission::LeasesMove->value,
                     Permission::LeasesMoveOut->value,
+                    Permission::PaymentsVerify->value,
                 ],
             ],
         ];

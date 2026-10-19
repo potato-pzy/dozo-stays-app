@@ -124,10 +124,10 @@ class LoadTestDatasetSeeder extends Seeder
      */
     private function resolveGeography(): array
     {
-        $region = Region::query()->where('country_code', 'ID')->first();
+        $region = Region::query()->where('country_code', 'IN')->first();
 
         if (! $region) {
-            throw new RuntimeException('Load-test dataset requires at least one seeded Indonesian region.');
+            throw new RuntimeException('Load-test dataset requires at least one seeded Indian region.');
         }
 
         $city = City::query()->where('region_id', $region->id)->first();
@@ -196,7 +196,7 @@ class LoadTestDatasetSeeder extends Seeder
             'region_id' => $region->id,
             'city_id' => $city->id,
             'postal_code' => sprintf('40%03d', $index),
-            'phone' => sprintf('+622100177%02d', $index),
+            'phone' => sprintf('+911100177%02d', $index),
             'description' => 'Reserved OPE-177 load-test property.',
             'is_active' => true,
         ])->saveQuietly();
@@ -237,7 +237,7 @@ class LoadTestDatasetSeeder extends Seeder
             'billing_interval' => 1,
             'billing_unit' => 'month',
             'amount' => 1_500_000 + ($index * 50_000),
-            'currency' => 'IDR',
+            'currency' => 'INR',
             'is_active' => true,
             'effective_from' => now()->startOfMonth()->toDateString(),
             'effective_until' => null,
@@ -259,7 +259,7 @@ class LoadTestDatasetSeeder extends Seeder
         $tenant->forceFill([
             'user_id' => $index === 1 ? $tenantUser->id : null,
             'name' => $index === 1 ? $tenantUser->name : sprintf('OPE-177 Load Test Tenant %03d', $index),
-            'phone' => sprintf('+628120177%04d', $index),
+            'phone' => sprintf('+9118120177%04d', $index),
             'id_card_number' => $this->tenantIdCard($index),
             'is_active' => true,
         ])->saveQuietly();
@@ -295,7 +295,7 @@ class LoadTestDatasetSeeder extends Seeder
             'start_date' => now()->subMonths(3)->startOfMonth()->addDays(($index - 1) % 10)->toDateString(),
             'end_date' => null,
             'rent_amount' => $rate->amount,
-            'currency' => 'IDR',
+            'currency' => 'INR',
             'billing_interval' => 1,
             'billing_unit' => 'month',
             'billing_strategy' => 'advance',
@@ -349,7 +349,7 @@ class LoadTestDatasetSeeder extends Seeder
                 'start_date' => $startDate->toDateString(),
                 'end_date' => $endDate->toDateString(),
                 'rent_amount' => $rate->amount,
-                'currency' => 'IDR',
+                'currency' => 'INR',
                 'billing_interval' => 1,
                 'billing_unit' => 'month',
                 'billing_strategy' => 'advance',
@@ -413,7 +413,7 @@ class LoadTestDatasetSeeder extends Seeder
             'status' => InvoiceStatus::Pending,
             'total' => $lease->rent_amount,
             'amount_paid' => 0,
-            'currency' => 'IDR',
+            'currency' => 'INR',
         ])->saveQuietly();
 
         return $invoice->refresh();
@@ -473,7 +473,7 @@ class LoadTestDatasetSeeder extends Seeder
         $payment->forceFill([
             'invoice_id' => $invoice->id,
             'amount' => $amount,
-            'currency' => 'IDR',
+            'currency' => 'INR',
             'payment_date' => $invoice->due_date->toDateString(),
             'payment_method' => $confirmed ? 'cash' : 'bank_transfer',
             'reference_number' => $reference,

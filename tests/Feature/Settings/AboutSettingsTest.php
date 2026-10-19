@@ -32,13 +32,13 @@ test('authenticated users can view the about page', function () {
 
 test('the about page keeps Dozo Stays branding separate from the site name', function () {
     $user = User::factory()->create();
-    Setting::set('site_name', 'Casa Budi');
+    Setting::set('site_name', 'Arjun Residency');
 
     $this->actingAs($user)
         ->get(route('settings.about.edit'))
         ->assertInertia(fn (Assert $page) => $page
-            ->where('name', 'Casa Budi')
-            ->where('setting.site_name', 'Casa Budi')
+            ->where('name', 'Arjun Residency')
+            ->where('setting.site_name', 'Arjun Residency')
             ->where('product.name', 'Dozo Stays'));
 });
 

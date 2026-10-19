@@ -21,13 +21,13 @@ describe('Setting', function () {
     });
 
     it('gets all settings as array', function () {
-        Setting::set('site_name', 'Kos Ku');
+        Setting::set('site_name', 'My Stay');
         Setting::set('country_code', 'XX');
 
         $all = Setting::get();
 
         expect($all)->toBeArray();
-        expect($all['site_name'])->toBe('Kos Ku');
+        expect($all['site_name'])->toBe('My Stay');
         expect($all['country_code'])->toBe('XX');
     });
 
@@ -55,7 +55,7 @@ describe('Setting', function () {
     });
 
     it('loads stored settings once per lifecycle', function () {
-        Setting::set('site_name', 'Kos Ku');
+        Setting::set('site_name', 'My Stay');
         Setting::set('reminder_enabled', true, 'boolean');
 
         $settingsQueries = 0;
@@ -71,10 +71,10 @@ describe('Setting', function () {
             }
         });
 
-        expect(Setting::get('site_name'))->toBe('Kos Ku')
+        expect(Setting::get('site_name'))->toBe('My Stay')
             ->and(Setting::get('reminder_enabled'))->toBeTrue()
             ->and(Setting::some(['site_name', 'reminder_enabled']))->toMatchArray([
-                'site_name' => 'Kos Ku',
+                'site_name' => 'My Stay',
                 'reminder_enabled' => true,
             ])
             ->and(Setting::get())->toBeArray()

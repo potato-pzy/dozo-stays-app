@@ -5,12 +5,12 @@ use App\Models\User;
 
 test('install command creates owner account and settings', function () {
     $this->artisan('app:install')
-        ->expectsQuestion('What is the name of this installation?', 'Kos Pak Budi')
-        ->expectsQuestion('What country is this installation for?', 'ID')
+        ->expectsQuestion('What is the name of this installation?', 'Arjun Residency')
+        ->expectsQuestion('What country is this installation for?', 'IN')
         ->expectsQuestion('What is the application URL?', 'http://localhost')
-        ->expectsQuestion('What timezone should be used?', 'Asia/Jakarta')
-        ->expectsQuestion('What is the owner\'s name?', 'Pak Budi')
-        ->expectsQuestion('What is the owner\'s email address?', 'pakbudi@openkos.com')
+        ->expectsQuestion('What timezone should be used?', 'Asia/Kolkata')
+        ->expectsQuestion('What is the owner\'s name?', 'Arjun')
+        ->expectsQuestion('What is the owner\'s email address?', 'arjun@openkos.com')
         ->expectsQuestion('Choose a password for the owner account', 'password123')
         ->expectsQuestion('Confirm the password', 'password123')
         ->assertSuccessful();
@@ -18,16 +18,16 @@ test('install command creates owner account and settings', function () {
     $user = User::first();
 
     expect($user)->not->toBeNull();
-    expect($user->name)->toBe('Pak Budi');
-    expect($user->email)->toBe('pakbudi@openkos.com');
+    expect($user->name)->toBe('Arjun');
+    expect($user->email)->toBe('arjun@openkos.com');
     expect($user->hasRole('owner'))->toBeTrue();
 
-    expect(Setting::get('site_name'))->toBe('Kos Pak Budi');
-    expect(Setting::get('country_code'))->toBe('ID');
+    expect(Setting::get('site_name'))->toBe('Arjun Residency');
+    expect(Setting::get('country_code'))->toBe('IN');
     expect(Setting::get('locale'))->toBe('en');
-    expect(Setting::get('currency'))->toBe('IDR');
-    expect(Setting::get('supported_currencies'))->toBe(['IDR']);
-    expect(Setting::get('timezone'))->toBe('Asia/Jakarta');
+    expect(Setting::get('currency'))->toBe('INR');
+    expect(Setting::get('supported_currencies'))->toBe(['INR']);
+    expect(Setting::get('timezone'))->toBe('Asia/Kolkata');
 });
 
 test('install command stores other country defaults', function () {

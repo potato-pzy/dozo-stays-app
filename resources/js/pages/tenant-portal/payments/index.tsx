@@ -5,12 +5,13 @@ import type { ReactNode } from 'react';
 import InvoiceActionItem from '@/components/features/payments/invoice-action-item';
 import SubmitPortalPaymentSheet from '@/components/features/payments/submit-portal-payment-sheet';
 import TenantLeaseContext from '@/components/features/tenant-portal/lease-context';
-import { StatusBadge } from '@/components/shared/status-badge';
+import { DocumentPreview, StatusBadge } from '@/components/shared';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PAYMENT_METHOD_LABELS } from '@/lib/constants/billing';
 import { formatDate, formatPeriod, formatPrice } from '@/lib/formatters';
 import { t } from '@/lib/i18n';
+import paymentRoutes from '@/routes/payments';
 import { index as billingIndex } from '@/routes/portal/billing';
 import {
     invoices as invoiceHistory,
@@ -21,6 +22,7 @@ import type {
     Invoice,
     MoneyAggregate,
     PaginatedData,
+    PaymentProof,
     TenantLeaseContext as LeaseContext,
 } from '@/types';
 
@@ -31,6 +33,7 @@ type PortalPayment = {
     payment_method: string;
     status: string;
     invoice: Invoice & { reference: string | null };
+    proofs?: PaymentProof[];
 };
 
 export default function Payments({
@@ -58,6 +61,11 @@ export default function Payments({
     leaseContext: LeaseContext;
 }) {
     const [invoiceToPay, setInvoiceToPay] = useState<Invoice | null>(null);
+    const [proofPreview, setProofPreview] = useState<{
+        src: string;
+        mimeType: string;
+        name: string;
+    } | null>(null);
     const [visibleInvoices, setVisibleInvoices] = useState(
         actionableInvoices.data,
     );
@@ -210,6 +218,16 @@ export default function Payments({
                                         key={payment.id}
                                         payment={payment}
                                         showDetails
+                                        onPreviewProof={(proof) =>
+                                            setProofPreview({
+                                                src: paymentRoutes.proof.url([
+                                                    payment,
+                                                    proof,
+                                                ]),
+                                                mimeType: proof.mime_type,
+                                                name: proof.original_name,
+                                            })
+                                        }
                                     />
                                 ))}
                             </div>
@@ -318,6 +336,16 @@ export default function Payments({
                     }}
                 />
             )}
+
+            {proofPreview && (
+                <DocumentPreview
+                    src={proofPreview.src}
+                    mimeType={proofPreview.mimeType}
+                    title={proofPreview.name}
+                    subtitle={t('Payment Proof')}
+                    onClose={() => setProofPreview(null)}
+                />
+            )}
         </div>
     );
 }
@@ -391,12 +419,15 @@ function SummaryItem({
 function PaymentRow({
     payment,
     showDetails = false,
+    onPreviewProof,
 }: {
     payment: PortalPayment;
     showDetails?: boolean;
+    onPreviewProof?: (proof: PaymentProof) => void;
 }) {
     const paymentMethodLabel =
         PAYMENT_METHOD_LABELS[payment.payment_method] ?? payment.payment_method;
+    const proofs = payment.proofs ?? [];
 
     return (
         <BillingQueueItem
@@ -415,6 +446,41 @@ function PaymentRow({
                         </span>
                     )}
                 </>
+            }
+            footer={
+                proofs.length > 0 ? (
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                        {proofs.map((proof) =>
+                            proof.mime_type.startsWith('image/') ? (
+                                <button
+                                    key={proof.id}
+                                    type="button"
+                                    title={proof.original_name}
+                                    onClick={() => onPreviewProof?.(proof)}
+                                    className="overflow-hidden rounded-lg border"
+                                >
+                                    <img
+                                        src={paymentRoutes.proof.url([
+                                            payment,
+                                            proof,
+                                        ])}
+                                        alt={proof.original_name}
+                                        className="size-16 object-cover transition hover:opacity-90"
+                                    />
+                                </button>
+                            ) : (
+                                <button
+                                    key={proof.id}
+                                    type="button"
+                                    onClick={() => onPreviewProof?.(proof)}
+                                    className="rounded-lg border px-2 py-1 text-xs underline-offset-2 hover:underline"
+                                >
+                                    {proof.original_name}
+                                </button>
+                            ),
+                        )}
+                    </div>
+                ) : undefined
             }
             mobileDescription={
                 payment.invoice.reference
@@ -446,6 +512,7 @@ function BillingQueueItem({
     amount,
     description,
     mobileDescription,
+    footer,
     actions,
 }: {
     title: string;
@@ -454,6 +521,7 @@ function BillingQueueItem({
     amount: string;
     description: ReactNode;
     mobileDescription?: ReactNode;
+    footer?: ReactNode;
     actions?: ReactNode;
 }) {
     return (
@@ -469,6 +537,7 @@ function BillingQueueItem({
                         {mobileDescription}
                     </p>
                 )}
+                {footer}
             </div>
 
             <span className="shrink-0 font-medium tabular-nums">{amount}</span>

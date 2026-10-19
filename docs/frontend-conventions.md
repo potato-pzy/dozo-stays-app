@@ -151,7 +151,7 @@ Don't reinvent these — a linter won't catch a hand-rolled duplicate, but a rev
 
 - **Inputs:** `@/components/ui/input` (`<Input>`), `@/components/ui/textarea` (`<Textarea>`, `min-h-16`). No hand-rolled `<input>`/`<textarea>` carrying the long shadcn className.
 - **PhoneInput** (`@/components/shared`): controlled via `value` + `onChange` (emits an E.164 string) under `useForm`. The `name`/`defaultValue` path exists for legacy `<Form>` usage.
-- **Formatters** (`@/lib/formatters`): `formatPrice`, `formatRupiah`, `formatDate`, `formatPeriod`, `computeMonthlyEquivalent`, and `todayISO()` (local-date `YYYY-MM-DD` for `type="date"` defaults — do not inline `new Date().toISOString().split('T')[0]`, which is UTC and drifts near midnight).
+- **Formatters** (`@/lib/formatters`): `formatPrice`, `formatDate`, `formatPeriod`, `computeMonthlyEquivalent`, and `todayISO()` (local-date `YYYY-MM-DD` for `type="date"` defaults — do not inline `new Date().toISOString().split('T')[0]`, which is UTC and drifts near midnight).
 - **Constants** (`@/lib/constants`): `DUE_DAY_OPTIONS`, `DUE_DAY_LABELS`, `BILLING_UNITS`, `BILLING_STRATEGIES`, `MOVE_OUT_REASONS`, `DEPOSIT_HANDLING_OPTIONS`, `PAYMENT_METHODS`, … Import them; don't redefine locally.
 - **Imports:** one statement per module; keep named members ordered.
 

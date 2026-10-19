@@ -51,9 +51,9 @@ function paymentGatewayResult(PaymentRequest $request, ?Money $amount = null): P
 }
 
 it('creates a provider attempt with exact currency-aware money and normalized instructions', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
     $invoice = Invoice::factory()->create([
-        'total' => 1_500_000,
+        'total' => 15_000,
         'amount_paid' => 0,
     ]);
     $gateway = Mockery::mock(PaymentGateway::class);
@@ -62,7 +62,7 @@ it('creates a provider attempt with exact currency-aware money and normalized in
         ->once()
         ->with(Mockery::on(function (PaymentRequest $request): bool {
             return $request->amount->minorUnits === 1_500_000
-                && $request->amount->currency === 'IDR'
+                && $request->amount->currency === 'INR'
                 && $request->metadata['invoice_id'] !== null;
         }))
         ->andReturnUsing(fn (PaymentRequest $request) => paymentGatewayResult($request));
@@ -72,8 +72,8 @@ it('creates a provider attempt with exact currency-aware money and normalized in
     expect($result->reused)->toBeFalse()
         ->and($result->instructions->url)->toBe('https://example.test/checkout')
         ->and($result->instructions->entries[0]->value)->toBe('1234567890')
-        ->and($result->attempt->fresh()->amount)->toBe('1500000.000')
-        ->and($result->attempt->fresh()->currency)->toBe('IDR')
+        ->and($result->attempt->fresh()->amount)->toBe('15000.000')
+        ->and($result->attempt->fresh()->currency)->toBe('INR')
         ->and($result->attempt->fresh()->gateway_key)->toBe('test-gateway')
         ->and($result->attempt->fresh()->status)->toBe(PaymentStatus::Pending)
         ->and($result->attempt->fresh()->checkout_instructions['entries'][0]['key'])->toBe('va_number')

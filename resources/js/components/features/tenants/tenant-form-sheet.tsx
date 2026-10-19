@@ -160,7 +160,7 @@ export default function TenantFormSheet({
 
                         <div className="grid gap-2">
                             <Label htmlFor="id_card_number">
-                                {t('ID Card Number (KTP)')}
+                                {t('ID Card Number')}
                             </Label>
                             <Input
                                 id="id_card_number"

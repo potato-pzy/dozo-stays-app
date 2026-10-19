@@ -39,6 +39,9 @@ function propertyCountLabel(count: number): string {
     return count === 1 ? t('1 property') : t(':count properties', { count });
 }
 
+const SITE_URL =
+    import.meta.env.VITE_SITE_URL ?? 'http://localhost:8443';
+
 export default function Index({
     listings,
     metadata,
@@ -91,6 +94,20 @@ export default function Index({
                                 'Browse our properties and discover the unit type that fits your needs.',
                             )}
                         </p>
+                        <div className="flex flex-wrap gap-2 pt-1">
+                            <a
+                                href={`${SITE_URL}/#/`}
+                                className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted"
+                            >
+                                {t('← Back to main site')}
+                            </a>
+                            <a
+                                href="/login"
+                                className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted"
+                            >
+                                {t('Resident login')}
+                            </a>
+                        </div>
                     </div>
                 </section>
 

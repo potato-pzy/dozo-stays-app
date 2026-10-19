@@ -89,7 +89,7 @@ export default function TenantOverview({
                 </div>
                 <div className="rounded-lg border bg-muted/30 p-4">
                     <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                        {t('ID Card (KTP)')}
+                        {t('ID Card')}
                     </p>
                     <p className="mt-1 text-sm tabular-nums">
                         {tenant.id_card_number ?? '—'}

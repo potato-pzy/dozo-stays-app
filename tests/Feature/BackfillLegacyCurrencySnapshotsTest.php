@@ -8,7 +8,7 @@ use App\Models\Unit;
 use Illuminate\Support\Facades\DB;
 
 it('backfills null currency snapshots from the current setting', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
 
     $legacyUnit = Unit::factory()->create();
     $legacyRate = $legacyUnit->rates()->firstOrFail();
@@ -53,10 +53,10 @@ it('backfills null currency snapshots from the current setting', function () {
     $migration = require database_path('migrations/2026_08_21_092958_backfill_legacy_currency_snapshots.php');
     $migration->up();
 
-    expect(DB::table('unit_rates')->where('id', $legacyRate->id)->value('currency'))->toBe('IDR')
-        ->and(DB::table('leases')->where('id', $legacyLease->id)->value('currency'))->toBe('IDR')
-        ->and(DB::table('invoices')->where('id', $legacyInvoice->id)->value('currency'))->toBe('IDR')
-        ->and(DB::table('payments')->where('id', $legacyPayment->id)->value('currency'))->toBe('IDR')
+    expect(DB::table('unit_rates')->where('id', $legacyRate->id)->value('currency'))->toBe('INR')
+        ->and(DB::table('leases')->where('id', $legacyLease->id)->value('currency'))->toBe('INR')
+        ->and(DB::table('invoices')->where('id', $legacyInvoice->id)->value('currency'))->toBe('INR')
+        ->and(DB::table('payments')->where('id', $legacyPayment->id)->value('currency'))->toBe('INR')
         ->and(DB::table('unit_rates')->where('id', $explicitRate->id)->value('currency'))->toBe('USD')
         ->and(DB::table('leases')->where('id', $explicitLease->id)->value('currency'))->toBe('USD')
         ->and(DB::table('invoices')->where('id', $explicitInvoice->id)->value('currency'))->toBe('USD')

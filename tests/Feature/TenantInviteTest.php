@@ -332,12 +332,12 @@ describe('email via tenant form', function () {
         $owner = User::factory()->owner()->create();
 
         $this->actingAs($owner)->post(route('tenants.store'), [
-            'name' => 'Budi',
+            'name' => 'Arjun',
             'email' => 'budi@example.com',
             'send_invite' => '1',
         ])->assertSessionHasNoErrors();
 
-        $tenant = Tenant::where('name', 'Budi')->first();
+        $tenant = Tenant::where('name', 'Arjun')->first();
 
         expect($tenant->user)->not->toBeNull();
         expect($tenant->user->email)->toBe('budi@example.com');
@@ -350,12 +350,12 @@ describe('email via tenant form', function () {
         $owner = User::factory()->owner()->create();
 
         $this->actingAs($owner)->post(route('tenants.store'), [
-            'name' => 'Budi',
+            'name' => 'Arjun',
             'email' => 'budi@example.com',
             'send_invite' => '0',
         ])->assertSessionHasNoErrors();
 
-        $tenant = Tenant::where('name', 'Budi')->first();
+        $tenant = Tenant::where('name', 'Arjun')->first();
 
         expect($tenant->user->email)->toBe('budi@example.com');
         expect($tenant->user->invited_at)->toBeNull();
@@ -366,10 +366,10 @@ describe('email via tenant form', function () {
         $owner = User::factory()->owner()->create();
 
         $this->actingAs($owner)->post(route('tenants.store'), [
-            'name' => 'Budi',
+            'name' => 'Arjun',
         ])->assertSessionHasNoErrors();
 
-        expect(Tenant::where('name', 'Budi')->first()->user_id)->toBeNull();
+        expect(Tenant::where('name', 'Arjun')->first()->user_id)->toBeNull();
     });
 
     it('rejects a create-form email already in use', function () {
@@ -377,7 +377,7 @@ describe('email via tenant form', function () {
         User::factory()->create(['email' => 'taken@example.com']);
 
         $this->actingAs($owner)->post(route('tenants.store'), [
-            'name' => 'Budi',
+            'name' => 'Arjun',
             'email' => 'taken@example.com',
         ])->assertSessionHasErrors('email');
     });

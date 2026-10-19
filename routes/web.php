@@ -27,6 +27,8 @@ use App\Http\Controllers\RecurringExpenseController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\Settings\PublicPortalController;
 use App\Http\Controllers\SignedPaymentController;
+use App\Http\Controllers\TenantApplicationController;
+use App\Http\Controllers\TenantApplicationReviewController;
 use App\Http\Controllers\TenantController;
 use App\Http\Controllers\TenantDocumentController;
 use App\Http\Controllers\TenantInvitationController;
@@ -54,6 +56,20 @@ Route::middleware('throttle:60,1')->group(function () {
             ->name('unit-types.show');
     });
 });
+
+Route::prefix('apply')
+    ->middleware('throttle:30,1')
+    ->name('tenant-applications.')
+    ->group(function () {
+        Route::get('/', [TenantApplicationController::class, 'create'])->name('create');
+        Route::post('/', [TenantApplicationController::class, 'store'])->name('store');
+        Route::get('{application}', [TenantApplicationController::class, 'show'])
+            ->where(['application' => '[0-9a-f-]{36}'])
+            ->name('show');
+        Route::post('{application}/receipt', [TenantApplicationController::class, 'uploadReceipt'])
+            ->where(['application' => '[0-9a-f-]{36}'])
+            ->name('receipt.store');
+    });
 
 Route::prefix('invitations')->name('users.invitations.')->middleware('guest')->group(function () {
     Route::get('{token}', [UserController::class, 'acceptInvitation'])->name('accept');
@@ -306,6 +322,14 @@ Route::middleware(['auth', 'verified', 'permission:dashboard.view'])->group(func
     Route::prefix('tenants')->name('tenants.')->group(function () {
         Route::get('/', [TenantController::class, 'index'])->name('index')->middleware('permission:tenants.view');
         Route::post('/', [TenantController::class, 'store'])->name('store')->middleware('permission:tenants.create');
+        Route::prefix('applications')->name('applications.')->middleware('permission:tenants.create')->group(function () {
+            Route::get('/', [TenantApplicationReviewController::class, 'index'])->name('index');
+            Route::get('{application}', [TenantApplicationReviewController::class, 'show'])->name('show');
+            Route::get('{application}/receipt', [TenantApplicationReviewController::class, 'receipt'])->name('receipt');
+            Route::post('{application}/request-info', [TenantApplicationReviewController::class, 'requestInfo'])->name('request-info');
+            Route::post('{application}/reject', [TenantApplicationReviewController::class, 'reject'])->name('reject');
+            Route::post('{application}/convert', [TenantApplicationReviewController::class, 'convert'])->name('convert');
+        });
         Route::get('transfer/import', [DataTransferController::class, 'importPage'])
             ->defaults('dataset', 'tenants')
             ->name('transfer.import')
@@ -329,7 +353,7 @@ Route::middleware(['auth', 'verified', 'permission:dashboard.view'])->group(func
 
             Route::prefix('documents')->name('documents.')->group(function () {
                 Route::post('/', [TenantDocumentController::class, 'store'])->name('store')->middleware('permission:tenants.update');
-                Route::get('{document}', [TenantDocumentController::class, 'show'])->name('show');
+                Route::get('{document}', [TenantDocumentController::class, 'show'])->name('show')->middleware('permission:tenants.view');
                 Route::delete('{document}', [TenantDocumentController::class, 'destroy'])->name('destroy')->middleware('permission:tenants.update');
             });
         });

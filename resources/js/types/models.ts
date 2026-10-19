@@ -644,6 +644,7 @@ export type Invoice = {
     currency: string;
     outstanding?: string;
     payable_amount?: string;
+    payment_qr_payload?: string | null;
     line_items?: InvoiceLineItem[];
     payments?: Payment[];
     allocations?: PaymentAllocation[];

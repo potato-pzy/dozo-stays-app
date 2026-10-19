@@ -22,6 +22,7 @@ use App\Services\Invoices\InvoicePdfArtifact;
 use App\Services\Localization\ApplicationLocale;
 use App\Services\Payments\MoneyConverter;
 use App\Services\Payments\PaymentGatewayManager;
+use App\Services\Payments\PaymentQrPayload;
 use Brick\Math\BigDecimal;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Database\Eloquent\Builder;
@@ -38,7 +39,10 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PaymentController extends TenantPortalController
 {
-    public function __construct(private MoneyConverter $money) {}
+    public function __construct(
+        private MoneyConverter $money,
+        private PaymentQrPayload $qrPayload,
+    ) {}
 
     public function index(Request $request): Response
     {
@@ -85,14 +89,19 @@ class PaymentController extends TenantPortalController
             ->orderBy('due_date')
             ->orderBy('id')
             ->paginate(5, pageName: 'action_page')
-            ->through(fn (Invoice $invoice) => $invoice
-                ->setAttribute(
-                    'payable_amount',
-                    BigDecimal::of($invoice->outstanding)
-                        ->minus((string) $invoice->pending_payment_amount)
-                        ->toString(),
-                )
-                ->append(['outstanding', 'display_status']));
+            ->through(function (Invoice $invoice) {
+                $payable = BigDecimal::of($invoice->outstanding)
+                    ->minus((string) $invoice->pending_payment_amount)
+                    ->toString();
+
+                return $invoice
+                    ->setAttribute('payable_amount', $payable)
+                    ->setAttribute(
+                        'payment_qr_payload',
+                        $this->qrFor($invoice, $payable),
+                    )
+                    ->append(['outstanding', 'display_status']);
+            });
 
         $invoiceHistoryQuery = Invoice::query()
             ->where('lease_id', $lease?->id)
@@ -106,7 +115,7 @@ class PaymentController extends TenantPortalController
 
         $paymentQuery = Payment::query()
             ->whereHas('invoice', fn (Builder $query) => $query->where('lease_id', $lease?->id))
-            ->with('invoice.lease.property', 'invoice.lease.unit');
+            ->with('invoice.lease.property', 'invoice.lease.unit', 'proofs.media');
         $pendingPayments = (clone $paymentQuery)
             ->where('status', PaymentStatus::Pending)
             ->latest('payment_date')
@@ -212,6 +221,10 @@ class PaymentController extends TenantPortalController
             );
         });
         $invoice->append(['outstanding', 'display_status']);
+        $invoice->setAttribute(
+            'payment_qr_payload',
+            $this->qrFor($invoice, $invoice->outstanding),
+        );
         $invoicePdfStatus = $artifact->status($invoice);
         if ($invoicePdfStatus === 'pending') {
             $artifact->ensureQueued($invoice);
@@ -373,6 +386,22 @@ class PaymentController extends TenantPortalController
         $tenant = $this->tenant($request);
 
         abort_unless($tenant->leases()->whereKey($invoice->lease_id)->exists(), 404);
+    }
+
+    private function qrFor(Invoice $invoice, string $amount): string
+    {
+        // Invoices store scale-3 decimals; trim them for a clean QR amount.
+        if (str_contains($amount, '.')) {
+            $amount = rtrim(rtrim($amount, '0'), '.');
+        }
+
+        return $this->qrPayload->build(
+            $amount,
+            (string) $invoice->currency,
+            $invoice->reference,
+            label: 'Rent',
+            pendingReference: 'invoice '.$invoice->getKey(),
+        );
     }
 
     private function gatewayPaymentError(string $message): RedirectResponse

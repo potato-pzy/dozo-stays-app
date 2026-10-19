@@ -38,11 +38,11 @@ function csvFile(string $name, string $contents): UploadedFile
 
 it('previews the complete properties file without persisting anything', function () {
     $user = User::factory()->owner()->create();
-    $region = Region::query()->where('country_code', 'ID')->firstOrFail();
+    $region = Region::query()->where('country_code', 'IN')->firstOrFail();
     $city = $region->cities()->firstOrFail();
     $csv = implode("\n", [
         'slug,name,type,region_country_code,region_name,city_name,address,postal_code,phone,description,is_active',
-        "sunrise-house,Sunrise House,boarding_house,ID,{$region->name},{$city->name},Main Road,12345,+628123456789,Imported,1",
+        "sunrise-house,Sunrise House,boarding_house,IN,{$region->name},{$city->name},Main Road,12345,+918123456789,Imported,1",
     ]);
 
     $response = $this->actingAs($user)->post(route('data-transfer.preview'), [
@@ -612,9 +612,9 @@ it('detects tenant duplicates only from explicit identifier fields', function ()
     $user = User::factory()->owner()->create();
     $csv = implode("\n", [
         'name,phone,notes',
-        'Alex One,+628111111111,first',
-        'Alex One,+628222222222,second',
-        'Alex Two,+628111111111,duplicate phone',
+        'Alex One,+918111111111,first',
+        'Alex One,+918222222222,second',
+        'Alex Two,+918111111111,duplicate phone',
     ]);
 
     $response = $this->actingAs($user)->post(route('data-transfer.preview'), [
@@ -654,7 +654,7 @@ it('reports multiple existing name-only tenant candidates explicitly', function 
 
 it('keeps tenant imports owner-authorized and does not create leases or users', function () {
     $admin = User::factory()->admin()->create();
-    $csv = "name,phone\nTenant One,+628123456789";
+    $csv = "name,phone\nTenant One,+918123456789";
 
     $this->actingAs($admin)
         ->post(route('data-transfer.commit'), [
@@ -680,7 +680,7 @@ it('excludes sensitive tenant identifiers unless explicitly authorized', functio
     $user = User::factory()->owner()->create();
     Tenant::factory()->create([
         'name' => 'Private Tenant',
-        'phone' => '+628123456789',
+        'phone' => '+918123456789',
         'id_card_number' => 'SECRET-ID',
     ]);
 
@@ -899,7 +899,7 @@ it('keeps tenant export search aligned with authorized list search fields', func
     $admin = User::factory()->admin()->create();
     Tenant::factory()->create([
         'name' => 'Searchable Tenant',
-        'phone' => '+628123456700',
+        'phone' => '+918123456700',
         'id_card_number' => 'SECRET-SEARCH-ID',
     ]);
 

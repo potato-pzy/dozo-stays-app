@@ -18,6 +18,7 @@ use App\Models\UnitRate;
 use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -28,80 +29,80 @@ class LeaseSeeder extends Seeder
     private array $activeAssignments = [
         [
             'reference' => 'ope-184-demo-lease-001',
-            'property' => 'ope-184-demo-kos-melati-indah',
+            'property' => 'ope-184-demo-greenview-residency',
             'unit' => 'A1',
-            'tenants' => ['Budi Santoso'],
-            'currency' => 'IDR',
+            'tenants' => ['Aarav Sharma'],
+            'currency' => 'INR',
             'start_months_ago' => 5,
             'rent_due_day' => 1,
             'payment' => null,
         ],
         [
             'reference' => 'ope-184-demo-lease-002',
-            'property' => 'ope-184-demo-kos-melati-indah',
+            'property' => 'ope-184-demo-greenview-residency',
             'unit' => 'A2',
-            'tenants' => ['Siti Nurhaliza'],
-            'currency' => 'IDR',
+            'tenants' => ['Diya Patel'],
+            'currency' => 'INR',
             'start_months_ago' => 4,
             'rent_due_day' => 28,
             'payment' => null,
         ],
         [
             'reference' => 'ope-184-demo-lease-003',
-            'property' => 'ope-184-demo-kos-melati-indah',
+            'property' => 'ope-184-demo-greenview-residency',
             'unit' => 'A3',
-            'tenants' => ['Ahmad Rizki'],
-            'currency' => 'IDR',
+            'tenants' => ['Arjun Mehta'],
+            'currency' => 'INR',
             'start_months_ago' => 3,
             'rent_due_day' => 10,
-            'payment' => ['kind' => 'partial', 'amount' => '750000'],
+            'payment' => ['kind' => 'partial', 'amount' => '4000.00'],
         ],
         [
             'reference' => 'ope-184-demo-lease-004',
-            'property' => 'ope-184-demo-kos-mawar-putih',
+            'property' => 'ope-184-demo-lotus-heights-pg',
             'unit' => 'A1',
-            'tenants' => ['Dewi Lestari'],
-            'currency' => 'USD',
+            'tenants' => ['Ananya Iyer'],
+            'currency' => 'INR',
             'start_months_ago' => 2,
             'rent_due_day' => 5,
             'payment' => ['kind' => 'paid'],
         ],
         [
             'reference' => 'ope-184-demo-lease-005',
-            'property' => 'ope-184-demo-kos-mawar-putih',
+            'property' => 'ope-184-demo-lotus-heights-pg',
             'unit' => 'B1',
-            'tenants' => ['Rudi Hartono'],
-            'currency' => 'IDR',
+            'tenants' => ['Rohan Verma'],
+            'currency' => 'INR',
             'start_months_ago' => 2,
             'rent_due_day' => 15,
             'payment' => ['kind' => 'pending'],
         ],
         [
             'reference' => 'ope-184-demo-lease-006',
-            'property' => 'ope-184-demo-kos-kenanga-asri',
+            'property' => 'ope-184-demo-palm-grove-stay',
             'unit' => 'A1',
-            'tenants' => ['Rina Wijaya'],
-            'currency' => 'IDR',
+            'tenants' => ['Priya Nair'],
+            'currency' => 'INR',
             'start_months_ago' => 2,
             'rent_due_day' => 12,
             'payment' => ['kind' => 'paid'],
         ],
         [
             'reference' => 'ope-184-demo-lease-007',
-            'property' => 'ope-184-demo-kos-kenanga-asri',
+            'property' => 'ope-184-demo-palm-grove-stay',
             'unit' => 'B2',
-            'tenants' => ['Agus Prasetyo'],
-            'currency' => 'IDR',
+            'tenants' => ['Vikram Singh'],
+            'currency' => 'INR',
             'start_months_ago' => 1,
             'rent_due_day' => 20,
-            'payment' => ['kind' => 'partial', 'amount' => '900000'],
+            'payment' => ['kind' => 'partial', 'amount' => '5000.00'],
         ],
         [
             'reference' => 'ope-184-demo-lease-008',
-            'property' => 'ope-184-demo-kos-dahlia-permai',
+            'property' => 'ope-184-demo-lakeview-homes',
             'unit' => 'A4',
-            'tenants' => ['Maya Anggraini'],
-            'currency' => 'IDR',
+            'tenants' => ['Kavya Reddy'],
+            'currency' => 'INR',
             'start_months_ago' => 2,
             'rent_due_day' => 25,
             'end_days_from_now' => 14,
@@ -112,20 +113,20 @@ class LeaseSeeder extends Seeder
     private array $sharedAssignments = [
         [
             'reference' => 'ope-184-demo-lease-009',
-            'property' => 'ope-184-demo-kos-melati-indah',
+            'property' => 'ope-184-demo-greenview-residency',
             'unit' => 'B1',
-            'tenants' => ['Eko Wahyudi', 'Dian Permata'],
-            'currency' => 'IDR',
+            'tenants' => ['Aditya Rao', 'Sneha Kulkarni'],
+            'currency' => 'INR',
             'start_months_ago' => 1,
             'rent_due_day' => 7,
             'payment' => ['kind' => 'paid'],
         ],
         [
             'reference' => 'ope-184-demo-lease-010',
-            'property' => 'ope-184-demo-kos-melati-indah',
+            'property' => 'ope-184-demo-greenview-residency',
             'unit' => 'B2',
-            'tenants' => ['Fajar Nugroho', 'Ratna Sari', 'Bayu Aji'],
-            'currency' => 'IDR',
+            'tenants' => ['Karan Malhotra', 'Pooja Desai', 'Rahul Joshi'],
+            'currency' => 'INR',
             'start_months_ago' => 1,
             'rent_due_day' => 8,
             'payment' => ['kind' => 'paid'],
@@ -133,13 +134,13 @@ class LeaseSeeder extends Seeder
     ];
 
     private array $historicalAssignments = [
-        ['reference' => 'ope-184-demo-history-001', 'property' => 'ope-184-demo-kos-melati-indah', 'unit' => 'A3', 'tenant' => 'Fitri Handayani', 'months_ago' => 7, 'currency' => 'IDR', 'refund_amount' => null],
-        ['reference' => 'ope-184-demo-history-002', 'property' => 'ope-184-demo-kos-mawar-putih', 'unit' => 'B3', 'tenant' => 'Hendra Gunawan', 'months_ago' => 5, 'currency' => 'IDR', 'refund_amount' => '1500000'],
-        ['reference' => 'ope-184-demo-history-003', 'property' => 'ope-184-demo-kos-kenanga-asri', 'unit' => 'C3', 'tenant' => 'Joko Susilo', 'months_ago' => 4, 'currency' => 'IDR', 'refund_amount' => null],
-        ['reference' => 'ope-184-demo-history-004', 'property' => 'ope-184-demo-kos-dahlia-permai', 'unit' => 'C4', 'tenant' => 'Kartika Sari', 'months_ago' => 3, 'currency' => 'IDR', 'refund_amount' => '1500000'],
-        ['reference' => 'ope-184-demo-history-005', 'property' => 'ope-184-demo-kos-melati-indah', 'unit' => 'A2', 'tenant' => 'Doni Firmansyah', 'months_ago' => 9, 'currency' => 'IDR', 'refund_amount' => null],
-        ['reference' => 'ope-184-demo-history-006', 'property' => 'ope-184-demo-kos-mawar-putih', 'unit' => 'B4', 'tenant' => 'Indah Permata', 'months_ago' => 6, 'currency' => 'IDR', 'refund_amount' => '1500000'],
-        ['reference' => 'ope-184-demo-history-007', 'property' => 'ope-184-demo-kos-kenanga-asri', 'unit' => 'A2', 'tenant' => 'Lukman Hakim', 'months_ago' => 8, 'currency' => 'IDR', 'refund_amount' => null],
+        ['reference' => 'ope-184-demo-history-001', 'property' => 'ope-184-demo-greenview-residency', 'unit' => 'A3', 'tenant' => 'Neha Gupta', 'months_ago' => 7, 'currency' => 'INR', 'refund_amount' => null],
+        ['reference' => 'ope-184-demo-history-002', 'property' => 'ope-184-demo-lotus-heights-pg', 'unit' => 'B3', 'tenant' => 'Suresh Menon', 'months_ago' => 5, 'currency' => 'INR', 'refund_amount' => '8000.00'],
+        ['reference' => 'ope-184-demo-history-003', 'property' => 'ope-184-demo-palm-grove-stay', 'unit' => 'C3', 'tenant' => 'Divya Krishnan', 'months_ago' => 4, 'currency' => 'INR', 'refund_amount' => null],
+        ['reference' => 'ope-184-demo-history-004', 'property' => 'ope-184-demo-lakeview-homes', 'unit' => 'C4', 'tenant' => 'Manoj Tiwari', 'months_ago' => 3, 'currency' => 'INR', 'refund_amount' => '8000.00'],
+        ['reference' => 'ope-184-demo-history-005', 'property' => 'ope-184-demo-greenview-residency', 'unit' => 'A2', 'tenant' => 'Ritu Saxena', 'months_ago' => 9, 'currency' => 'INR', 'refund_amount' => null],
+        ['reference' => 'ope-184-demo-history-006', 'property' => 'ope-184-demo-lotus-heights-pg', 'unit' => 'B4', 'tenant' => 'Farhan Khan', 'months_ago' => 6, 'currency' => 'INR', 'refund_amount' => '8000.00'],
+        ['reference' => 'ope-184-demo-history-007', 'property' => 'ope-184-demo-palm-grove-stay', 'unit' => 'A2', 'tenant' => 'Lakshmi Venkat', 'months_ago' => 8, 'currency' => 'INR', 'refund_amount' => null],
     ];
 
     public function run(): void
@@ -209,7 +210,7 @@ class LeaseSeeder extends Seeder
             billingUnit: null,
             billingStrategy: BillingStrategy::Advance->value,
             unitRateId: $rate->id,
-            depositAmount: $assignment['currency'] === 'USD' ? '450.00' : '1500000',
+            depositAmount: '15000.00',
             depositPaidAt: $startDate->toDateString(),
             depositRefundAmount: null,
             depositRefundedAt: null,
@@ -232,7 +233,7 @@ class LeaseSeeder extends Seeder
         $rate = $this->resolveRate($unit, $assignment['currency']);
         $endDate = $now->copy()->subMonthsNoOverflow($assignment['months_ago'])->startOfMonth()->addDays(10);
         $startDate = $endDate->copy()->subMonthsNoOverflow(6)->startOfMonth();
-        $depositAmount = $assignment['currency'] === 'USD' ? '450.00' : '1500000';
+        $depositAmount = '15000.00';
 
         $lease = Lease::create([
             'reference' => $assignment['reference'],
@@ -266,7 +267,7 @@ class LeaseSeeder extends Seeder
 
     private function seedPayments(CarbonInterface $now): void
     {
-        $owner = User::query()->where('email', 'budi@openkos.com')->firstOrFail();
+        $owner = User::query()->where('email', 'arjun@openkos.com')->firstOrFail();
         $assignments = [...$this->activeAssignments, ...$this->sharedAssignments];
 
         foreach ($assignments as $assignment) {
@@ -286,11 +287,16 @@ class LeaseSeeder extends Seeder
                 : ($payment['amount'] ?? (string) $invoice->outstanding);
             $forcePending = $payment['kind'] === 'pending';
 
+            // Pending payments mirror a tenant's portal submission, which
+            // always includes a payment screenshot for staff verification.
+            $proof = $forcePending ? $this->demoProofUpload() : null;
+
             $result = app(RecordPayment::class)->execute($invoice, new RecordPaymentData(
                 amount: $amount,
                 paymentDate: $now->copy()->subDay()->toDateString(),
                 paymentMethod: PaymentMethod::Transfer->value,
                 notes: 'Dozo Stays demonstration payment.',
+                proof: $proof,
             ), $owner, $forcePending);
 
             if ($result->failed() || $result->payment === null) {
@@ -300,7 +306,112 @@ class LeaseSeeder extends Seeder
             $result->payment->forceFill([
                 'reference_number' => self::NAMESPACE.'-payment-'.substr($assignment['reference'], -3),
             ])->saveQuietly();
+
+            if ($proof !== null) {
+                $temporaryPath = $proof->getRealPath();
+
+                if (is_string($temporaryPath) && is_file($temporaryPath)) {
+                    unlink($temporaryPath);
+                }
+            }
         }
+    }
+
+    /**
+     * A real PNG on disk so the seeded proof renders as an image thumbnail
+     * on the tenant profile verification queue.
+     */
+    private function demoProofUpload(): UploadedFile
+    {
+        $path = tempnam(sys_get_temp_dir(), 'openkos-payment-proof-');
+
+        if ($path === false) {
+            throw new RuntimeException('Unable to create a temporary payment proof file.');
+        }
+
+        file_put_contents($path, $this->paymentScreenshotPng());
+
+        return new UploadedFile($path, 'payment-screenshot.png', 'image/png', null, true);
+    }
+
+    /**
+     * Draw a small "payment successful" screenshot (header, green check,
+     * amount bar) as a valid 320x180 RGB PNG without image extensions.
+     */
+    private function paymentScreenshotPng(): string
+    {
+        $width = 320;
+        $height = 180;
+        $white = [255, 255, 255];
+        $canvas = array_fill(0, $height, array_fill(0, $width, $white));
+
+        $rect = function (int $x, int $y, int $w, int $h, array $color) use (&$canvas, $width, $height): void {
+            for ($py = $y; $py < $y + $h; $py++) {
+                if ($py < 0 || $py >= $height) {
+                    continue;
+                }
+
+                for ($px = $x; $px < $x + $w; $px++) {
+                    if ($px >= 0 && $px < $width) {
+                        $canvas[$py][$px] = $color;
+                    }
+                }
+            }
+        };
+
+        $dot = function (int $x, int $y, array $color) use ($rect): void {
+            $rect($x, $y, 2, 2, $color);
+        };
+
+        // Dark header bar with a title chip.
+        $rect(0, 0, $width, 36, [15, 23, 42]);
+        $rect(16, 13, 92, 10, [226, 232, 240]);
+        $rect(236, 11, 68, 14, [51, 65, 85]);
+        $rect(243, 15, 54, 6, [203, 213, 225]);
+
+        // Green success circle with a white check mark.
+        for ($py = 56; $py <= 96; $py++) {
+            for ($px = 140; $px <= 180; $px++) {
+                $dx = $px - 160;
+                $dy = $py - 76;
+
+                if ($dx * $dx + $dy * $dy <= 400) {
+                    $canvas[$py][$px] = [22, 163, 74];
+                }
+            }
+        }
+
+        for ($i = 0; $i <= 6; $i++) {
+            $dot(150 + $i, 77 + $i, $white);
+        }
+
+        for ($i = 0; $i <= 13; $i++) {
+            $dot(156 + $i, 83 - (int) round(16 * $i / 13), $white);
+        }
+
+        // Amount and reference lines.
+        $rect(120, 106, 80, 14, [15, 23, 42]);
+        $rect(96, 130, 128, 7, [148, 163, 184]);
+        $rect(124, 143, 72, 6, [203, 213, 225]);
+        $rect(16, 164, $width - 32, 1, [226, 232, 240]);
+
+        $raw = '';
+
+        for ($y = 0; $y < $height; $y++) {
+            $raw .= "\x00";
+
+            for ($x = 0; $x < $width; $x++) {
+                [$red, $green, $blue] = $canvas[$y][$x];
+                $raw .= chr($red).chr($green).chr($blue);
+            }
+        }
+
+        $chunk = static fn (string $type, string $data): string => pack('N', strlen($data)).$type.$data.pack('N', crc32($type.$data));
+
+        return "\x89PNG\r\n\x1a\n"
+            .$chunk('IHDR', pack('NNCCCCC', $width, $height, 8, 2, 0, 0, 0))
+            .$chunk('IDAT', gzcompress($raw, 9))
+            .$chunk('IEND', '');
     }
 
     private function resolveUnit(string $propertySlug, string $name): Unit

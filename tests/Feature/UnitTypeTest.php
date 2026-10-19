@@ -30,7 +30,7 @@ it('lists UnitTypes inside the property workspace', function () {
 
 it('opens the Unit Type workspace with overview data and direct tabs', function () {
     $user = User::factory()->owner()->create();
-    $property = Property::factory()->create(['name' => 'Kos Anggrek Residence']);
+    $property = Property::factory()->create(['name' => 'Greenview Residency']);
     $unitType = UnitType::factory()->for($property)->create(['name' => 'Studio']);
     UnitTypeRate::factory()->for($unitType)->create(['amount' => '1500000']);
     Unit::factory()->for($property)->create(['unit_type_id' => $unitType->id]);

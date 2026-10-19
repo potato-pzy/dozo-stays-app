@@ -179,7 +179,7 @@ describe('CRUD', function () {
         $property = Property::factory()->create(['rental_mode' => PropertyRentalMode::WholeProperty]);
         $rate = PropertyRate::factory()->for($property)->create([
             'amount' => '3000000',
-            'currency' => 'IDR',
+            'currency' => 'INR',
         ]);
         $tenant = Tenant::factory()->create();
         $lease = Lease::factory()->wholeProperty($property)->create([
@@ -450,7 +450,7 @@ describe('CRUD', function () {
             'unit_id' => $unit->id,
             'unit_rate_id' => $unit->rates()->firstOrFail()->id,
             'rent_amount' => '1000000',
-            'currency' => 'IDR',
+            'currency' => 'INR',
         ]);
 
         $this->actingAs($user)
@@ -466,7 +466,7 @@ describe('CRUD', function () {
 
     it('validates existing lease amounts using the existing currency', function () {
         [$property, $unit] = createPropertyWithUnit();
-        Setting::set('currency', 'IDR');
+        Setting::set('currency', 'INR');
         $unit->update(['capacity' => 2]);
         $usdRate = $unit->rates()->create([
             'billing_interval' => 1,

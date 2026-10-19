@@ -9,7 +9,7 @@ The kos (boarding house) market commonly requires shared units — multiple tena
 
 ## Implementation
 
-### Model: Shared Unit Lease (Indonesia-First)
+### Model: Shared Unit Lease (India-First)
 
 One Unit lease per Unit, with multiple tenants on that lease. This matches how
 kos owners think about unit pricing — a unit costs X, not a bed costs X.

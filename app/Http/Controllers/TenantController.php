@@ -8,12 +8,14 @@ use App\Actions\Tenants\DeleteTenant;
 use App\Actions\Tenants\DisableTenantAccess;
 use App\Actions\Tenants\InviteTenant;
 use App\Data\Lease\CreateLeaseData;
+use App\Enums\PaymentStatus;
 use App\Enums\Permission;
 use App\Enums\TenantDocumentType;
 use App\Http\Requests\Tenant\AssignUnitRequest;
 use App\Http\Requests\Tenant\InviteTenantRequest;
 use App\Http\Requests\Tenant\StoreTenantRequest;
 use App\Http\Requests\Tenant\UpdateTenantRequest;
+use App\Models\Payment;
 use App\Models\Tenant;
 use App\Models\Unit;
 use App\Services\Pricing\EffectiveUnitRateResolver;
@@ -41,8 +43,17 @@ class TenantController extends Controller
                 ->with(['property', 'unit', 'tenants:id,name,phone', 'primaryTenant:id,name,phone']),
         ])->loadCount(['leases as active_leases_count' => fn ($q) => $q->active()]);
 
+        $pendingPayments = Payment::query()
+            ->where('status', PaymentStatus::Pending->value)
+            ->whereHas('invoice.lease.tenants', fn (Builder $query) => $query->whereKey($tenant))
+            ->with(['proofs.media', 'invoice:id,reference,period_start,period_end,status'])
+            ->latest('id')
+            ->limit(12)
+            ->get();
+
         return Inertia::render('tenants/show', [
             'tenant' => $tenant,
+            'pendingPayments' => $pendingPayments,
         ]);
     }
 

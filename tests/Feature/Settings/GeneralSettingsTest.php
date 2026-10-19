@@ -28,10 +28,10 @@ describe('General settings page', function () {
         $this->actingAs($tenantUser)
             ->patch(route('settings.general.update'), [
                 'site_name' => 'Tenant Attempt',
-                'country_code' => 'ID',
+                'country_code' => 'IN',
                 'locale' => 'id',
                 'currency' => 'INR',
-                'timezone' => 'Asia/Jakarta',
+                'timezone' => 'Asia/Kolkata',
                 'lease_id_prefix' => 'TEN',
                 'invoice_id_prefix' => 'INV',
             ])
@@ -42,10 +42,10 @@ describe('General settings page', function () {
         $owner = User::factory()->owner()->create();
 
         Setting::set('site_name', 'Dozo Stays');
-        Setting::set('country_code', 'ID');
+        Setting::set('country_code', 'IN');
         Setting::set('locale', 'id');
         Setting::set('currency', 'INR');
-        Setting::set('timezone', 'Asia/Jakarta');
+        Setting::set('timezone', 'Asia/Kolkata');
         Setting::set('lease_id_prefix', 'LSX');
         Setting::set('invoice_id_prefix', 'INV');
 
@@ -147,10 +147,10 @@ describe('General settings page', function () {
 
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
-                'country_code' => 'ID',
+                'country_code' => 'IN',
                 'locale' => 'id-ID',
                 'currency' => 'INR',
-                'timezone' => 'Asia/Jakarta',
+                'timezone' => 'Asia/Kolkata',
             ])
             ->assertRedirect(route('settings.general.edit'))
             ->assertSessionHas('inertia.flash_data.toast.message', 'Pengaturan umum diperbarui.');
@@ -164,10 +164,10 @@ describe('General settings page', function () {
 
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
-                'country_code' => 'ID',
+                'country_code' => 'IN',
                 'locale' => 'fr',
                 'currency' => 'INR',
-                'timezone' => 'Asia/Jakarta',
+                'timezone' => 'Asia/Kolkata',
             ])
             ->assertSessionHasErrors(['locale']);
     });
@@ -251,7 +251,7 @@ describe('General settings page', function () {
                 'country_code' => 'USA',
                 'locale' => 'id',
                 'currency' => 'INR',
-                'timezone' => 'Asia/Jakarta',
+                'timezone' => 'Asia/Kolkata',
                 'lease_id_prefix' => 'LSX',
                 'invoice_id_prefix' => 'INV',
             ])
@@ -264,10 +264,10 @@ describe('General settings page', function () {
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
                 'site_name' => 'Dozo Stays',
-                'country_code' => 'ID',
+                'country_code' => 'IN',
                 'locale' => 'id',
                 'currency' => 'INR',
-                'timezone' => 'Asia/Jakarta',
+                'timezone' => 'Asia/Kolkata',
                 'lease_id_prefix' => 'LSX',
                 'invoice_id_prefix' => 'INV',
             ])
@@ -280,7 +280,7 @@ describe('General settings page', function () {
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
                 'site_name' => 'Dozo Stays',
-                'country_code' => 'ID',
+                'country_code' => 'IN',
                 'locale' => 'id',
                 'currency' => 'INR',
                 'timezone' => 'Invalid/Timezone',
@@ -296,10 +296,10 @@ describe('General settings page', function () {
         $this->from(route('settings.general.edit'))->actingAs($owner)
             ->patch(route('settings.general.update'), [
                 'site_name' => 'Dozo Stays',
-                'country_code' => 'ID',
+                'country_code' => 'IN',
                 'locale' => 'id',
                 'currency' => 'INR',
-                'timezone' => 'Asia/Jakarta',
+                'timezone' => 'Asia/Kolkata',
                 'lease_id_prefix' => 'LSX',
                 'invoice_id_prefix' => 'inv',
             ])

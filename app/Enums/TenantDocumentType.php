@@ -13,7 +13,7 @@ enum TenantDocumentType: string
     public function label(): string
     {
         return match ($this) {
-            self::Ktp => 'KTP',
+            self::Ktp => 'ID Card',
             self::Passport => 'Passport',
             self::Lease => 'Lease/Agreement',
             self::Supporting => 'Supporting',

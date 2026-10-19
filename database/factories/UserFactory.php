@@ -91,6 +91,7 @@ class UserFactory extends Factory
                 Permission::LeasesMove->value,
                 Permission::LeasesMoveOut->value,
                 Permission::PaymentsCreate->value,
+                Permission::PaymentsVerify->value,
                 Permission::FinancialsView->value,
                 Permission::ReportsView->value,
                 Permission::ExpensesView->value,
@@ -121,6 +122,7 @@ class UserFactory extends Factory
                 Permission::TenantsView->value,
                 Permission::TenantsUpdate->value,
                 Permission::LeasesView->value,
+                Permission::PaymentsVerify->value,
             ]);
 
             $user->assignRole($role);

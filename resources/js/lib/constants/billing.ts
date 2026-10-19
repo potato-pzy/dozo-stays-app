@@ -11,6 +11,7 @@ export const PAYMENT_METHODS = [
     { value: 'cash', label: 'Cash' },
     { value: 'transfer', label: 'Bank Transfer' },
     { value: 'ewallet', label: 'E-Wallet' },
+    { value: 'upi', label: 'UPI' },
     { value: 'other', label: 'Other' },
 ];
 
@@ -18,6 +19,7 @@ export const PAYMENT_METHOD_LABELS: Partial<Record<string, string>> = {
     cash: 'Cash',
     transfer: 'Bank Transfer',
     ewallet: 'E-Wallet',
+    upi: 'UPI',
     gateway: 'Online Gateway',
     other: 'Other',
 };

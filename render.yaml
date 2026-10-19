@@ -6,7 +6,7 @@
 #
 # FREE-TIER LIMITS YOU MUST KNOW (verified Oct 2026, Render docs):
 # - The web service sleeps after 15 min idle (~1 min cold start on wake).
-# - No persistent disks on free: uploads (KTPs, logos, PDFs) are LOST on
+# - No persistent disks on free: uploads (ID cards, logos, PDFs) are LOST on
 #   every restart/redeploy. Do not demo document uploads as durable.
 # - The free Postgres EXPIRES 30 days after creation (+14-day grace, then
 #   deleted). This demo is temporary by design.

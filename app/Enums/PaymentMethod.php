@@ -7,6 +7,7 @@ enum PaymentMethod: string
     case Cash = 'cash';
     case Transfer = 'transfer';
     case Ewallet = 'ewallet';
+    case Upi = 'upi';
     case Gateway = 'gateway';
     case Other = 'other';
 
@@ -16,6 +17,7 @@ enum PaymentMethod: string
             self::Cash => 'Cash',
             self::Transfer => 'Bank Transfer',
             self::Ewallet => 'E-Wallet',
+            self::Upi => 'UPI',
             self::Gateway => 'Online Gateway',
             self::Other => 'Other',
         };

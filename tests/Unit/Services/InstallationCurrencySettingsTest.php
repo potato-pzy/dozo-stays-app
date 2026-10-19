@@ -17,15 +17,15 @@ it('falls back to the default currency when supported currencies are missing', f
 it('preserves normalized supported-currency order', function () {
     $settings = app(InstallationCurrencySettings::class);
 
-    expect($settings->normalize([' usd ', 'IDR'], default: 'USD'))
-        ->toBe(['USD', 'IDR']);
+    expect($settings->normalize([' usd ', 'INR'], default: 'USD'))
+        ->toBe(['USD', 'INR']);
 });
 
 it('falls back safely when persisted supported currencies are malformed', function () {
-    Setting::set('currency', 'IDR');
+    Setting::set('currency', 'INR');
     Setting::set('supported_currencies', ['unknown']);
 
-    expect(app(InstallationCurrencySettings::class)->supported())->toBe(['IDR']);
+    expect(app(InstallationCurrencySettings::class)->supported())->toBe(['INR']);
 });
 
 it('emits row-level locking SQL on supported production database drivers', function () {
@@ -33,8 +33,8 @@ it('emits row-level locking SQL on supported production database drivers', funct
         $this->markTestSkipped('SQLite does not provide row-level SELECT ... FOR UPDATE locking.');
     }
 
-    Setting::set('currency', 'IDR');
-    Setting::set('supported_currencies', ['IDR']);
+    Setting::set('currency', 'INR');
+    Setting::set('supported_currencies', ['INR']);
     DB::connection()->flushQueryLog();
     DB::connection()->enableQueryLog();
 

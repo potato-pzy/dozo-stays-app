@@ -4,6 +4,7 @@ import {
     ClipboardCheck,
     DollarSign,
     FileText,
+    Inbox,
     Landmark,
     LayoutGrid,
     ListChecks,
@@ -314,6 +315,16 @@ export function AppSidebar() {
                                               title: 'Tenants',
                                               href: tenants.index(),
                                               icon: Users,
+                                          },
+                                      ]
+                                    : []),
+                                ...(isOwner ||
+                                permissions.includes('tenants.create')
+                                    ? [
+                                          {
+                                              title: 'Applications',
+                                              href: tenants.applications.index(),
+                                              icon: Inbox,
                                           },
                                       ]
                                     : []),

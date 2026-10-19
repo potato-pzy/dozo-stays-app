@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Models\Property;
 use App\Models\RecurringExpense;
 use App\Models\Tenant;
+use App\Models\TenantApplication;
 use App\Models\Unit;
 use App\Models\UnitType;
 use App\Policies\ExpensePolicy;
@@ -24,6 +25,7 @@ use App\Policies\MaintenanceTicketPolicy;
 use App\Policies\PaymentPolicy;
 use App\Policies\PropertyPolicy;
 use App\Policies\RecurringExpensePolicy;
+use App\Policies\TenantApplicationPolicy;
 use App\Policies\TenantPolicy;
 use App\Policies\UnitPolicy;
 use App\Policies\UnitTypePolicy;
@@ -37,6 +39,7 @@ class AuthServiceProvider extends ServiceProvider
         Unit::class => UnitPolicy::class,
         UnitType::class => UnitTypePolicy::class,
         Tenant::class => TenantPolicy::class,
+        TenantApplication::class => TenantApplicationPolicy::class,
         Lease::class => LeasePolicy::class,
         Invoice::class => InvoicePolicy::class,
         Inspection::class => InspectionPolicy::class,

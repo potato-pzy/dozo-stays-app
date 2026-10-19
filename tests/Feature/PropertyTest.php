@@ -120,11 +120,11 @@ describe('CRUD', function () {
 
     it('creates a property', function () {
         $user = User::factory()->owner()->create();
-        $region = Region::where('name', 'DKI Jakarta')->first();
-        $city = City::where('name', 'Kota Jakarta Selatan')->first();
+        $region = Region::where('name', 'Karnataka')->first();
+        $city = City::where('name', 'Bengaluru')->first();
 
         $this->actingAs($user)->post(route('properties.store'), [
-            'name' => 'Kos Melati',
+            'name' => 'Greenview Annex',
             'region_id' => $region->id,
             'city_id' => $city->id,
         ]);
@@ -132,9 +132,9 @@ describe('CRUD', function () {
         $property = Property::with('region', 'city')->first();
 
         expect($property)->not->toBeNull();
-        expect($property->name)->toBe('Kos Melati');
-        expect($property->region->name)->toBe('DKI Jakarta');
-        expect($property->city->name)->toBe('Kota Jakarta Selatan');
+        expect($property->name)->toBe('Greenview Annex');
+        expect($property->region->name)->toBe('Karnataka');
+        expect($property->city->name)->toBe('Bengaluru');
     });
 
     it('assigns a created property to a non-owner creator', function () {
@@ -142,7 +142,7 @@ describe('CRUD', function () {
 
         $this->actingAs($user)
             ->post(route('properties.store'), [
-                'name' => 'Kos Melati',
+                'name' => 'Greenview Annex',
             ])
             ->assertRedirect();
 
@@ -176,16 +176,16 @@ describe('CRUD', function () {
 
     it('updates a property', function () {
         $user = User::factory()->owner()->create();
-        $property = Property::factory()->create(['name' => 'Kos Melati']);
+        $property = Property::factory()->create(['name' => 'Greenview Annex']);
 
         $this->actingAs($user)
             ->put(route('properties.update', $property), [
-                'name' => 'Kos Mawar',
+                'name' => 'Lotus Annex',
             ]);
 
         $property->refresh();
 
-        expect($property->name)->toBe('Kos Mawar');
+        expect($property->name)->toBe('Lotus Annex');
     });
 
     it('archives a property by setting is_active to false', function () {

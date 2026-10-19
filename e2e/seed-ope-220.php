@@ -38,8 +38,8 @@ $makeProperty = static function (string $name, string $slug, PropertyRentalMode 
     ]);
 
     PropertyRate::factory()->for($property)->create([
-        'amount' => '2500000',
-        'currency' => 'IDR',
+        'amount' => '18000.00',
+        'currency' => 'INR',
         'is_active' => true,
         'billing_interval' => 1,
         'billing_unit' => 'month',
@@ -56,7 +56,7 @@ $makeUnit = static function (Property $property, string $name): Unit {
         'is_published' => true,
     ]);
 
-    return Unit::factory()->for($property)->withRate('1500000', 'IDR')->create([
+    return Unit::factory()->for($property)->withRate('12000.00', 'INR')->create([
         'name' => $name,
         'unit_type_id' => $unitType->id,
         'status' => UnitStatus::Available,
@@ -78,7 +78,7 @@ $makeUnitLease = static function (Property $property, Unit $unit, Tenant $tenant
         'billing_unit' => $rate->billing_unit,
         'unit_rate_id' => $rate->id,
         'property_rate_id' => null,
-        'deposit_amount' => '1000000',
+        'deposit_amount' => '20000.00',
         'deposit_paid_at' => now()->subMonth()->toDateString(),
         'rent_due_day' => 1,
         'status' => LeaseStatus::Active,
@@ -106,7 +106,7 @@ $makeWholeLease = static function (Property $property, Tenant $tenant, string $r
         'billing_unit' => $rate->billing_unit,
         'unit_rate_id' => null,
         'property_rate_id' => $rate->id,
-        'deposit_amount' => '1000000',
+        'deposit_amount' => '20000.00',
         'deposit_paid_at' => now()->subMonth()->toDateString(),
         'rent_due_day' => 1,
         'status' => LeaseStatus::Active,

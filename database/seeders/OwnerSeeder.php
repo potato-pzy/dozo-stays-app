@@ -12,9 +12,9 @@ class OwnerSeeder extends Seeder
     public function run(): void
     {
         $user = User::firstOrCreate(
-            ['email' => 'budi@openkos.com'],
+            ['email' => 'arjun@openkos.com'],
             [
-                'name' => 'Budi',
+                'name' => 'Arjun',
                 'email_verified_at' => now(),
                 'password' => Hash::make('password'),
             ],
