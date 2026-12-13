@@ -54,7 +54,7 @@ class WhatsAppPlugin extends Plugin
             key: 'whatsapp',
             title: 'WhatsApp',
             href: '/settings/whatsapp',
-            group: 'Integrations',
+            group: 'Notifications',
             order: 400,
             routeName: 'settings.whatsapp.edit',
         ));

@@ -28,14 +28,12 @@ class PlatformBindingsServiceProvider extends ServiceProvider
     private function registerPlatformSettingsPages(): void
     {
         app(OpenKOSManager::class)->settings()
-            ->registerPage(new SettingsPage('about', 'About', '/settings/about', ownerOnly: false, group: null, order: 50, routeName: 'settings.about.edit'))
             ->registerPage(new SettingsPage('profile', 'Profile', '/settings/profile', ownerOnly: false, group: 'Account', order: 100, routeName: 'profile.edit'))
             ->registerPage(new SettingsPage('security', 'Security', '/settings/security', ownerOnly: false, group: 'Account', order: 200, routeName: 'security.edit'))
             ->registerPage(new SettingsPage('general', 'General', '/settings/general', group: null, order: 0, routeName: 'settings.general.edit'))
-            ->registerPage(new SettingsPage('payment-gateway', 'Payment Gateway', '/settings/payment-gateway', group: 'Integrations', order: 150, routeName: 'settings.payment-gateway.edit'))
+            ->registerPage(new SettingsPage('payment-gateway', 'Payments', '/settings/payment-gateway', group: null, order: 10, routeName: 'settings.payment-gateway.edit'))
             ->registerPage(new SettingsPage('reminders', 'Reminders', '/settings/reminders', group: 'Notifications', order: 100, routeName: 'settings.reminders.edit'))
-            ->registerPage(new SettingsPage('mail', 'Mail', '/settings/mail', group: 'Integrations', order: 100, routeName: 'settings.mail.edit'))
-            ->registerPage(new SettingsPage('plugins', 'Plugins', '/settings/plugins', order: 300, routeName: 'settings.plugins.index'))
+            ->registerPage(new SettingsPage('mail', 'Mail', '/settings/mail', group: 'Notifications', order: 200, routeName: 'settings.mail.edit'))
             ->registerSetting(new SettingDefinition(
                 key: PaymentGatewayManager::ACTIVE_KEY,
                 label: 'Active payment gateway',

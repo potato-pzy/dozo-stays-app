@@ -17,22 +17,19 @@ it('shares platform registry data with every Inertia page', function () {
             ->has('platform.workspaces')
             ->has('platform.settings')
             ->has('platform.dashboard')
-            ->where('platform.settings.0.key', 'general')
-            ->where('platform.settings.0.group', null)
-            ->where('platform.settings.1.key', 'about')
-            ->where('platform.settings.1.group', null)
-            ->where('platform.settings.2.key', 'profile')
-            ->where('platform.settings.2.group', 'Account')
-            ->where('platform.settings.3.key', 'reminders')
-            ->where('platform.settings.3.group', 'Notifications')
-            ->where('platform.settings.4.key', 'mail')
-            ->where('platform.settings.4.group', 'Integrations')
-            ->where('platform.settings.5.key', 'payment-gateway')
-            ->where('platform.settings.5.group', 'Integrations')
-            ->where('platform.settings.6.key', 'security')
-            ->where('platform.settings.6.group', 'Account')
-            ->where('platform.settings.7.key', 'plugins')
-            ->where('platform.settings.7.group', null)
+            ->where('platform.settings', fn (Collection $settings): bool => $settings
+                ->map(fn (array $page): array => [$page['key'], $page['group']])->take(6)->values()->all() === [
+                    ['general', null],
+                    ['payment-gateway', null],
+                    ['profile', 'Account'],
+                    ['reminders', 'Notifications'],
+                    ['security', 'Account'],
+                    ['mail', 'Notifications'],
+                ])
+            // About, Plugins and an "Integrations" heading are kept out of the menu.
+            ->where('platform.settings', fn (Collection $settings): bool => $settings
+                ->doesntContain(fn (array $page): bool => in_array($page['key'], ['about', 'plugins'], true)
+                    || $page['group'] === 'Integrations'))
             ->where('platform.settings', fn (Collection $settings): bool => $settings
                 ->doesntContain(fn (array $page): bool => $page['key'] === 'public-portal')));
 });

@@ -27,7 +27,9 @@ test('authenticated users can view the about page', function () {
             ->where('product.logoUrl', '/assets/brand/openkos-logo.svg')
             ->has('build.version')
             ->has('build.channel')
-            ->where('platform.settings.0.key', 'about'));
+            // The About page stays reachable but is not in the settings menu.
+            ->where('platform.settings', fn ($settings): bool => collect($settings)
+                ->doesntContain(fn (array $page): bool => $page['key'] === 'about')));
 });
 
 test('the about page keeps Dozo Stays branding separate from the site name', function () {
