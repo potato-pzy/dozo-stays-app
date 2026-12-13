@@ -24,17 +24,27 @@ esac
 if [ "${1:-}" = "frankenphp" ]; then
     should_optimize=true
 
-    # Hosts without a release phase (e.g. Render Docker) can opt in via env:
-    # migrate on every web boot, and seed the demo dataset only when the
-    # users table is still empty (first boot).
+    # Hosts without a release phase (e.g. Render Docker) opt in via env.
+    # One-time wipe: set OPENKOS_RESET_DB_TOKEN to a new value to drop all
+    # data once. The token is remembered, so restarts do not wipe again.
+    if [ -n "${OPENKOS_RESET_DB_TOKEN:-}" ]; then
+        php artisan app:reset-database-once "$OPENKOS_RESET_DB_TOKEN" --ansi
+    fi
+
     if [ "${OPENKOS_RUN_MIGRATIONS:-false}" = "true" ]; then
         php artisan migrate --force --ansi
     fi
 
-    if [ "${OPENKOS_SEED_DEMO:-false}" = "true" ]; then
-        demo_users=$(php artisan tinker --execute='print(App\Models\User::query()->count());' 2>/dev/null | tr -cd '0-9')
-        if [ "${demo_users:-0}" -eq 0 ]; then
-            php artisan db:seed --force --ansi
+    # First boot (no users yet): demo dataset if asked for, otherwise only
+    # the base data (roles, settings, cities, owner login).
+    if [ "${OPENKOS_RUN_MIGRATIONS:-false}" = "true" ] || [ "${OPENKOS_SEED_DEMO:-false}" = "true" ]; then
+        users=$(php artisan tinker --execute='print(App\Models\User::query()->count());' 2>/dev/null | tr -cd '0-9')
+        if [ "${users:-0}" -eq 0 ]; then
+            if [ "${OPENKOS_SEED_DEMO:-false}" = "true" ]; then
+                php artisan db:seed --force --ansi
+            else
+                php artisan db:seed --class='Database\Seeders\BaseSeeder' --force --ansi
+            fi
         fi
     fi
 fi

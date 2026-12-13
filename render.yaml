@@ -89,7 +89,7 @@ services:
       - key: OPENKOS_RUN_MIGRATIONS
         value: true
       - key: OPENKOS_SEED_DEMO
-        value: true
+        value: false
 
 databases:
   - name: dozo-stays-demo-db
