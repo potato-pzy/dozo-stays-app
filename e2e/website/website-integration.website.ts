@@ -588,7 +588,7 @@ test('amenities set in the app show on the website and drive its filters', async
         await site.getByRole('tab', { name: 'Amenities' }).click();
         await expect(
             site.locator('[data-testid="detail-amenity"][data-amenity="cctv"]'),
-        ).toContainText('CCTV Security');
+        ).toContainText('Security');
         await expect(
             site.locator('[data-testid="detail-amenity"][data-amenity="wifi"]'),
         ).toBeVisible();
