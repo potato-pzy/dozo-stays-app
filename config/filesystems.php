@@ -13,7 +13,10 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DISK', 'local'),
+    // Explicit FILESYSTEM_DISK wins. Otherwise uploads go to object storage
+    // (S3, Cloudflare R2, MinIO) once a bucket is configured, which hosts
+    // without persistent disks (e.g. Render's free plan) need to keep them.
+    'default' => env('FILESYSTEM_DISK') ?: (env('AWS_BUCKET') ? 's3' : 'local'),
 
     /*
     |--------------------------------------------------------------------------

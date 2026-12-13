@@ -2,6 +2,7 @@
 
 namespace App\Actions\Settings;
 
+use App\Enums\WebsiteImageSlot;
 use App\Models\Setting;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\UploadedFile;
@@ -78,6 +79,7 @@ class UpdateBranding
     private function settingKey(string $asset): string
     {
         return self::SETTING_KEYS[$asset]
+            ?? WebsiteImageSlot::fromAsset($asset)?->settingKey()
             ?? throw new InvalidArgumentException("Unsupported branding asset [{$asset}].");
     }
 

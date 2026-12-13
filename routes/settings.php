@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\WebsiteImageSlot;
 use App\Http\Controllers\BrandingAssetController;
 use App\Http\Controllers\DataTransferController;
 use App\Http\Controllers\Settings\AboutController;
@@ -19,7 +20,7 @@ use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Support\Facades\Route;
 
 Route::get('branding/{asset}', BrandingAssetController::class)
-    ->whereIn('asset', ['logo', 'favicon', 'og-image'])
+    ->whereIn('asset', ['logo', 'favicon', 'og-image', ...WebsiteImageSlot::assets()])
     ->name('branding.asset');
 
 Route::middleware(['auth'])->group(function () {

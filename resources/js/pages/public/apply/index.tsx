@@ -30,23 +30,31 @@ type PaymentInfo = {
     instructions: string;
 };
 
+type Preselection = {
+    property_id: string;
+    unit_type_id: string;
+    notes: string;
+};
+
 export default function Apply({
     properties,
     payment,
+    preselected,
 }: {
     properties: PropertyOption[];
     payment: PaymentInfo;
+    preselected?: Preselection;
 }) {
     const { data, setData, post, processing, errors } = useForm({
-        property_id: '',
-        unit_type_id: '',
+        property_id: preselected?.property_id ?? '',
+        unit_type_id: preselected?.unit_type_id ?? '',
         name: '',
         phone: '',
         email: '',
         id_card_number: '',
         emergency_contact_name: '',
         emergency_contact_phone: '',
-        notes: '',
+        notes: preselected?.notes ?? '',
         consent: false,
     });
 

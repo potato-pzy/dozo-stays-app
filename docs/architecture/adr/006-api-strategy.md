@@ -1,6 +1,6 @@
 # ADR-006: API Strategy
 
-**Status:** Accepted
+**Status:** Accepted — narrowed by [ADR-011](011-marketing-website-feed.md) (read-only marketing-website feed)
 **Date:** 2026-07-08
 
 ## Context

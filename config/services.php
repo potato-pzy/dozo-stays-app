@@ -42,4 +42,9 @@ return [
         ],
     ],
 
+    // Marketing website that consumes the api/v1/website feed (ADR-011).
+    'website' => [
+        'url' => env('WEBSITE_URL', env('VITE_SITE_URL')),
+    ],
+
 ];

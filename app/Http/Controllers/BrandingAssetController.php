@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\WebsiteImageSlot;
 use App\Models\Setting;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Storage;
@@ -34,7 +35,7 @@ class BrandingAssetController extends Controller
 
     public function __invoke(string $asset): BinaryFileResponse|StreamedResponse
     {
-        $definition = self::ASSETS[$asset] ?? abort(404);
+        $definition = self::ASSETS[$asset] ?? $this->websiteImageDefinition($asset) ?? abort(404);
         $fallback = $definition['fallback'] === null ? null : public_path($definition['fallback']);
 
         try {
@@ -59,6 +60,24 @@ class BrandingAssetController extends Controller
             'Cache-Control' => 'public, max-age=31536000, immutable',
             'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    /**
+     * Website section images have no bundled fallback here: the marketing
+     * site keeps its own default when the slot is empty.
+     *
+     * @return array{setting: string, fallback: null, fallback_mime: null, mimes: array<int, string>}|null
+     */
+    private function websiteImageDefinition(string $asset): ?array
+    {
+        $slot = WebsiteImageSlot::fromAsset($asset);
+
+        return $slot === null ? null : [
+            'setting' => $slot->settingKey(),
+            'fallback' => null,
+            'fallback_mime' => null,
+            'mimes' => ['image/jpeg', 'image/png', 'image/webp'],
+        ];
     }
 
     private function storedResponse(FilesystemAdapter $disk, string $path, string $mimeType): StreamedResponse

@@ -105,7 +105,7 @@ Postgres database. Deploy via Dashboard -> New -> Blueprint.
 The Blueprint is self-bootstrapping because Render Docker has no release
 phase: `OPENKOS_RUN_MIGRATIONS=true` migrates on web boot and
 `OPENKOS_SEED_DEMO=true` seeds the demo dataset once (users table empty).
-Demo login: `budi@openkos.com` / `password`.
+Demo login: `arjun@openkos.com` / `password`.
 
 Free-tier limits (see `render.yaml` header): 15-minute sleep, no persistent
 disk (uploads are ephemeral), free Postgres expires after 30 days, SMTP is

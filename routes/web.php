@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\WebsiteImageSlot;
 use App\Http\Controllers\Dashboard\FinancialController;
 use App\Http\Controllers\Dashboard\OverviewController;
 use App\Http\Controllers\Dashboard\RentController;
@@ -26,6 +27,7 @@ use App\Http\Controllers\PublicListingMediaController;
 use App\Http\Controllers\RecurringExpenseController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\Settings\PublicPortalController;
+use App\Http\Controllers\Settings\WebsiteImageController;
 use App\Http\Controllers\SignedPaymentController;
 use App\Http\Controllers\TenantApplicationController;
 use App\Http\Controllers\TenantApplicationReviewController;
@@ -134,6 +136,13 @@ Route::middleware(['auth', 'verified', 'role:owner'])
             ->name('seo.social-image.update');
         Route::delete('seo/social-image', [PublicPortalController::class, 'removeSocialImage'])
             ->name('seo.social-image.destroy');
+        Route::get('website', [WebsiteImageController::class, 'edit'])->name('website');
+        Route::post('website/images/{asset}', [WebsiteImageController::class, 'update'])
+            ->whereIn('asset', WebsiteImageSlot::assets())
+            ->name('website.images.update');
+        Route::delete('website/images/{asset}', [WebsiteImageController::class, 'destroy'])
+            ->whereIn('asset', WebsiteImageSlot::assets())
+            ->name('website.images.destroy');
     });
 
 Route::middleware(['auth', 'verified', 'permission:dashboard.view'])->group(function () {

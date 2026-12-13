@@ -9,6 +9,7 @@ use App\Models\Property;
 use App\Models\TenantApplication;
 use App\Services\Media\MediaManager;
 use App\Services\Payments\PaymentQrPayload;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,7 +22,7 @@ class TenantApplicationController extends Controller
 {
     public function __construct(private readonly PaymentQrPayload $qr) {}
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
         $properties = Property::query()
             ->publiclyVisible()
@@ -29,9 +30,9 @@ class TenantApplicationController extends Controller
             ->with(['unitTypes' => fn ($query) => $query
                 ->viablePublicOffering()
                 ->orderBy('name')
-                ->select(['unit_types.id', 'unit_types.property_id', 'unit_types.name']),
+                ->select(['unit_types.id', 'unit_types.property_id', 'unit_types.name', 'unit_types.public_slug']),
             ])
-            ->get(['id', 'name']);
+            ->get(['id', 'name', 'public_slug']);
 
         return Inertia::render('public/apply/index', [
             'properties' => $properties->map(fn (Property $property): array => [
@@ -43,7 +44,30 @@ class TenantApplicationController extends Controller
                 ])->values()->all(),
             ])->values()->all(),
             'payment' => $this->paymentInstructions(),
+            'preselected' => $this->preselection($request, $properties),
         ]);
+    }
+
+    /**
+     * Deep links from the marketing website: ?property={slug}&unit_type={slug}
+     * preselect the listing, and ?intent=visit pre-fills a visit request.
+     * Unknown or unpublished slugs are ignored.
+     *
+     * @param  Collection<int, Property>  $properties
+     * @return array{property_id: string, unit_type_id: string, notes: string}
+     */
+    private function preselection(Request $request, Collection $properties): array
+    {
+        $property = $properties->firstWhere('public_slug', (string) $request->query('property', ''));
+        $unitType = $property?->unitTypes->firstWhere('public_slug', (string) $request->query('unit_type', ''));
+
+        return [
+            'property_id' => $property === null ? '' : (string) $property->id,
+            'unit_type_id' => $unitType === null ? '' : (string) $unitType->id,
+            'notes' => $request->query('intent') === 'visit'
+                ? __('I would like to schedule a visit before booking.')
+                : '',
+        ];
     }
 
     public function store(

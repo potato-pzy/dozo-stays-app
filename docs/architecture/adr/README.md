@@ -11,11 +11,12 @@ Architectural decisions with real trade-offs are recorded here as ADRs, so futur
 | [003](003-cloud-separation.md)            | Cloud Separation        | Accepted |
 | [004](004-rental-unit-abstraction.md)     | Rental Unit Abstraction | Superseded by ADR-009 |
 | [005](005-plugin-philosophy.md)           | Plugin Philosophy       | Accepted |
-| [006](006-api-strategy.md)                | API Strategy            | Accepted |
+| [006](006-api-strategy.md)                | API Strategy            | Accepted (narrowed by ADR-011) |
 | [007](007-invoice-aggregate.md)           | Invoice Aggregate       | Accepted |
 | [008](008-tenant-identity.md)             | Tenant Identity         | Accepted |
 | [009](009-property-lineage-lease-targets.md) | Property-Lineage Lease Targets | Accepted |
 | [010](010-unit-type-pricing-hierarchy.md) | Unit Type Pricing Hierarchy | Accepted |
+| [011](011-marketing-website-feed.md)      | Marketing Website Feed  | Accepted |
 
 Future ADR candidates: the Activity Log vs Audit Log split (`activity_logs` written by `RecordActivitySubscriber` from domain events; `audit_logs` written directly by actions like `UpdateSettings`) is a decision worth recording once it stabilizes.
 

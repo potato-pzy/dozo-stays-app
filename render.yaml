@@ -1,13 +1,15 @@
 # Dozo Stays — Render demo Blueprint (FREE tier).
 #
 # Deploy: Render Dashboard -> New -> Blueprint -> select this repo.
-# Demo login after first boot: budi@openkos.com / password
+# Demo login after first boot: arjun@openkos.com / password
 #   (owner; demo.staff@openkos.com and demo.tenant@openkos.com also work).
 #
 # FREE-TIER LIMITS YOU MUST KNOW (verified Oct 2026, Render docs):
 # - The web service sleeps after 15 min idle (~1 min cold start on wake).
-# - No persistent disks on free: uploads (ID cards, logos, PDFs) are LOST on
-#   every restart/redeploy. Do not demo document uploads as durable.
+# - No persistent disks on free: uploads (photos, ID cards, logos, PDFs) are
+#   LOST on every restart/redeploy unless the AWS_* bucket below is set; with
+#   a bucket (S3 or Cloudflare R2) uploads go there and survive. Without one,
+#   the marketing website hides lost photos and shows its own images.
 # - The free Postgres EXPIRES 30 days after creation (+14-day grace, then
 #   deleted). This demo is temporary by design.
 # - Outgoing SMTP is blocked on free services, so MAIL_MAILER=log below:
@@ -50,12 +52,34 @@ services:
         value: database
       - key: QUEUE_CONNECTION
         value: sync
-      - key: FILESYSTEM_DISK
-        value: local
+      # Object storage for uploads. Leave unset to keep the local disk (lost on
+      # restart). Cloudflare R2: AWS_DEFAULT_REGION=auto,
+      # AWS_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com,
+      # AWS_USE_PATH_STYLE_ENDPOINT=true. Setting AWS_BUCKET switches uploads
+      # to it (config/filesystems.php); the bucket can stay private.
+      - key: AWS_BUCKET
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_DEFAULT_REGION
+        sync: false
+      - key: AWS_ENDPOINT
+        sync: false
+      - key: AWS_USE_PATH_STYLE_ENDPOINT
+        sync: false
       - key: MAIL_MAILER
         value: log
       - key: TRUSTED_PROXIES
         value: "*"
+      # Marketing website (dozo-stays-website) that reads /api/v1/website/*.
+      # Set both to the website's origin, e.g. https://dozostays.netlify.app.
+      # Leaving CORS_ALLOWED_ORIGINS unset allows any origin (the feed is public).
+      - key: WEBSITE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
       # FrankenPHP's Caddyfile expands {$PORT}; Render routes to $PORT (10000).
       - key: SERVER_NAME
         value: ":{$PORT}"

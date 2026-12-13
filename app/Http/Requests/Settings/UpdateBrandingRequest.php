@@ -26,7 +26,11 @@ class UpdateBrandingRequest extends FormRequest
 
     private function maxSize(): int
     {
-        return $this->asset() === 'favicon' ? 512 : 2048;
+        return match (true) {
+            $this->asset() === 'favicon' => 512,
+            str_starts_with($this->asset(), 'website-') => 5120,
+            default => 2048,
+        };
     }
 
     private function extensions(): string

@@ -41,6 +41,20 @@ export type PublicPortalSettingsPageProps = {
 
 export type PublicPortalSeoPageProps = PublicPortalSettingsPageProps;
 
+export type WebsiteImageSlot = {
+    slot: string;
+    asset: string;
+    label: string;
+    description: string;
+    url: string | null;
+};
+
+export type PublicPortalWebsitePageProps = {
+    slots: WebsiteImageSlot[];
+    websiteUrl: string | null;
+    feedUrl: string;
+};
+
 export type PublicPortalListingPageProps = {
     listings: PublicListing[];
     metadata: PublicPortalMetadata;
