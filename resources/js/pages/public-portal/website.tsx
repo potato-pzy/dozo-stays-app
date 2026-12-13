@@ -164,8 +164,5 @@ export default function Website({
 }
 
 Website.layout = {
-    breadcrumbs: [
-        { title: 'Public Portal', href: publicPortal.seo().url },
-        { title: 'Website', href: publicPortal.website().url },
-    ],
+    breadcrumbs: [{ title: 'Website', href: publicPortal.website().url }],
 };

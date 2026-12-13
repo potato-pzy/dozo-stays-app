@@ -31,8 +31,7 @@ it('keeps shared sidebar scroll surfaces intentional', function () {
 
     expect($appSidebar)
         ->toContain("import publicPortal from '@/routes/public-portal';")
-        ->toContain("title: 'Public Portal'")
-        ->toContain("title: 'SEO & Sharing'")
-        ->toContain('href: publicPortal.seo()')
+        ->toContain('href: publicPortal.website()')
+        ->not->toContain("title: 'SEO & Sharing'")
         ->not->toContain('settings/public-portal');
 });

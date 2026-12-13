@@ -11,7 +11,6 @@ import {
     ListChecks,
     Receipt,
     ReceiptText,
-    Settings,
     Shield,
     Sparkles,
     Tags,
@@ -332,20 +331,9 @@ export function AppSidebar() {
                                 ...(isOwner
                                     ? [
                                           {
-                                              title: 'Public Portal',
-                                              icon: Building2,
-                                              children: [
-                                                  {
-                                                      title: 'SEO & Sharing',
-                                                      href: publicPortal.seo(),
-                                                      icon: Settings,
-                                                  },
-                                                  {
-                                                      title: 'Website',
-                                                      href: publicPortal.website(),
-                                                      icon: Globe,
-                                                  },
-                                              ],
+                                              title: 'Website',
+                                              href: publicPortal.website(),
+                                              icon: Globe,
                                           },
                                       ]
                                     : []),

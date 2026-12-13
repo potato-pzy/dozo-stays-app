@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 import {
     Collapsible,
@@ -79,6 +79,19 @@ export function NavMain({
                                                 <SidebarMenuButton
                                                     tooltip={{
                                                         children: t(item.title),
+                                                    }}
+                                                    onClick={() => {
+                                                        // A group opens its first page, not only its sub-menu.
+                                                        const first =
+                                                            item.children?.[0]
+                                                                ?.href;
+
+                                                        if (
+                                                            first &&
+                                                            !hasActiveChild
+                                                        ) {
+                                                            router.visit(first);
+                                                        }
                                                     }}
                                                 >
                                                     {item.icon && <item.icon />}
