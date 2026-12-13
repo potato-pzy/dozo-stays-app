@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Setting;
 use Database\Seeders\BaseSeeder;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Throwable;
 
@@ -38,8 +39,24 @@ class ResetDatabaseOnceCommand extends Command
         }
 
         $this->warn('Wiping all data and rebuilding the schema.');
-        $this->call('migrate:fresh', ['--force' => true]);
-        $this->call('db:seed', ['--class' => BaseSeeder::class, '--force' => true]);
+
+        // Production blocks migrate:fresh and the db:wipe it runs
+        // (DB::prohibitDestructiveCommands). This command is the deliberate,
+        // one-time exception.
+        DB::prohibitDestructiveCommands(false);
+
+        if ($this->call('migrate:fresh', ['--force' => true]) !== self::SUCCESS) {
+            $this->error('The wipe failed; nothing was recorded, so the next start retries.');
+
+            return self::FAILURE;
+        }
+
+        if ($this->call('db:seed', ['--class' => BaseSeeder::class, '--force' => true]) !== self::SUCCESS) {
+            $this->error('Seeding the base data failed.');
+
+            return self::FAILURE;
+        }
+
         Setting::set(self::MARKER, $token);
         $this->info('Database reset; base data seeded.');
 
