@@ -108,6 +108,15 @@ RUN mkdir -p \
         storage/logs \
     && chown -R www-data:www-data /config/caddy /config/psysh /data/caddy bootstrap/cache storage
 
+# The base image grants frankenphp CAP_NET_BIND_SERVICE as a file capability so
+# it can bind :80/:443 as a non-root user. Hosts that run containers with
+# no-new-privileges (Render) then refuse to exec it ("Operation not
+# permitted"). We listen on a high port, so drop the capability: cp does not
+# copy the security xattr.
+RUN cp /usr/local/bin/frankenphp /tmp/frankenphp \
+    && mv /tmp/frankenphp /usr/local/bin/frankenphp \
+    && chmod 755 /usr/local/bin/frankenphp
+
 ENV APP_ENV=production \
     APP_DEBUG=false \
     SERVER_NAME=:8080 \
