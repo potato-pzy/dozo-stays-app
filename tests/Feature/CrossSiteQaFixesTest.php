@@ -258,6 +258,39 @@ describe('tenant payments', function () {
 });
 
 describe('website availability', function () {
+    it('counts free beds in shared rooms, not just free rooms', function () {
+        [$property, $unitType, $unit] = qaPublishedListing();
+        $unit->update(['capacity' => 3]);
+        $second = Unit::factory()->for($property)->create(['unit_type_id' => $unitType->id, 'capacity' => 2]);
+
+        $inventory = fn (): array => $this->getJson("/api/v1/website/listings/{$property->public_slug}")
+            ->json('data.unit_types.0.inventory');
+
+        expect($inventory())->toMatchArray([
+            'total_beds' => 5, 'available_beds' => 5, 'available_units' => 2, 'shared' => true,
+        ]);
+
+        // One resident moves into the triple room: 2 of its 3 beds stay open.
+        $lease = Lease::factory()->create(['unit_id' => $unit->id, 'property_id' => $property->id]);
+        $lease->tenants()->sync([$lease->primary_tenant_id => ['is_primary' => true]]);
+
+        expect($inventory())->toMatchArray([
+            'total_beds' => 5, 'available_beds' => 4, 'available_units' => 2,
+        ]);
+
+        // The double room is filled by two residents: the room is gone.
+        $full = Lease::factory()->create(['unit_id' => $second->id, 'property_id' => $property->id]);
+        $full->tenants()->sync([
+            $full->primary_tenant_id => ['is_primary' => true],
+            Tenant::factory()->create()->id => ['is_primary' => false],
+        ]);
+
+        expect($inventory())->toMatchArray([
+            'total_beds' => 5, 'available_beds' => 2, 'available_units' => 1,
+        ])->and($this->getJson("/api/v1/website/listings/{$property->public_slug}")->json('data.inventory'))
+            ->toMatchArray(['total_beds' => 5, 'available_beds' => 2]);
+    });
+
     it('does not count a unit marked Occupied by hand as available', function () {
         [$property, , $unit] = qaPublishedListing();
 

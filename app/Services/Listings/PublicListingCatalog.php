@@ -58,7 +58,7 @@ final class PublicListingCatalog
             $propertiesWithPropertyRates->load('activePropertyRates');
         }
 
-        $availableCounts = $this->availableUnitCounts($this->unitTypeIds($properties));
+        $availableCounts = $this->inventoryCounts($this->unitTypeIds($properties));
 
         return $properties->map(
             fn (Property $property): array => $this->propertyPayload($property, $availableCounts),
@@ -78,7 +78,7 @@ final class PublicListingCatalog
         }
 
         $availableCounts = $property->rental_mode->supportsUnitInventory()
-            ? $this->availableUnitCounts($property->unitTypes->modelKeys())
+            ? $this->inventoryCounts($property->unitTypes->modelKeys())
             : [];
 
         return $this->propertyPayload($property, $availableCounts);
@@ -98,7 +98,7 @@ final class PublicListingCatalog
         );
 
         $unitType->load($this->unitTypeRelations());
-        $availableCounts = $this->availableUnitCounts([$unitType->id]);
+        $availableCounts = $this->inventoryCounts([$unitType->id]);
 
         return [
             'property' => [
@@ -168,35 +168,56 @@ final class PublicListingCatalog
     }
 
     /**
-     * An available unit is a physical unit that can currently accept an
-     * assignment, using the existing capacity-aware multi-occupancy rules.
-     * Leases mark their unit Occupied while spare beds stay bookable, so the
-     * status alone is not "full" — but a unit marked Occupied by hand with no
-     * active lease is taken off the market.
+     * What is still open to a new tenant, per unit type: rooms (units) and
+     * beds. A unit offers its capacity in beds; residents on its active
+     * leases take beds. A unit is bookable under the existing
+     * capacity-aware assignment rules (not in maintenance, not blocked, no
+     * whole-property lease, a bed still free). Leases mark their unit
+     * Occupied while spare beds stay bookable, so that status alone is not
+     * "full" — but a unit marked Occupied by hand with no active lease is
+     * taken off the market. Units in maintenance or marked unavailable are
+     * out of service and count towards neither total.
      *
      * @param  array<int, int>  $unitTypeIds
-     * @return array<int, int>
+     * @return array<int, array{available_units: int, total_beds: int, available_beds: int, rooms_in_service: int}>
      */
-    private function availableUnitCounts(array $unitTypeIds): array
+    private function inventoryCounts(array $unitTypeIds): array
     {
         if ($unitTypeIds === []) {
             return [];
         }
 
-        return Unit::query()
+        $bookable = Unit::query()
             ->availableForAssignment()
             ->where(fn (Builder $query) => $query
                 ->where('status', '!=', UnitStatus::Occupied->value)
                 ->orWhereHas('leases', fn (Builder $lease) => $lease->active()))
             ->whereIn('unit_type_id', $unitTypeIds)
-            ->select('unit_type_id')
-            ->selectRaw('COUNT(*) AS available_units_count')
-            ->groupBy('unit_type_id')
-            ->pluck('available_units_count', 'unit_type_id')
-            ->mapWithKeys(fn (mixed $count, mixed $unitTypeId): array => [
-                (int) $unitTypeId => (int) $count,
-            ])
-            ->all();
+            ->pluck('id')
+            ->flip();
+
+        $counts = [];
+
+        Unit::query()
+            ->whereIn('unit_type_id', $unitTypeIds)
+            ->whereNotIn('status', [UnitStatus::Maintenance->value, UnitStatus::Unavailable->value])
+            ->select(['units.id', 'units.unit_type_id', 'units.capacity'])
+            ->withOccupiedCount()
+            ->get()
+            ->each(function (Unit $unit) use ($bookable, &$counts): void {
+                $type = (int) $unit->unit_type_id;
+                $beds = max(1, (int) $unit->capacity);
+                $counts[$type] ??= ['available_units' => 0, 'total_beds' => 0, 'available_beds' => 0, 'rooms_in_service' => 0];
+                $counts[$type]['total_beds'] += $beds;
+                $counts[$type]['rooms_in_service']++;
+
+                if ($bookable->has($unit->id)) {
+                    $counts[$type]['available_units']++;
+                    $counts[$type]['available_beds'] += max(0, $beds - (int) $unit->getAttribute('occupied_count'));
+                }
+            });
+
+        return $counts;
     }
 
     /**
@@ -215,7 +236,7 @@ final class PublicListingCatalog
     }
 
     /**
-     * @param  array<int, int>  $availableCounts
+     * @param  array<int, array{available_units: int, total_beds: int, available_beds: int, rooms_in_service: int}>  $availableCounts
      * @return array<string, mixed>
      */
     private function propertyPayload(Property $property, array $availableCounts): array
@@ -251,15 +272,15 @@ final class PublicListingCatalog
         )->values()->all();
 
         if ($property->rental_mode === PropertyRentalMode::Unit || $unitTypes !== []) {
+            $sum = fn (string $key): int => array_sum(array_map(
+                fn (array $unitType): int => $unitType['inventory'][$key],
+                $unitTypes,
+            ));
             $payload['inventory'] = [
-                'total_units' => array_sum(array_map(
-                    fn (array $unitType): int => $unitType['inventory']['total_units'],
-                    $unitTypes,
-                )),
-                'available_units' => array_sum(array_map(
-                    fn (array $unitType): int => $unitType['inventory']['available_units'],
-                    $unitTypes,
-                )),
+                'total_units' => $sum('total_units'),
+                'available_units' => $sum('available_units'),
+                'total_beds' => $sum('total_beds'),
+                'available_beds' => $sum('available_beds'),
             ];
             $payload['unit_types'] = $unitTypes;
         }
@@ -322,7 +343,7 @@ final class PublicListingCatalog
     }
 
     /**
-     * @param  array<int, int>  $availableCounts
+     * @param  array<int, array{available_units: int, total_beds: int, available_beds: int, rooms_in_service: int}>  $availableCounts
      * @return array<string, mixed>
      */
     private function unitTypePayload(UnitType $unitType, array $availableCounts): array
@@ -342,7 +363,12 @@ final class PublicListingCatalog
             'gallery' => $this->gallery($unitType->media),
             'inventory' => [
                 'total_units' => $unitType->units->count(),
-                'available_units' => $availableCounts[$unitType->id] ?? 0,
+                'available_units' => $availableCounts[$unitType->id]['available_units'] ?? 0,
+                'total_beds' => $availableCounts[$unitType->id]['total_beds'] ?? 0,
+                'available_beds' => $availableCounts[$unitType->id]['available_beds'] ?? 0,
+                // Shared rooms are let by the bed; single rooms by the room.
+                'shared' => ($availableCounts[$unitType->id]['total_beds'] ?? 0)
+                    > ($availableCounts[$unitType->id]['rooms_in_service'] ?? 0),
             ],
             'starting_prices' => $this->startingPrices($unitType),
         ];
