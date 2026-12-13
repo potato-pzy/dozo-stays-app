@@ -22,11 +22,7 @@ import {
 } from '@/components/ui/sheet';
 import { t } from '@/lib/i18n';
 import properties from '@/routes/properties';
-import type {
-    Auth,
-    ListingIssue,
-    ListingPageProps,
-} from '@/types';
+import type { Auth, ListingIssue, ListingPageProps } from '@/types';
 import { PropertyLayout } from './layout';
 
 function issueAction(issue: ListingIssue) {
@@ -84,11 +80,22 @@ function SummaryMetric({ label, value }: { label: string; value: number }) {
     );
 }
 
-export default function Listing({ property, amenities, readiness }: ListingPageProps) {
+export default function Listing({
+    property,
+    amenities,
+    readiness,
+}: ListingPageProps) {
     const { auth } = usePage<{ auth: Auth }>().props;
     const [detailsOpen, setDetailsOpen] = useState(false);
-    const [photosOpen, setPhotosOpen] = useState(false);
     const canManage = auth.permissions.includes('properties.update');
+    // "Photos" in the property menu links here with ?photos=1 to open the
+    // uploader straight away.
+    const [photosOpen, setPhotosOpen] = useState(
+        () =>
+            canManage &&
+            typeof window !== 'undefined' &&
+            new URLSearchParams(window.location.search).has('photos'),
+    );
     const publishedButNotVisible =
         readiness.is_published && !readiness.is_publicly_visible;
     const gallery = property.gallery ?? [];

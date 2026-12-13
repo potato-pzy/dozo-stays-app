@@ -2,6 +2,7 @@ import { Head, router, usePage } from '@inertiajs/react';
 import {
     EllipsisVertical,
     ExternalLink,
+    ImagePlus,
     Pencil,
     RotateCcw,
     Trash2,
@@ -215,6 +216,18 @@ export default function Index({
                         <DropdownMenuItem onClick={() => openEdit(p)}>
                             <Pencil className="size-4" />
                             {t('Edit')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                            onClick={() =>
+                                router.get(
+                                    properties.listing.url(p, {
+                                        query: { photos: 1 },
+                                    }),
+                                )
+                            }
+                        >
+                            <ImagePlus className="size-4" />
+                            {t('Photos')}
                         </DropdownMenuItem>
                         {p.is_active ? (
                             <DropdownMenuItem

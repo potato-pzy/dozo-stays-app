@@ -64,7 +64,7 @@ export function PropertyLayout({
         },
         {
             key: 'listing',
-            label: 'Listing',
+            label: 'Photos & Listing',
             href: properties.listing.url(property),
         },
         {

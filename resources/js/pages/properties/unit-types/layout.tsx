@@ -76,7 +76,7 @@ export function UnitTypeLayout({
                     },
                     {
                         key: 'listing',
-                        label: 'Listing',
+                        label: 'Photos & Listing',
                         href: properties.unitTypes.listing.url({
                             property,
                             unitType,

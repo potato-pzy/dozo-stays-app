@@ -160,18 +160,7 @@ export default function PaymentGateway({
                 </Alert>
             )}
 
-            {gateways.length === 0 ? (
-                <Alert>
-                    <AlertTitle>
-                        {t('No payment gateways installed')}
-                    </AlertTitle>
-                    <AlertDescription>
-                        {t(
-                            'Install a payment gateway plugin before activating online invoice payments.',
-                        )}
-                    </AlertDescription>
-                </Alert>
-            ) : (
+            {gateways.length === 0 ? null : (
                 <form onSubmit={handleSubmit}>
                     <div
                         className={

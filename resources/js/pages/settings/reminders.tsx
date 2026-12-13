@@ -20,7 +20,6 @@ import {
 
 const channelOptions = [
     { value: 'log', label: 'Log only' },
-    { value: 'whatsapp', label: 'WhatsApp' },
     { value: 'mail', label: 'Email' },
 ] as const;
 
@@ -150,7 +149,7 @@ export default function Reminders({
                                 <CardTitle>{t('Enable Reminders')}</CardTitle>
                                 <CardDescription>
                                     {t(
-                                        'Automatically send rent reminders to tenants via WhatsApp.',
+                                        'Automatically send rent reminders to tenants by email.',
                                     )}
                                 </CardDescription>
                             </CardHeader>

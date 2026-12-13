@@ -150,12 +150,6 @@ export function OperationalBriefingCard({
                                 <ArrowRight className="size-4" />
                             </Link>
                         </Button>
-                        <Link
-                            href="/dashboard/rent"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:underline"
-                        >
-                            {t('View Billing Collection')} →
-                        </Link>
                     </div>
                 </div>
             </div>

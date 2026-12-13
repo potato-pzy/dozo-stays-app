@@ -25,7 +25,7 @@ export function NotificationSetupBanner({
             <TriangleAlert className="size-4 shrink-0" />
             <p className="flex-1 truncate">
                 {t(
-                    'Set up email or WhatsApp so tenants can receive rent reminders and invitations.',
+                    'Set up email so tenants can receive rent reminders and invitations.',
                 )}
             </p>
             <Button asChild size="sm" variant="outline">
