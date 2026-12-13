@@ -11,6 +11,16 @@ mkdir -p \
 
 should_optimize=false
 
+# Hosts that assign the port at runtime (Render sets $PORT) configure
+# SERVER_NAME=":{$PORT}". Caddy does not expand a placeholder inside another
+# env value, so substitute it here or Caddy refuses to start.
+case "${SERVER_NAME:-}" in
+    *'{$PORT}'*)
+        SERVER_NAME=$(printf '%s' "$SERVER_NAME" | sed "s/{\$PORT}/${PORT:-8080}/g")
+        export SERVER_NAME
+        ;;
+esac
+
 if [ "${1:-}" = "frankenphp" ]; then
     should_optimize=true
 
