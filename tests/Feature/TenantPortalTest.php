@@ -809,7 +809,7 @@ test('tenant cannot overpay or submit to a non-payable invoice', function () {
         'payment_method' => 'transfer',
         'paid_at' => now()->toDateString(),
         'proof' => UploadedFile::fake()->image('proof.jpg'),
-    ])->assertStatus(422);
+    ])->assertSessionHasErrors('amount');
 
     $invoice->update([
         'amount_paid' => 1_500_000,

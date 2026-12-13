@@ -8,6 +8,7 @@ use App\Enums\TenantApplicationStatus;
 use App\Models\Media;
 use App\Models\Tenant;
 use App\Models\TenantApplication;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -160,6 +161,12 @@ class TenantApplicationReviewController extends Controller
         $this->authorize('review', $application);
         abort_if($application->status->isTerminal(), 422, 'This application is already closed.');
         abort_unless($application->hasReceipt(), 422, 'A payment receipt is required before creating the tenant.');
+
+        if ($application->email && User::query()->where('email', $application->email)->exists()) {
+            return back()->withErrors([
+                'email' => __('A user account already uses :email. Change the email on that account, or create the tenant manually with another email.', ['email' => $application->email]),
+            ]);
+        }
 
         $sendInvite = $request->boolean('send_invite');
 

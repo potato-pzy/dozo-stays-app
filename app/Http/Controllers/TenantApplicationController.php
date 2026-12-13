@@ -58,8 +58,8 @@ class TenantApplicationController extends Controller
      */
     private function preselection(Request $request, Collection $properties): array
     {
-        $property = $properties->firstWhere('public_slug', (string) $request->query('property', ''));
-        $unitType = $property?->unitTypes->firstWhere('public_slug', (string) $request->query('unit_type', ''));
+        $property = $properties->firstWhere('public_slug', $this->queryString($request, 'property'));
+        $unitType = $property?->unitTypes->firstWhere('public_slug', $this->queryString($request, 'unit_type'));
 
         return [
             'property_id' => $property === null ? '' : (string) $property->id,
@@ -78,7 +78,7 @@ class TenantApplicationController extends Controller
 
         $application = DB::transaction(function () use ($request, $mediaManager, $payment) {
             $application = TenantApplication::create([
-                ...$request->safe()->except('receipt'),
+                ...$request->safe()->except(['receipt', 'consent']),
                 'uuid' => Str::uuid()->toString(),
                 'access_token' => Str::random(40),
                 'amount' => $payment['amount'],
@@ -134,12 +134,22 @@ class TenantApplicationController extends Controller
         return back();
     }
 
+    /**
+     * A query value as a string; arrays (?token[]=x) are treated as missing.
+     */
+    private function queryString(Request $request, string $key): string
+    {
+        $value = $request->query($key);
+
+        return is_string($value) ? $value : '';
+    }
+
     private function findByToken(string $uuid, Request $request): TenantApplication
     {
         $model = TenantApplication::query()->where('uuid', $uuid)->first();
 
         abort_if(
-            $model === null || ! hash_equals($model->access_token, (string) $request->query('token', '')),
+            $model === null || ! hash_equals($model->access_token, $this->queryString($request, 'token')),
             SymfonyResponse::HTTP_NOT_FOUND,
         );
 

@@ -52,6 +52,7 @@ class PropertyUnitTypeController extends Controller
             'property' => $property,
             'unitType' => $unitType,
             'listing' => $listing,
+            'amenities' => $this->amenityOptions($unitType->amenities->modelKeys()),
         ]);
     }
 
@@ -70,6 +71,7 @@ class PropertyUnitTypeController extends Controller
             'property' => $property,
             'unitType' => $unitType,
             'listing' => collect($readiness['unit_types'])->firstWhere('id', $unitType->id),
+            'amenities' => $this->amenityOptions($unitType->amenities->modelKeys()),
         ]);
     }
 
@@ -118,16 +120,7 @@ class PropertyUnitTypeController extends Controller
             ->unique()
             ->values()
             ->all();
-        $amenities = Amenity::query()
-            ->where(function ($query) use ($unitTypeAmenityIds): void {
-                $query->whereIn('scope', [AmenityScope::UnitType->value, AmenityScope::Both->value])
-                    ->where('is_active', true)
-                    ->when($unitTypeAmenityIds !== [], function ($query) use ($unitTypeAmenityIds): void {
-                        $query->orWhereIn('id', $unitTypeAmenityIds);
-                    });
-            })
-            ->orderBy('name')
-            ->get(['id', 'name', 'slug', 'icon', 'scope', 'is_active']);
+        $amenities = $this->amenityOptions($unitTypeAmenityIds);
 
         return Inertia::render('properties/unit-types/index', [
             ...$result,
@@ -260,6 +253,27 @@ class PropertyUnitTypeController extends Controller
     /**
      * @return array<int, array{id: int, url: string, position: int, alt: string|null, caption: string|null, original_name: string, mime_type: string}>
      */
+    /**
+     * Amenities the edit sheet can offer: every active unit-type amenity, plus
+     * any already assigned (even if since deactivated).
+     *
+     * @param  array<int, int>  $assignedIds
+     * @return Collection<int, Amenity>
+     */
+    private function amenityOptions(array $assignedIds): Collection
+    {
+        return Amenity::query()
+            ->where(function ($query) use ($assignedIds): void {
+                $query->whereIn('scope', [AmenityScope::UnitType->value, AmenityScope::Both->value])
+                    ->where('is_active', true)
+                    ->when($assignedIds !== [], function ($query) use ($assignedIds): void {
+                        $query->orWhereIn('id', $assignedIds);
+                    });
+            })
+            ->orderBy('name')
+            ->get(['id', 'name', 'slug', 'icon', 'scope', 'is_active']);
+    }
+
     private function gallery(UnitType $unitType, Property $property): array
     {
         /** @var Collection<int, Media> $media */

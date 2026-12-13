@@ -45,12 +45,14 @@ use App\Http\Controllers\UnitUtilityController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('throttle:60,1')->group(function () {
+Route::get('listings/media/{media}', [PublicListingMediaController::class, 'show'])
+    ->middleware('throttle:public-media')
+    ->whereNumber('media')
+    ->name('public.portal.media');
+
+Route::middleware('throttle:public-pages')->group(function () {
     Route::get('/', [PublicListingController::class, 'pageIndex'])->name('public.portal.index');
     Route::redirect('/listings', '/', 308)->name('public.portal.redirect');
-    Route::get('listings/media/{media}', [PublicListingMediaController::class, 'show'])
-        ->whereNumber('media')
-        ->name('public.portal.media');
 
     Route::scopeBindings()->prefix('listings')->name('public.portal.')->group(function () {
         Route::get('{property:public_slug}', [PublicListingController::class, 'pageShow'])->name('show');
@@ -60,7 +62,7 @@ Route::middleware('throttle:60,1')->group(function () {
 });
 
 Route::prefix('apply')
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:public-apply')
     ->name('tenant-applications.')
     ->group(function () {
         Route::get('/', [TenantApplicationController::class, 'create'])->name('create');
@@ -85,7 +87,7 @@ Route::prefix('tenants/invitations')->name('tenants.invitations.')->middleware('
 
 Route::prefix('pay/invoices/{token}')
     ->where(['token' => '[A-Za-z0-9_-]+'])
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:signed-payments')
     ->group(function () {
         Route::get('/', [SignedPaymentController::class, 'show'])->name('payments.signed.show');
         Route::post('/', [SignedPaymentController::class, 'pay'])->name('payments.signed.pay');
@@ -144,6 +146,13 @@ Route::middleware(['auth', 'verified', 'role:owner'])
             ->whereIn('asset', WebsiteImageSlot::assets())
             ->name('website.images.destroy');
     });
+
+// Payment proofs are viewed by staff and by the tenant who uploaded them, so
+// this sits outside the staff-only group; PaymentPolicy::view decides.
+Route::middleware(['auth', 'verified'])
+    ->get('payments/{payment}/proof/{proof}', [PaymentController::class, 'proof'])
+    ->scopeBindings()
+    ->name('payments.proof');
 
 Route::middleware(['auth', 'verified', 'permission:dashboard.view'])->group(function () {
     Route::prefix('dashboard')->group(function () {
@@ -437,7 +446,6 @@ Route::middleware(['auth', 'verified', 'permission:dashboard.view'])->group(func
         });
 
     Route::prefix('payments/{payment}')->name('payments.')->scopeBindings()->group(function () {
-        Route::get('proof/{proof}', [PaymentController::class, 'proof'])->name('proof');
         Route::post('verify', [PaymentController::class, 'verify'])->name('verify')->middleware('permission:payments.verify');
     });
 

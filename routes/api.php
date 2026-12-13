@@ -12,7 +12,7 @@ Route::post('webhooks/payment/{gateway}', PaymentWebhookController::class)
 // revalidate every request and get a cheap 304 until something changes.
 Route::prefix('v1/website')
     ->name('api.v1.website.')
-    ->middleware(['throttle:120,1', 'cache.headers:public;max_age=0;etag'])
+    ->middleware(['throttle:website-feed', 'cache.headers:public;max_age=0;etag'])
     ->group(function () {
         Route::get('site', [WebsiteController::class, 'site'])->name('site');
         Route::get('listings', [WebsiteController::class, 'listings'])->name('listings');

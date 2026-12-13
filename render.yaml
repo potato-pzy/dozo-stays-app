@@ -50,6 +50,8 @@ services:
         value: database
       - key: SESSION_DRIVER
         value: database
+      - key: SESSION_SECURE_COOKIE
+        value: true
       - key: QUEUE_CONNECTION
         value: sync
       # Object storage for uploads. Leave unset to keep the local disk (lost on

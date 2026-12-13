@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { Info } from 'lucide-react';
 import { useState } from 'react';
+import ManualPaymentDetailsCard from '@/components/features/payments/manual-payment-details-card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
@@ -36,6 +37,7 @@ export default function PaymentGateway({
     active_key: activeKey,
     active_status: activeStatus,
     active_payment_attempt_count: activePaymentAttemptCount,
+    manual_payment: manualPayment,
 }: PaymentGatewaySettingsProps) {
     const hasActivePaymentAttempts = activePaymentAttemptCount > 0;
     const initialKey = gateways.some((gateway) => gateway.key === activeKey)
@@ -108,6 +110,8 @@ export default function PaymentGateway({
                     )}
                 </p>
             </div>
+
+            <ManualPaymentDetailsCard settings={manualPayment} />
 
             {activeStatus === 'unavailable' && (
                 <Alert variant="destructive">

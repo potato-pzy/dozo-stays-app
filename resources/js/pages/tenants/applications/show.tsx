@@ -68,7 +68,9 @@ export default function ApplicationShow({
     const [confirmName, setConfirmName] = useState('');
     const [receiptPreview, setReceiptPreview] = useState(false);
     const reviewForm = useForm({ review_note: '' });
-    const convertForm = useForm({ send_invite: app.email !== null });
+    const convertForm = useForm<{ send_invite: boolean; email?: string }>({
+        send_invite: app.email !== null,
+    });
 
     const terminal = ['rejected', 'converted'].includes(app.status);
 
@@ -362,6 +364,11 @@ export default function ApplicationShow({
                                     >
                                         {t('Confirm — create tenant')}
                                     </Button>
+                                    {convertForm.errors.email && (
+                                        <p className="text-sm text-destructive">
+                                            {convertForm.errors.email}
+                                        </p>
+                                    )}
                                 </div>
                             )}
                         </CardContent>

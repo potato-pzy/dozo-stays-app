@@ -11,7 +11,16 @@ class UpdateUserRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->can('users.update') ?? false;
+        $actor = $this->user();
+        $target = $this->route('user');
+
+        if (! $actor?->can('users.update')) {
+            return false;
+        }
+
+        // Only an owner may change an owner's account: anyone else could
+        // change the owner's email and take the account over via reset.
+        return ! ($target?->isOwner() && ! $actor->isOwner());
     }
 
     /**

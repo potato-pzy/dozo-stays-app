@@ -59,6 +59,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('settings/payment-gateway', [PaymentGatewayController::class, 'edit'])->name('settings.payment-gateway.edit');
         Route::patch('settings/payment-gateway', [PaymentGatewayController::class, 'update'])->name('settings.payment-gateway.update');
+        Route::patch('settings/payment-gateway/manual', [PaymentGatewayController::class, 'updateManual'])->name('settings.payment-gateway.manual.update');
 
         Route::get('settings/reminders', [ReminderController::class, 'edit'])->name('settings.reminders.edit');
         Route::patch('settings/reminders', [ReminderController::class, 'update'])->name('settings.reminders.update');

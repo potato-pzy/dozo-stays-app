@@ -184,6 +184,7 @@ class UserController extends Controller
     public function destroy(User $user, UserGuard $guard): RedirectResponse
     {
         $this->ensureNotTenant($user);
+        $this->ensureCanManage($user);
 
         if ($guard->isLastActiveOwner($user)) {
             return back()->withErrors(['user' => __('At least one active owner must remain.')]);
@@ -204,6 +205,7 @@ class UserController extends Controller
     public function resetPassword(User $user): RedirectResponse
     {
         $this->ensureNotTenant($user);
+        $this->ensureCanManage($user);
 
         if (! $user->is_active) {
             return back()->withErrors(['user' => __('Disabled users cannot receive password reset links.')]);
@@ -219,6 +221,7 @@ class UserController extends Controller
     public function resendInvitation(User $user): RedirectResponse
     {
         $this->ensureNotTenant($user);
+        $this->ensureCanManage($user);
 
         if (! $user->invited_at) {
             return back()->withErrors(['user' => __('Only invited users can receive invitation links.')]);
@@ -277,6 +280,11 @@ class UserController extends Controller
     private function ensureNotTenant(User $user): void
     {
         abort_if($user->hasTenantProfile(), 404);
+    }
+
+    private function ensureCanManage(User $user): void
+    {
+        abort_if($user->isOwner() && ! request()->user()?->isOwner(), 403);
     }
 
     private function createInvitationToken(User $user): string

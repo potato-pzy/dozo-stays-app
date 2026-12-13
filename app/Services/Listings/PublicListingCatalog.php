@@ -6,6 +6,7 @@ use App\Enums\AmenityIcon;
 use App\Enums\AmenityScope;
 use App\Enums\BillingUnit;
 use App\Enums\PropertyRentalMode;
+use App\Enums\UnitStatus;
 use App\Models\Amenity;
 use App\Models\Media;
 use App\Models\Property;
@@ -169,6 +170,9 @@ final class PublicListingCatalog
     /**
      * An available unit is a physical unit that can currently accept an
      * assignment, using the existing capacity-aware multi-occupancy rules.
+     * Leases mark their unit Occupied while spare beds stay bookable, so the
+     * status alone is not "full" — but a unit marked Occupied by hand with no
+     * active lease is taken off the market.
      *
      * @param  array<int, int>  $unitTypeIds
      * @return array<int, int>
@@ -181,6 +185,9 @@ final class PublicListingCatalog
 
         return Unit::query()
             ->availableForAssignment()
+            ->where(fn (Builder $query) => $query
+                ->where('status', '!=', UnitStatus::Occupied->value)
+                ->orWhereHas('leases', fn (Builder $lease) => $lease->active()))
             ->whereIn('unit_type_id', $unitTypeIds)
             ->select('unit_type_id')
             ->selectRaw('COUNT(*) AS available_units_count')

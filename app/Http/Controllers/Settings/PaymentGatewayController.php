@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Settings;
 use App\Events\Settings\SettingsUpdated;
 use App\Http\Controllers\Controller;
 use App\Models\PaymentAttempt;
+use App\Models\Setting;
 use App\Services\Payments\PaymentGatewayManager;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,7 +39,71 @@ class PaymentGatewayController extends Controller
                 default => 'active',
             },
             'active_payment_attempt_count' => $this->activePaymentAttemptCount(),
+            'manual_payment' => $this->manualPayment(),
         ]);
+    }
+
+    /**
+     * UPI / bank details shown with the payment QR on the public application
+     * form and in the tenant portal (PaymentQrPayload).
+     */
+    public function updateManual(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'upi_id' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9.\-_]{2,256}@[A-Za-z]{2,64}$/'],
+            'account_name' => ['nullable', 'string', 'max:100'],
+            'account_number' => ['nullable', 'string', 'max:50'],
+            'booking_amount' => ['required', 'numeric', 'min:0', 'max:10000000'],
+            'instructions' => ['nullable', 'string', 'max:1000'],
+        ], [
+            'upi_id.regex' => __('Enter a UPI ID such as name@bank.'),
+        ]);
+
+        $values = [
+            'signup_upi_id' => $validated['upi_id'] ?: null,
+            'signup_account_name' => $validated['account_name'] ?: null,
+            'signup_account_number' => $validated['account_number'] ?: null,
+            'signup_booking_amount' => (string) $validated['booking_amount'],
+            'signup_payment_instructions' => $validated['instructions'] ?: null,
+        ];
+
+        DB::transaction(function () use ($values): void {
+            foreach ($values as $key => $value) {
+                Setting::set($key, $value);
+            }
+        });
+
+        event(new SettingsUpdated(
+            group: 'billing',
+            keys: array_keys($values),
+            actorId: $request->user()?->getKey(),
+        ));
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Payment details updated.')]);
+
+        return back();
+    }
+
+    /**
+     * @return array{upi_id: string, account_name: string, account_number: string, booking_amount: string, instructions: string}
+     */
+    private function manualPayment(): array
+    {
+        $values = Setting::some([
+            'signup_upi_id',
+            'signup_account_name',
+            'signup_account_number',
+            'signup_booking_amount',
+            'signup_payment_instructions',
+        ]);
+
+        return [
+            'upi_id' => (string) ($values['signup_upi_id'] ?? ''),
+            'account_name' => (string) ($values['signup_account_name'] ?? ''),
+            'account_number' => (string) ($values['signup_account_number'] ?? ''),
+            'booking_amount' => (string) ($values['signup_booking_amount'] ?? '1000'),
+            'instructions' => (string) ($values['signup_payment_instructions'] ?? ''),
+        ];
     }
 
     public function update(Request $request): RedirectResponse

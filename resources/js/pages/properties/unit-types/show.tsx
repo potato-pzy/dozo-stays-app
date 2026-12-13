@@ -33,6 +33,7 @@ export default function Show({
     property,
     unitType,
     listing,
+    amenities,
 }: UnitTypeOverviewPageProps) {
     const { auth } = usePage<AuthPageProps>().props;
     const [editOpen, setEditOpen] = useState(false);
@@ -302,7 +303,7 @@ export default function Show({
             <UnitTypeFormSheet
                 property={property}
                 unitType={unitType}
-                amenities={unitType.amenities ?? []}
+                amenities={amenities ?? unitType.amenities ?? []}
                 open={editOpen}
                 onOpenChange={setEditOpen}
             />

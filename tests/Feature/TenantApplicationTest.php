@@ -22,6 +22,7 @@ function applicationPayload(array $overrides = []): array
         'name' => 'Budi Santoso',
         'phone' => '+919812345678',
         'email' => 'budi@example.com',
+        'consent' => '1',
         ...$overrides,
     ];
 }

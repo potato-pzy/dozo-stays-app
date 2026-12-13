@@ -479,6 +479,7 @@ describe('deep links from the website into the app', function () {
             'phone' => '+919876543210',
             'email' => 'asha@example.com',
             'notes' => 'I would like to schedule a visit before booking.',
+            'consent' => '1',
         ])->assertRedirect();
 
         $this->assertDatabaseHas('tenant_applications', [

@@ -170,7 +170,7 @@ export default function Apply({
                                             onChange={(e) =>
                                                 setData('name', e.target.value)
                                             }
-                                            placeholder={t('e.g. Budi Santoso')}
+                                            placeholder={t('e.g. Priya Sharma')}
                                         />
                                         <InputError message={errors.name} />
                                     </div>

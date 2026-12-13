@@ -10,10 +10,13 @@ use App\Services\DataTransfer\CsvWriter;
 use Carbon\CarbonImmutable;
 use DateTimeZone;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -30,6 +33,33 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureDisplayTimezone();
         $this->configureAuthEvents();
+        $this->configurePublicRateLimits();
+    }
+
+    /**
+     * Separate per-IP budgets for the public surfaces. An anonymous
+     * `throttle:N,1` shares one counter per IP across every route that uses
+     * it, so the website's feed polling and photo loads would use up the
+     * budget for /apply. Named limiters each get their own counter.
+     */
+    protected function configurePublicRateLimits(): void
+    {
+        $byIp = fn (string $name, int $perMinute) => RateLimiter::for(
+            $name,
+            fn (Request $request) => Limit::perMinute($perMinute)->by($name.'|'.$request->ip()),
+        );
+
+        // Server-rendered storefront pages.
+        $byIp('public-pages', 60);
+        // Listing photos: a stay page can show a dozen at once, and the
+        // marketing website loads them straight from the app.
+        $byIp('public-media', 600);
+        // Marketing-website feed: each open tab polls site + listings.
+        $byIp('website-feed', 120);
+        // Public application form and its status page.
+        $byIp('public-apply', 30);
+        // Signed invoice payment links.
+        $byIp('signed-payments', 30);
     }
 
     protected function configureDisplayTimezone(): void

@@ -13,6 +13,7 @@ export default function Listing({
     property,
     unitType,
     listing,
+    amenities,
 }: UnitTypeListingPageProps) {
     const { auth } = usePage<AuthPageProps>().props;
     const [editOpen, setEditOpen] = useState(false);
@@ -107,7 +108,7 @@ export default function Listing({
             <UnitTypeFormSheet
                 property={property}
                 unitType={unitType}
-                amenities={unitType.amenities ?? []}
+                amenities={amenities ?? unitType.amenities ?? []}
                 open={editOpen}
                 onOpenChange={setEditOpen}
             />

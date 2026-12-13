@@ -30,7 +30,19 @@ export default function PaymentDetailSheet({
     onVerify: (payment: Payment, action: 'confirm' | 'reject') => void;
 }) {
     const verifiedDate = payment?.verified_at ?? null;
-    const confirmedByName = payment?.confirmed_by_user?.name ?? '—';
+    // The loaded confirmedBy relation serialises as `confirmed_by`,
+    // replacing the id column with { id, name }.
+    const confirmedByRelation = payment?.confirmed_by as unknown as
+        | { name?: string }
+        | number
+        | null
+        | undefined;
+    const confirmedByName =
+        payment?.confirmed_by_user?.name ??
+        (typeof confirmedByRelation === 'object'
+            ? confirmedByRelation?.name
+            : undefined) ??
+        '—';
 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>

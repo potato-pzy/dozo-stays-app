@@ -77,6 +77,19 @@ export default function Payments({
         actionableInvoices.current_page < actionableInvoices.last_page,
     );
 
+    // After paying, Inertia reloads the page props while keeping component
+    // state; start the list over from the fresh first page.
+    const [seenInvoices, setSeenInvoices] = useState(actionableInvoices);
+
+    if (seenInvoices !== actionableInvoices) {
+        setSeenInvoices(actionableInvoices);
+        setVisibleInvoices(actionableInvoices.data);
+        setNextActionPage(actionableInvoices.current_page + 1);
+        setHasMoreInvoices(
+            actionableInvoices.current_page < actionableInvoices.last_page,
+        );
+    }
+
     function loadMore() {
         setLoadingMore(true);
 

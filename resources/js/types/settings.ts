@@ -76,4 +76,13 @@ export type PaymentGatewaySettingsProps = {
     active_key: string | null;
     active_status: 'none' | 'active' | 'incomplete' | 'unavailable';
     active_payment_attempt_count: number;
+    manual_payment: ManualPaymentSettings;
+};
+
+export type ManualPaymentSettings = {
+    upi_id: string;
+    account_name: string;
+    account_number: string;
+    booking_amount: string;
+    instructions: string;
 };

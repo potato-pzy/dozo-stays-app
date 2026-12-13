@@ -30,6 +30,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use OpenKOS\Core\Enums\PaymentStatus as GatewayPaymentStatus;
@@ -361,11 +362,14 @@ class PaymentController extends TenantPortalController
         try {
             $result = $action->execute($invoice, $data, $request->user(), forcePending: true);
         } catch (PaymentOverflowException) {
-            abort(422, __('Payment exceeds the invoice outstanding balance.'));
+            // Usually a payment already awaiting verification covers the rest.
+            throw ValidationException::withMessages([
+                'amount' => __('This amount is more than what is still due, counting payments awaiting verification.'),
+            ]);
         }
 
         if ($result->failed()) {
-            abort(422, $result->error);
+            throw ValidationException::withMessages(['amount' => $result->error]);
         }
 
         $payment = $result->payment;

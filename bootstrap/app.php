@@ -1,6 +1,7 @@
 <?php
 
 use App\Exceptions\MailDeliveryException;
+use App\Http\Middleware\AddSecurityHeaders;
 use App\Http\Middleware\EnsurePropertyRentalMode;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleAppearance;
@@ -16,6 +17,7 @@ use Inertia\Inertia;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -27,6 +29,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $trustedProxies = trim((string) ($_ENV['TRUSTED_PROXIES'] ?? $_SERVER['TRUSTED_PROXIES'] ?? ''));
+
+        $middleware->append(AddSecurityHeaders::class);
 
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
         $middleware->trustProxies(
@@ -43,7 +47,9 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleAppearance::class,
             SetApplicationLocale::class,
             HandleInertiaRequests::class,
-            AddLinkHeadersForPreloadedAssets::class,
+            // Capped: the full list (fonts included) makes a ~20 KB header
+            // that some proxies and HTTP clients reject.
+            AddLinkHeadersForPreloadedAssets::using(20),
             EnsureUserIsActive::class,
         ]);
 
@@ -69,6 +75,13 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return redirect()->back();
         });
+
+        // invalid_text_representation: a non-numeric id in a URL such as
+        // /tenants/applications/abc reached a bigint column. Not found, rather
+        // than a server error.
+        $exceptions->map(fn (QueryException $e) => $e->getCode() === '22P02'
+            ? new NotFoundHttpException(previous: $e)
+            : $e);
 
         $exceptions->render(function (QueryException $e) {
             if ($e->getCode() === '23503') {

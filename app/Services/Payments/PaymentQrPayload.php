@@ -55,7 +55,7 @@ final class PaymentQrPayload
 
         if (is_string($payment['upi_id']) && $payment['upi_id'] !== '') {
             $upi = 'upi://pay?pa='.rawurlencode($payment['upi_id'])
-                .'&pn='.rawurlencode((string) config('app.name', 'Dozo Stays'))
+                .'&pn='.rawurlencode($this->payeeName($payment))
                 .'&am='.rawurlencode($amount)
                 .'&cu='.rawurlencode($currency);
 
@@ -73,5 +73,15 @@ final class PaymentQrPayload
         }
 
         return implode("\n", $lines);
+    }
+
+    /**
+     * @param  array<string, mixed>  $payment
+     */
+    private function payeeName(array $payment): string
+    {
+        return is_string($payment['account_name']) && $payment['account_name'] !== ''
+            ? $payment['account_name']
+            : (string) config('app.name', 'Dozo Stays');
     }
 }

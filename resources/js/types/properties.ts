@@ -58,6 +58,8 @@ export type UnitTypeWorkspaceProps = {
     property: Property;
     unitType: UnitType;
     listing: UnitTypeWorkspaceListing;
+    /** Every amenity the edit sheet can offer, not only the assigned ones. */
+    amenities?: Amenity[];
 };
 
 export type UnitTypeLayoutProps = {
